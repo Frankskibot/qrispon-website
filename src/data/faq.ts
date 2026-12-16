@@ -9,31 +9,31 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'wat-is-qrispon',
     question: 'Hoe werkt de centrale Qrispon tool-hub?',
     answer:
-      'Qrispon.nl is het centrale overzichtspunt van waaruit je alle losse Qrispon-tools kunt vinden en openen. Elke tool draait op een eigen, lichte website (zoals nabestaanden.nl als voorbeeld) voor één specifieke taak, zonder zwaar alles-in-één portaal.',
+      'Qrispon.nl is het centrale overzichtspunt van waaruit je alle losse Qrispon-tools kunt vinden en openen. Elke tool draait op een eigen, lichte website (zoals nabestaanden.qrispon.nl) voor één specifieke taak, zonder zwaar alles-in-één portaal.',
   },
   {
     id: 'voor-wie-is-qrispon',
     question: 'Voor wie zijn de tools van Qrispon bedoeld?',
     answer:
-      'Onze tools richten zich op drie gebieden: zakelijk & zzp (zoals veldinspecties, GACS, EV-laadpunten en netcongestie), maatschappelijk nut (nabestaanden, mantelzorg en buurtinitiatieven) en het dagelijks leven (vaste lasten of verenigingszaken).',
+      'Qrispon-tools zijn bedoeld voor zowel particulieren (voor dagelijks leven en maatschappelijke regelzaken zoals nabestaanden- en mantelzorgondersteuning) als zakelijke gebruikers (zoals zzp’ers, inspecteurs, installateurs en ondernemers die snel en doelgericht willen werken).',
   },
   {
     id: 'hoe-gaat-qrispon-om-met-privacy',
     question: 'Hoe gaat Qrispon om met privacy en persoonsgegevens (AVG)?',
     answer:
-      'Privacy by Design is ons uitgangspunt. Elke losse tool-website bewaart gegevens zoveel mogelijk uitsluitend lokaal op het apparaat van de gebruiker. Op deze hub worden geen tracking-cookies geplaatst zonder jouw uitdrukkelijke toestemming vooraf.',
+      'Privacy by Design is ons uitgangspunt. Elke tool vraagt alleen wat strikt noodzakelijk is voor die ene taak. Op deze hub worden geen tracking-cookies geplaatst zonder jouw uitdrukkelijke toestemming vooraf, en we verkopen nooit gegevens aan derden.',
   },
   {
-    id: 'werkt-qrispon-offline',
-    question: 'Werken Qrispon-tools ook op mobiel en zonder internetverbinding?',
+    id: 'toegang-en-model',
+    question: 'Hoe werken toegang, gratis gebruik en betaalde opties?',
     answer:
-      'Ja. Qrispon bouwt responsieve webapplicaties en Progressive Web Apps (PWA). Deze werken direct in de browser op Windows, Android en iPhone/iPad, en kunnen als zelfstandige app op het beginscherm worden geïnstalleerd.',
+      'Elke Qrispon-tool is direct via een eigen webadres te openen zonder verplicht alles-in-één account. Waar van toepassing biedt een tool een gratis basisdeel (beperkt inzicht) en optioneel een transparante eenmalige aankoop of een flexibel abonnement voor uitgebreider of zakelijk gebruik.',
   },
   {
     id: 'hoe-idee-voorstellen',
     question: 'Kan ik een nieuw tool-idee of maatschappelijk knelpunt aandragen?',
     answer:
-      'Zeker. Via het contactformulier onderaan deze pagina kun je een knelpunt uit het dagelijks leven of de maatschappelijke praktijk beschrijven. Het formulier genereert lokaal een heldere samenvatting die je desgewenst direct per e-mail kunt versturen.',
+      'Zeker. Via het contactformulier onderaan deze pagina kun je een knelpunt uit het dagelijks leven, de maatschappelijke praktijk of je vakgebied beschrijven. Het formulier genereert lokaal een heldere samenvatting die je desgewenst direct per e-mail kunt versturen.',
   },
 ];
 
@@ -43,8 +43,8 @@ export const QRISPON_SUMMARY_FACTS = [
     value: 'Qrispon — Centrale tool-hub voor losse, doelgerichte apps op hun eigen lichte websites.',
   },
   {
-    label: 'Architectuur',
-    value: 'Privacy-vriendelijke web- en PWA-tools (Windows, Android, iOS) zonder onnodige opslag.',
+    label: 'Doelgroep',
+    value: 'Zowel particulieren (dagelijks leven & maatschappelijk nut) als zakelijke gebruikers (zzp’ers, inspecteurs, installateurs en organisaties).',
   },
   {
     label: 'Toegankelijkheid',

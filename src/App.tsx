@@ -8,6 +8,7 @@ import { Header, type ThemeMode } from './components/Header';
 import { Hero, type HeroCategorySelection } from './components/Hero';
 import { LegalModals, type LegalModalType } from './components/LegalModals';
 import { MissionValues } from './components/MissionValues';
+import { TermsPage } from './components/TermsPage';
 import { UseCasesSection } from './components/UseCasesSection';
 import { SITE_CONFIG } from './config/site';
 import {
@@ -47,7 +48,13 @@ function readInitialSearchQuery(): string {
   }
 }
 
+function readInitialPathname(): string {
+  if (typeof window === 'undefined') return '/';
+  return window.location.pathname || '/';
+}
+
 export const App: React.FC = () => {
+  const [pathname, setPathname] = useState<string>(readInitialPathname);
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
   const [searchQuery, setSearchQuery] = useState<string>(readInitialSearchQuery);
   const [domainFilter, setDomainFilter] = useState<'Alle' | UseCaseDomain>('Alle');
@@ -87,9 +94,29 @@ export const App: React.FC = () => {
         setCommandPaletteOpen((prev) => !prev);
       }
     };
+    const handlePopState = () => {
+      setPathname(window.location.pathname || '/');
+    };
     window.addEventListener('keydown', handleGlobalKeyDown);
-    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('keydown', handleGlobalKeyDown);
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, []);
+
+  const navigateTo = (nextPath: string, hash?: string) => {
+    if (typeof window !== 'undefined') {
+      const targetUrl = hash ? `${nextPath}${hash}` : nextPath;
+      window.history.pushState({}, '', targetUrl);
+      setPathname(nextPath);
+      if (!hash && typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
+
+  const isTermsPage = pathname.replace(/\/+$/, '') === '/algemene-voorwaarden';
 
   const filteredTools = useMemo(() => {
     const cleanQuery = sanitizePlainText(searchQuery, false).slice(0, 80).toLowerCase();
@@ -132,6 +159,9 @@ export const App: React.FC = () => {
     }
   };
   const handleNavItemClick = (itemId: string) => {
+    if (isTermsPage) {
+      navigateTo('/');
+    }
     if (itemId === 'tools') {
       setDomainFilter('Alle');
       setPlatformFilter('Alle');
@@ -167,38 +197,50 @@ export const App: React.FC = () => {
       />
 
       <main id="main-content" className="flex-1">
-        <Hero
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          matchingCount={filteredTools.length}
-          totalCount={USE_CASES.length}
-          activeDomain={domainFilter}
-          activePlatform={platformFilter}
-          onSelectCategory={handleSelectHeroCategory}
-          onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-          onRequestMicroApp={() => handleRequestMicroApp()}
-        />
-        <UseCasesSection
-          tools={filteredTools}
-          domainFilter={domainFilter}
-          onDomainFilterChange={setDomainFilter}
-          platformFilter={platformFilter}
-          onPlatformFilterChange={setPlatformFilter}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          onResetFilters={handleResetFilters}
-          selectedTool={selectedTool}
-          onSelectTool={setSelectedTool}
-          onRequestMicroApp={handleRequestMicroApp}
-        />
-        <MissionValues />
-        <FaqGeoSection />
-        <ContactSection requestSignal={microAppRequestSignal} />
+        {isTermsPage ? (
+          <TermsPage onBackToHome={() => navigateTo('/')} />
+        ) : (
+          <>
+            <Hero
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              matchingCount={filteredTools.length}
+              totalCount={USE_CASES.length}
+              activeDomain={domainFilter}
+              activePlatform={platformFilter}
+              onSelectCategory={handleSelectHeroCategory}
+              onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+              onRequestMicroApp={() => handleRequestMicroApp()}
+            />
+            <UseCasesSection
+              tools={filteredTools}
+              domainFilter={domainFilter}
+              onDomainFilterChange={setDomainFilter}
+              platformFilter={platformFilter}
+              onPlatformFilterChange={setPlatformFilter}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              onResetFilters={handleResetFilters}
+              selectedTool={selectedTool}
+              onSelectTool={setSelectedTool}
+              onRequestMicroApp={handleRequestMicroApp}
+            />
+            <MissionValues />
+            <FaqGeoSection />
+            <ContactSection requestSignal={microAppRequestSignal} />
+          </>
+        )}
       </main>
 
       <Footer
         onOpenLegalModal={(modal) => setActiveLegalModal(modal)}
         onOpenCookieSettings={() => setCookieBannerOpen(true)}
+        onNavigateTerms={() => navigateTo('/algemene-voorwaarden')}
+        onNavigateHomeHref={(href) => {
+          if (isTermsPage) {
+            navigateTo('/', href);
+          }
+        }}
       />
 
       <CookieBanner

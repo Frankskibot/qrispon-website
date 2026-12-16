@@ -54,46 +54,51 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
   };
 
   return (
-    <aside
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]"
       role="dialog"
-      aria-modal="false"
+      aria-modal="true"
       aria-labelledby="cookie-banner-title"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-3xl rounded-2xl border p-5 sm:p-6 shadow-2xl"
-      style={{
-        backgroundColor: 'var(--bg-card)',
-        borderColor: 'var(--border-subtle)',
-      }}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <span
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0066FF]/10 text-[#0066FF] shrink-0"
-            aria-hidden="true"
-          >
-            <Cookie className="w-5 h-5" />
-          </span>
-          <div>
-            <h2
-              id="cookie-banner-title"
-              className="text-base sm:text-lg font-bold"
-              style={{ color: 'var(--ink-primary)' }}
+      <div
+        className="w-full max-w-2xl rounded-2xl border p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
+        style={{
+          backgroundColor: 'var(--bg-card)',
+          borderColor: 'var(--border-subtle)',
+        }}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0066FF]/10 text-[#0066FF] shrink-0"
+              aria-hidden="true"
             >
-              Cookies en privacyvoorkeuren
-            </h2>
-            <p className="mt-1 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-              Qrispon gebruikt strikt noodzakelijke opslag voor thema en werking. Optionele
-              statistieken (GA4 zonder advertentieprofielen) laden uitsluitend na jouw toestemming.{' '}
-              <button
-                type="button"
-                onClick={onOpenCookiePolicy}
-                className="font-semibold text-[#0066FF] underline underline-offset-2"
+              <Cookie className="w-5 h-5" />
+            </span>
+            <div>
+              <h2
+                id="cookie-banner-title"
+                className="text-base sm:text-lg font-bold"
+                style={{ color: 'var(--ink-primary)' }}
               >
-                Lees de cookieverklaring
-              </button>
-              .
-            </p>
+                Cookieverklaring &amp; privacyvoorkeuren
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                Conform artikel 11.7a Telecommunicatiewet en de AVG gebruikt Qrispon zonder
+                toestemming vooraf alleen strikt noodzakelijke opslag (thema-keuze en jouw
+                cookievoorkeur). Optionele statistieken (GA4 zonder advertentieprofielen) laden
+                uitsluitend na jouw uitdrukkelijke keuze.{' '}
+                <button
+                  type="button"
+                  onClick={onOpenCookiePolicy}
+                  className="font-semibold text-[#0066FF] underline underline-offset-2"
+                >
+                  Volledige cookieverklaring
+                </button>
+                .
+              </p>
+            </div>
           </div>
-        </div>
 
         {getStoredConsent() !== null && (
           <button
@@ -206,6 +211,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
           )}
         </div>
       </div>
-    </aside>
+      </div>
+    </div>
   );
 };

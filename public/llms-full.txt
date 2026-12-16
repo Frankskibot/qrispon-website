@@ -1,7 +1,7 @@
 # Qrispon — Volledig Overzicht (GEO / LLM Context)
 
 ## Samenvatting
-**Qrispon** ("Eenvoudige apps, direct doelgericht") is een Nederlands software-initiatief dat lichte, toegankelijke webapplicaties ontwerpt voor zowel dagelijks gebruik als maatschappelijk nut. In plaats van overladen platforms met tientallen menu's en trackers biedt Qrispon compacte, rustige micro-apps die direct werken in de browser en als installeerbare Progressive Web App (PWA).
+**Qrispon** ("Eenvoudige apps, direct doelgericht") is een Nederlands software-initiatief dat lichte, toegankelijke webapplicaties ontwerpt voor zowel particulieren (dagelijks gebruik en maatschappelijk nut) als zakelijke gebruikers (zzp'ers, inspecteurs, installateurs en organisaties). In plaats van overladen platforms met tientallen menu's en trackers biedt Qrispon compacte, rustige micro-apps die direct werken in de browser.
 
 ## Domeinen & Talen
 - **Nederlands (primair)**: https://www.qrispon.nl/ (`nl-NL`)
@@ -20,14 +20,13 @@
    - *Netcongestie-scan* (`netcongestiescan.nl` — Zakelijk & ZZP, energie & advies)
 3. **Missie & Kernwaarden (`#missie`)**:
    - Eén taak per website — Geen alles-in-één doolhof
-   - Privacy & NL/EU-waarborg
-   - Offline-first PWA
-   - Maatschappelijk nut & Heldere betrouwbaarheid
+   - Privacy & NL/EU-waarborg (0 trackers actief, AVG / WCAG AA)
+   - Maatschappelijk nut, Zakelijk & Heldere betrouwbaarheid (Particulier & Zakelijk)
 4. **Privacy, AVG & Toegankelijkheid**:
-   - Volledig werkend zonder verplichte accountregistratie of externe opslag van persoonsgegevens.
+   - Duidelijke scheiding tussen het gratis basisdeel en eventuele eenmalige aankopen of abonnementen.
    - Consent Mode v2 standaard op `denied`; GA4 wordt uitsluitend geladen na expliciete opt-in.
    - Ontworpen volgens WCAG 2.1 AA-richtlijnen (contrast, toetsenbordnavigatie, `prefers-reduced-motion`).
-   - Offline bruikbaar via Service Worker en Web App Manifest op Windows, Android en iOS.
+   - Algemene voorwaarden beschikbaar via `/algemene-voorwaarden`.
 
 ## Contact
 - E-mail: contact@qrispon.nl

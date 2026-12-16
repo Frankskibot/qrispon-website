@@ -154,3 +154,33 @@ Alle controles in Ronde 1 en Ronde 2 zijn volledig doorlopen en geverifieerd zon
 ### 6.3 Eindstatus Hercontrole
 - **Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
 - **Ondertekend:** `security-auditor` — *Onafhankelijke Hercontrole na TinyWow-hub herstructurering, 16 december 2026*
+
+
+---
+
+## 7. Addendum — Hercontrole na Algemene Voorwaarden & Cookieverklaring-popup
+
+**Hercontroledatum:** 16 december 2026  
+**Gecontroleerde wijzigingen:** `src/components/TermsPage.tsx` (nieuw), `src/components/CookieBanner.tsx`, `src/components/MissionValues.tsx`, `src/components/Footer.tsx`, `src/App.tsx`, `src/data/faq.ts`, `public/_redirects`, `public/sitemap.xml`, `index.html`, `public/llms.txt`, `public/llms-full.txt`, `scripts/seo-geo-check.mjs`, `src/__tests__/app.test.tsx`.
+
+### 7.1 Beveiligings-, Privacy- & Compliancebevindingen
+| Controlepunt | Bevinding / Bewijs | Risico |
+| :--- | :--- | :--- |
+| **Externe links in `TermsPage.tsx`** | Alle 3 externe wetgevingslinks (`https://wetten.overheid.nl/BWBR0005289`, `https://wetten.overheid.nl/BWBR0046592`, `https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770`) zijn officiële overheids-/EU-domeinen en voorzien van `target="_blank" rel="noopener noreferrer"` (`regels 179-201`). | Geen |
+| **History-routering (`/algemene-voorwaarden`)** | `src/App.tsx` (`regels 51-54, 97-115`) leest uitsluitend `window.location.pathname` en gebruikt `window.history.pushState` + `popstate` zonder `eval` of open redirects; `public/_redirects` (`/* /index.html 200`) ondersteunt directe route-aanvragen. | Geen |
+| **Cookieverklaring-popup & GA4 default-denied** | `CookieBanner.tsx` opent gecentreerd (`role="dialog"`, `aria-modal="true"`) bij `!hasExplicitConsentChoice()` met gelijkwaardige knoppen (*Alles accepteren* / *Alleen noodzakelijk*) en *Voorkeuren aanpassen* (GA4 standaard UIT). | Geen |
+| **Verwijdering PWA/lokaal-claims & XSS-scan** | Patroonscan voor `Offline-first PWA`, `Offline-ready PWA` en `100% lokaal op apparaat` geeft 0 treffers in UI-code/copy/llms (uitsluitend `.not.toBeInTheDocument()`-assertions in `app.test.tsx:165-166`). XSS-scan over `src/` en `index.html`: **0** treffers. | Geen |
+
+### 7.2 Zelfstandig Uitgevoerde Verificatiesuite (na wijzigingen)
+| Commando | Uitkomst | Details |
+| :--- | :--- | :--- |
+| `npm.cmd run typecheck` (`tsc -b`) | **GESLAAGD** (exit 0) | 0 fouten |
+| `npm.cmd run lint` (`eslint .`) | **GESLAAGD** (exit 0) | 0 fouten |
+| `npm.cmd run test` (`vitest run`) | **GESLAAGD** (exit 0) | `src/__tests__/app.test.tsx`: **9/9 tests geslaagd** (inclusief afwezigheid Offline-first PWA / 100% lokaal op apparaat, eerste-bezoek Cookieverklaring-popup en `/algemene-voorwaarden`-navigatie) |
+| `npm.cmd run build` (`tsc -b && vite build`) | **GESLAAGD** (exit 0) | 1743 modules getransformeerd in 7.28s; `dist/index.html`, `dist/manifest.webmanifest`, `dist/sw.js` (61 precache entries, 1194.85 KiB) |
+| `npm.cmd run seo:check` (`node scripts/seo-geo-check.mjs`) | **GESLAAGD** (exit 0) | **40 geslaagd, 0 fouten** (inclusief `_redirects` & `/algemene-voorwaarden` in `sitemap.xml`) |
+| `npm.cmd audit --omit=dev` | **GESLAAGD** (exit 0) | `found 0 vulnerabilities` |
+
+### 7.3 Eindstatus Hercontrole
+- **Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
+- **Ondertekend:** `security-auditor` — *Onafhankelijke Hercontrole na Algemene Voorwaarden & Cookieverklaring-popup, 16 december 2026*

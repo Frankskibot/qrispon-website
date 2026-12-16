@@ -6,11 +6,15 @@ import type { LegalModalType } from './LegalModals';
 export interface FooterProps {
   onOpenLegalModal: (type: Exclude<LegalModalType, null>) => void;
   onOpenCookieSettings: () => void;
+  onNavigateTerms: () => void;
+  onNavigateHomeHref?: (href: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenLegalModal,
   onOpenCookieSettings,
+  onNavigateTerms,
+  onNavigateHomeHref,
 }) => {
   const year = new Date().getFullYear();
 
@@ -43,6 +47,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li key={item.id}>
                   <a
                     href={item.href}
+                    onClick={() => onNavigateHomeHref?.(item.href)}
                     className="inline-flex min-h-[44px] items-center text-sm hover:text-[#0066FF]"
                     style={{ color: 'var(--ink-secondary)' }}
                   >
@@ -107,13 +112,26 @@ export const Footer: React.FC<FooterProps> = ({
                   Toegankelijkheidsverklaring (WCAG 2.1 AA)
                 </button>
               </li>
+              <li>
+                <a
+                  href="/algemene-voorwaarden"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateTerms();
+                  }}
+                  className="inline-flex min-h-[44px] items-center text-sm font-semibold hover:text-[#0066FF] text-left"
+                  style={{ color: 'var(--ink-primary)' }}
+                >
+                  Algemene voorwaarden
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs" style={{ color: 'var(--ink-muted)' }}>
           <p>© {year} {SITE_CONFIG.brandName}. {SITE_CONFIG.shortTagline}.</p>
-          <p>Geen trackers zonder toestemming · Offline-ready PWA</p>
+          <p>Geen trackers zonder toestemming · Particulier &amp; Zakelijk</p>
         </div>
       </div>
     </footer>

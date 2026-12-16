@@ -86,8 +86,13 @@ checkContains(
 // 3. sitemap.xml
 const sitemap = readText('public/sitemap.xml');
 checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/', 'NL locatie');
+checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/algemene-voorwaarden', 'NL algemene-voorwaarden');
 checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.com/', 'EN alternate');
 checkContains('public/sitemap.xml', sitemap, 'xhtml:link', 'xhtml:link hreflang');
+
+// 3b. _redirects
+const redirects = readText('public/_redirects');
+checkContains('public/_redirects', redirects, '/* /index.html 200', 'SPA fallback voor /algemene-voorwaarden');
 
 // 4. llms.txt & llms-full.txt
 checkFileNonEmpty('public/llms.txt');

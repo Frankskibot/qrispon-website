@@ -9,6 +9,8 @@ import { isSafeHttpsUrl } from '../lib/validation';
 describe('Qrispon Tool-Hub Website', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.history.replaceState({}, '', '/');
+    window.scrollTo = () => {};
     document.documentElement.removeAttribute('data-theme');
     document.querySelectorAll('script[data-qrispon-ga4="true"]').forEach((el) => el.remove());
   });
@@ -43,8 +45,9 @@ describe('Qrispon Tool-Hub Website', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const banner = screen.getByRole('dialog', { name: /cookies en privacyvoorkeuren/i });
+    const banner = screen.getByRole('dialog', { name: /cookieverklaring & privacyvoorkeuren/i });
     expect(banner).toBeInTheDocument();
+    expect(banner).toHaveAttribute('aria-modal', 'true');
 
     await user.click(within(banner).getByRole('button', { name: /voorkeuren aanpassen/i }));
     const analyticsCheckbox = within(banner).getByLabelText(/privacyvriendelijke statistieken/i);
@@ -57,13 +60,13 @@ describe('Qrispon Tool-Hub Website', () => {
     expect(acceptAllBtn).toBeInTheDocument();
 
     await user.click(onlyNecessaryBtn);
-    expect(screen.queryByRole('dialog', { name: /cookies en privacyvoorkeuren/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: /cookieverklaring & privacyvoorkeuren/i })).not.toBeInTheDocument();
     const stored = JSON.parse(window.localStorage.getItem(SITE_CONFIG.storageKeys.consent) ?? '{}');
     expect(stored.analytics).toBe(false);
     expect(document.querySelector('script[data-qrispon-ga4="true"]')).toBeNull();
 
     await user.click(screen.getByRole('button', { name: /cookie-instellingen aanpassen/i }));
-    const reopened = screen.getByRole('dialog', { name: /cookies en privacyvoorkeuren/i });
+    const reopened = screen.getByRole('dialog', { name: /cookieverklaring & privacyvoorkeuren/i });
     await user.click(within(reopened).getByRole('button', { name: /alles accepteren/i }));
 
     const storedAfterAccept = JSON.parse(
@@ -159,6 +162,13 @@ describe('Qrispon Tool-Hub Website', () => {
       screen.getByRole('heading', { name: /taak per website — geen alles-in-één doolhof/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/0 trackers actief/i)).toBeInTheDocument();
+    expect(screen.queryByText(/offline-first pwa/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/100% lokaal op apparaat/i)).not.toBeInTheDocument();
+
+    // Verify FAQ mentions both particulieren and zakelijke gebruikers
+    await user.click(screen.getByRole('button', { name: /voor wie zijn de tools van qrispon bedoeld/i }));
+    expect(screen.getAllByText(/zowel particulieren/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/zakelijke gebruikers/i).length).toBeGreaterThanOrEqual(1);
 
     await user.click(screen.getByRole('button', { name: /privacyverklaring \(avg\)/i }));
     const privacyDialog = screen.getByRole('dialog', { name: /privacyverklaring \(avg\)/i });
@@ -195,5 +205,24 @@ describe('Qrispon Tool-Hub Website', () => {
     expect(
       screen.getByRole('dialog', { name: /snelle navigatie en opdrachten/i }),
     ).toBeInTheDocument();
+  });
+
+  it('navigates to /algemene-voorwaarden from footer, shows liability exclusions, and returns home', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('link', { name: /algemene voorwaarden/i }));
+    expect(window.location.pathname).toBe('/algemene-voorwaarden');
+    expect(
+      screen.getByRole('heading', { name: /algemene voorwaarden — qrispon/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /artikel 5 — uitsluiting en beperking van aansprakelijkheid/i }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/zakelijk & zzp \(b2b\)/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/consumenten \(b2c\)/i).length).toBeGreaterThanOrEqual(1);
+
+    await user.click(screen.getByRole('link', { name: /terug naar qrispon overzicht/i }));
+    expect(window.location.pathname).toBe('/');
   });
 });
