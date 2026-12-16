@@ -221,6 +221,10 @@ describe('Qrispon Tool-Hub Website', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText(/zakelijk & zzp \(b2b\)/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/consumenten \(b2c\)/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/gratis basisdeel zonder tegenprestatie/i)).toBeInTheDocument();
+    expect(screen.getByText(/dubbele uitdrukkelijkheidstoets/i)).toBeInTheDocument();
+    expect(screen.getByText(/wettelijke remedie-volgorde/i)).toBeInTheDocument();
+    expect(screen.getByText(/ten minste 2 maanden/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /terug naar qrispon overzicht/i }));
     expect(window.location.pathname).toBe('/');
