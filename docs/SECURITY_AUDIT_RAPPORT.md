@@ -184,3 +184,46 @@ Alle controles in Ronde 1 en Ronde 2 zijn volledig doorlopen en geverifieerd zon
 ### 7.3 Eindstatus Hercontrole
 - **Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
 - **Ondertekend:** `security-auditor` — *Onafhankelijke Hercontrole na Algemene Voorwaarden & Cookieverklaring-popup, 16 december 2026*
+
+
+---
+
+## 8. Eindaudit — Beveiliging, Stabiliteit, NL/EU Governance & AVG op Codeniveau
+
+**Eindauditdatum:** 16 december 2026  
+**Scope:** Volledige actuele codebase in `C:\Users\frank\OneDrive\Desktop\Qrispon\Website` (inclusief `TermsPage.tsx` v1.0, `CookieBanner.tsx`-popup, alle 8 dummy-apps in `src/data/useCases.ts`, `public/_headers`, `public/_redirects`, `colab/cloud_runner.ipynb` en `package.json`).  
+**Rolscheiding:** `security-auditor` heeft geen applicatiecode geschreven of gewijzigd; uitsluitend dit rapport is bijgewerkt.
+
+### 8.1 Beveiliging (OWASP Top 10 & Supply Chain)
+| Controlepunt | Bewijs (`file:line` & uitkomst) | Status |
+| :--- | :--- | :--- |
+| **XSS-/DOM-sinks** | Statische scan over `src/**/*.ts`, `src/**/*.tsx` en `index.html`: **0** treffers voor `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `document.write`, `eval` en `new Function`. | PASS |
+| **Invoervalidatie & URL-allowlist** | `sanitizePlainText` + Zod-schemas in `src/lib/validation.ts:7-88`; `isSafeHttpsUrl` (`regels 93-100`) staat uitsluitend `https:` toe; `readInitialSearchQuery()` (`src/App.tsx:40-49`) schoont `?q=` via `sanitizePlainText`. | PASS |
+| **Externe links (`rel="noopener noreferrer"`)** | Alle `target="_blank"`-links voorzien van `noopener,noreferrer`: `TermsPage.tsx:338-385` (alle 5 wetgevingslinks), `LegalModals.tsx:119-120`, `UseCasesSection.tsx:180,573`, en `CommandPalette.tsx:62` (`window.open(..., '_blank', 'noopener,noreferrer')`). | PASS |
+| **CSP & Security Headers** | `index.html:9-12` (strikte CSP zonder `'unsafe-inline'`/`'unsafe-eval'` in `script-src`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`) en `public/_headers:1-8` (`frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`). | PASS |
+| **Secrets & Supply Chain** | 0 hardcoded secrets/tokens/PII in code of `colab/cloud_runner.ipynb` (4 cellen, `outputs=0`). `npm.cmd audit --omit=dev` -> `found 0 vulnerabilities` (exit 0). | PASS |
+
+### 8.2 Stabiliteit & Betrouwbaarheid
+- **Zelfstandig gedraaide verificatiesuite (na laatste wijziging):**
+  - `npm.cmd run typecheck` (`tsc -b`): **GESLAAGD** (exit 0)
+  - `npm.cmd run lint` (`eslint .`): **GESLAAGD** (exit 0)
+  - `npm.cmd run test` (`vitest run`): **GESLAAGD** (exit 0; `src/__tests__/app.test.tsx`: **9/9 tests geslaagd**, incl. alle 8 dummy-apps en *Mist u een micro-app?*)
+  - `npm.cmd run build` (`tsc -b && vite build`): **GESLAAGD** (exit 0; 1743 modules in 7.37s; `dist/index.html`, `dist/manifest.webmanifest`, `dist/sw.js` met 61 precache entries / 1211.64 KiB)
+  - `npm.cmd run seo:check` (`node scripts/seo-geo-check.mjs`): **GESLAAGD** (exit 0; **40 geslaagd, 0 fouten**)
+- **Foutafhandeling & Notebook:** `src/main.tsx:6-10` mount `<App />` in `<React.StrictMode>` (zonder aparte ErrorBoundary-wrapper; alle `localStorage`-, `URL`- en `URLSearchParams`-aanroepen in `consent.ts`, `App.tsx`, `Header.tsx` en `validation.ts` zijn defensief afgevangen met `try/catch`). `colab/cloud_runner.ipynb` bevat 4 cellen met 0 opgeslagen outputs.
+
+### 8.3 Nederlandse & Europese Governance en AVG (GDPR) op Codeniveau
+- **Telecommunicatiewet art. 11.7a & AVG-toestemming:** `CookieBanner.tsx:57-217` opent bij eerste bezoek als gecentreerde popup (`role="dialog"`, `aria-modal="true"`) met gelijkwaardige knoppen (*Alles accepteren* en *Alleen noodzakelijk*), GA4 standaard UIT, heropenbaar vanuit `Footer.tsx`. `analytics.ts:28-85` en `consent.ts:36-43` zetten GA4 Consent Mode v2 standaard op `'denied'` (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`), laden geen `gtag.js` vóór expliciete opt-in en dwingen `anonymize_ip: true`, `allow_google_signals: false` en `SameSite=Lax;Secure` af.
+- **Dataminimalisatie & PII-vrije opslag:** `localStorage` bevat uitsluitend `qrispon_theme` en `qrispon_cookie_consent_v1` (0 PII, 0 BSN); `ContactSection.tsx` verwerkt invoer uitsluitend lokaal zonder serververzending. Lettertypen worden self-hosted geladen via `@fontsource` (`src/index.css:1-4`; 0 IP-lek naar externe font-CDN's).
+- **NL/EU-informatieplichten & Toegankelijkheid (BW 3:15d, WCAG 2.1 AA / EAA):** `/algemene-voorwaarden` (`TermsPage.tsx` + `public/_redirects`), Privacyverklaring, Cookieverklaring, Colofon en Toegankelijkheidsverklaring aanwezig (`LegalModals.tsx`). Semantische HTML, skip-link (`App.tsx`), `>=44px` tap targets en `prefers-reduced-motion` (`index.css:18-22`, `useTilt3D.ts:29-31`) geverifieerd.
+
+### 8.4 Eerlijke grens — Code vs. Organisatie/Recht (vóór commerciële livegang)
+De bovenstaande technische maatregelen zijn in code geverifieerd. De volgende **organisatorische en juridische acties** vallen buiten de codebase en dienen vóór commerciële livegang door de organisatie zelf te worden afgerond:
+1. **Handelsregister & Identiteit (BW art. 3:15d):** Invullen van definitieve rechtsvorm, KvK-nummer, vestigingsadres en evt. btw-nummer in `TermsPage.tsx` (Art. 1.1), `site.ts` en het Colofon.
+2. **Verwerkersovereenkomsten (DPA's) & Art. 30-register:** Afsluiten van verwerkersovereenkomsten met hosting-/analytics-/cloudaanbieders zodra toekomstige tools of betaalfuncties persoonsgegevens gaan verwerken.
+3. **Beroepsaansprakelijkheidsverzekering (BAV) & Juridische review:** Definitieve toetsing van `TermsPage.tsx` door een Nederlands jurist en afsluiten van passende verzekering voor betaalde/zakelijke modules.
+4. **Checkout-vinkjes (B2C/B2B):** Bij introductie van betaalde afname op losse tool-websites: expliciete actieve aanvaarding van de Algemene Voorwaarden en (voor consumenten) afstand/bevestiging van directe levering bij digitale inhoud vóór betaling.
+
+### 8.5 Eindstatus & Ondertekening
+- **Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
+- **Ondertekend:** `security-auditor` — *Volledige Eindaudit (Beveiliging, Stabiliteit, NL/EU Governance & AVG), 16 december 2026*
