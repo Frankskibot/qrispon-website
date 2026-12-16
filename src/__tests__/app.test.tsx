@@ -221,13 +221,18 @@ describe('Qrispon Tool-Hub Website', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText(/zakelijk & zzp \(b2b\)/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/consumenten \(b2c\)/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/versie 1\.0/i)).toBeInTheDocument();
     expect(screen.getByText(/gratis basisdeel zonder tegenprestatie/i)).toBeInTheDocument();
     expect(screen.getByText(/art\. 7:50af lid 4 bw/i)).toBeInTheDocument();
     expect(screen.getByText(/€ 500,-/i)).toBeInTheDocument();
+    expect(screen.getByText(/richtlijn \(eu\) 2024\/2853/i)).toBeInTheDocument();
     expect(screen.getByText(/ingebrekestelling & verzuim/i)).toBeInTheDocument();
     expect(screen.getByText(/nietigheid & conversie/i)).toBeInTheDocument();
-    expect(screen.getByText(/herroepingsrecht bij directe digitale levering/i)).toBeInTheDocument();
-    expect(screen.getByText(/ten minste 2 maanden/i)).toBeInTheDocument();
+    expect(screen.getByText(/wet van dam/i)).toBeInTheDocument();
+    expect(screen.getByText(/art\. 7:50ak bw/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/verwerkersovereenkomst/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/30 dagen/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/24 maanden/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /terug naar qrispon overzicht/i }));
     expect(window.location.pathname).toBe('/');

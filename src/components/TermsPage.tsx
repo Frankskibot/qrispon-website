@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ExternalLink, Scale } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Printer, Scale } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 
 export interface TermsPageProps {
@@ -13,7 +13,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
       className="py-10 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <a
             href="/"
             onClick={(e) => {
@@ -30,6 +30,20 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
             <ArrowLeft className="w-4 h-4 text-[#06B6D4]" aria-hidden="true" />
             <span>Terug naar Qrispon overzicht</span>
           </a>
+
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#0066FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--ink-primary)',
+            }}
+          >
+            <Printer className="w-4 h-4 text-[#0066FF]" aria-hidden="true" />
+            <span>Afdrukken / opslaan als PDF</span>
+          </button>
         </div>
 
         <header
@@ -41,7 +55,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
         >
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0066FF]">
             <Scale className="w-4 h-4" aria-hidden="true" />
-            <span>Juridische voorwaarden · Versie 1.1 · Laatst bijgewerkt: 16 december 2026</span>
+            <span>Juridische voorwaarden · Versie 1.0 · Laatst bijgewerkt: 16 december 2026</span>
           </div>
           <h1
             id="terms-heading"
@@ -81,9 +95,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               </a>{' '}
               en actief via {SITE_CONFIG.domains.nl}, {SITE_CONFIG.domains.com} en de daaraan
               gekoppelde afzonderlijke tool-websites (gezamenlijk hierna: <strong>Qrispon</strong>).
-              Zodra de officiële inschrijving is afgerond, worden de volledige handelsnaam,
-              rechtsvorm, vestigingsplaats, het KvK-nummer en eventueel btw-identificatienummer
-              direct in dit artikel en het Colofon gepubliceerd.
+              Vóór commerciële ingebruikname worden de volledige officiële handelsnaam,
+              rechtsvorm, het fysieke vestigingsadres, het KvK-nummer en eventueel
+              btw-identificatienummer (art. 3:15d BW en art. 6:230m BW) in dit artikel en het
+              Colofon gepubliceerd.
             </p>
             <p>
               <strong>1.2 Consument:</strong> iedere natuurlijke persoon die bij het gebruik van de
@@ -100,18 +115,20 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
             </p>
             <p>
               <strong>1.5 Toepasselijkheid:</strong> deze Algemene Voorwaarden zijn van toepassing
-              op elk bezoek aan, elk gebruik van en iedere overeenkomst met betrekking tot de
-              centrale tool-hub en alle afzonderlijke Qrispon-tools, zowel voor gratis als betaalde
-              functionaliteiten, rapportages en abonnementen.
+              op iedere overeenkomst en elk gebruik met betrekking tot de centrale tool-hub en alle
+              afzonderlijke Qrispon-tools, zowel voor gratis als betaalde functionaliteiten,
+              rapportages en abonnementen.
             </p>
             <p>
-              <strong>1.6 Uitsluiting andere voorwaarden &amp; terhandstelling:</strong> Eventuele
-              inkoop- of andere voorwaarden van de Zakelijke Gebruiker worden uitdrukkelijk van de
-              hand gewezen. Door het aanvinken van het akkoordveld vóór aankoop of gebruik, dan wel
-              door gebruik te maken van de diensten na kennisneming van deze voorwaarden, aanvaardt
-              de Gebruiker deze Algemene Voorwaarden. De meest actuele versie is steeds beschikbaar
-              via <span className="font-mono text-xs">/algemene-voorwaarden</span> en kan worden
-              opgeslagen of afgedrukt.
+              <strong>1.6 Uitsluiting andere voorwaarden &amp; actieve terhandstelling:</strong>{' '}
+              Eventuele inkoop- of andere voorwaarden van de Zakelijke Gebruiker worden uitdrukkelijk
+              van de hand gewezen. Deze Algemene Voorwaarden worden vóór het sluiten van een
+              overeenkomst of betaalde afname actief langs elektronische weg ter beschikking
+              gesteld (art. 6:234 BW), uitdrukkelijk aanvaard via een niet-vooraf-aangevinkt
+              akkoordveld (clickwrap) en kunnen via <span className="font-mono text-xs">/algemene-voorwaarden</span>{' '}
+              en de knop <em>Afdrukken / opslaan als PDF</em> te allen tijde als duurzaam document
+              worden opgeslagen. Bij betaalde bestellingen worden de voorwaarden bovendien meegezonden
+              bij de orderbevestiging.
             </p>
           </article>
 
@@ -168,31 +185,42 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               een overeengekomen periode.
             </p>
             <p>
-              <strong>3.2 Tarieven en informatie vooraf:</strong> Eventuele prijzen, belastingen,
-              looptijden en specifieke productkenmerken worden voorafgaand aan een betaalde
-              bestelling duidelijk op de betreffende tool-website of in de checkout vermeld.
+              <strong>3.2 Precontractuele informatie (art. 6:230m BW):</strong> Prijzen (inclusief
+              btw voor Consumenten, exclusief btw voor Zakelijke Gebruikers), minimumduur,
+              opzegwijze, klachtenprocedure, eventueel modelformulier voor ontbinding en specifieke
+              productkenmerken worden vóór het sluiten van een betaalde overeenkomst duidelijk in de
+              checkout van de betreffende tool-website vermeld.
             </p>
             <p>
               <strong>3.3 Gratis basisdeel zonder tegenprestatie:</strong> Voor het gratis basisdeel
               is géén betaling verschuldigd en worden géén persoonsgegevens of accountregistratie als
               tegenprestatie gevraagd (uitsluitend strikt technisch noodzakelijke verwerking om de
               webpagina of tool weer te geven). Hierdoor valt het gratis basisdeel buiten het
-              wettelijke consumenten-conformiteitsregime van titel 7.1AA van Boek 7 BW en Richtlijn
-              (EU) 2019/770.
+              wettelijke consumenten-conformiteitsregime van titel 7.1AA van Boek 7 BW (art. 7:50ab
+              lid 3 BW) en Richtlijn (EU) 2019/770.
             </p>
             <p>
               <strong>
-                3.4 Afstand van herroepingsrecht bij directe digitale levering (Consumenten):
+                3.4 Herroepingsrecht &amp; evenredige betaling (Consumenten):
               </strong>{' '}
               Wanneer een Consument een eenmalige digitale tool-unlock of digitale rapportage
               aanschaft die niet op een materiële drager wordt geleverd en direct na betaling
               beschikbaar wordt gesteld, stemt de Consument in de checkout uitdrukkelijk in met
-              directe levering en verklaart hij uitdrukkelijk afstand te doen van zijn wettelijke
-              herroepingsrecht van 14 dagen zodra de levering start (art. 6:230p aanhef en onder g
-              BW). Qrispon bevestigt deze toestemming en afstand op een duurzame gegevensdrager
-              (zoals per e-mail) overeenkomstig art. 6:230t lid 2 BW. Bij een doorlopend abonnement
-              (digitale dienst) verzoekt de Consument bij directe activering om onmiddellijke start
-              van de uitvoering tijdens de bedenktijd (art. 6:230p onder d BW).
+              directe levering en verklaart hij afstand te doen van zijn wettelijke herroepingsrecht
+              van 14 dagen zodra de levering start (art. 6:230p aanhef en onder g BW). Bij een
+              doorlopend abonnement (digitale dienst) verzoekt de Consument bij directe activering
+              om onmiddellijke start tijdens de bedenktijd (art. 6:230p onder d BW); indien de
+              Consument binnen 14 dagen herroept, is hij op grond van art. 6:230s lid 4 jo. art.
+              6:230m lid 1 sub j BW een evenredig bedrag verschuldigd voor het reeds geleverde deel
+              van de dienst, waarover hij vooraf in de checkout wordt geïnformeerd. Qrispon bevestigt
+              toestemming en afstand op een duurzame gegevensdrager (art. 6:230t lid 2 BW).
+            </p>
+            <p>
+              <strong>3.5 Looptijd &amp; opzegging (Wet Van Dam):</strong> Een abonnement met een
+              Consument wordt na de initiële bepaalde looptijd niet stilzwijgend voor een nieuwe
+              vaste termijn verlengd, maar loopt hoogstens door voor onbepaalde tijd waarbij de
+              Consument te allen tijde <strong>maandelijks kosteloos kan opzeggen</strong> met een
+              opzegtermijn van maximaal één (1) maand (art. 6:236 sub j en o BW).
             </p>
           </article>
 
@@ -204,8 +232,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               <strong>4.1 Inspanningsverplichting:</strong> Op Qrispon rust uitsluitend een
               inspanningsverplichting om de websites en tools zorgvuldig en toegankelijk aan te
               bieden. Qrispon garandeert niet dat de websites of tools te allen tijde foutloos,
-              ononderbroken, volledig vrij van kwetsbaarheden of compatibel met iedere configuratie
-              functioneren.
+              ononderbroken of compatibel met iedere configuratie functioneren.
             </p>
             <p>
               <strong>4.2 Ondersteunde digitale omgeving &amp; medewerkingsplicht:</strong> De tools
@@ -282,29 +309,31 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
                 <strong>5.2 Zakelijk &amp; ZZP (B2B):</strong> Titel 7.1AA van Boek 7 BW (levering
                 digitale inhoud en digitale diensten) is uitsluitend van toepassing op Consumenten
                 en geldt niet voor Zakelijke Gebruikers. Voor het gratis gebruik van de tools is
-                iedere aansprakelijkheid van Qrispon jegens Zakelijke Gebruikers volledig
-                uitgesloten. Bij betaald zakelijk gebruik is Qrispon uitsluitend aansprakelijk voor
-                directe schade die het rechtstreekse gevolg is van een toerekenbare tekortkoming van
-                Qrispon. De totale cumulatieve aansprakelijkheid per gebeurtenis of reeks van
-                samenhangende gebeurtenissen is beperkt tot maximaal het bedrag (exclusief btw) dat
-                de Zakelijke Gebruiker heeft betaald voor de betreffende eenmalige aankoop, dan wel
-                in de twaalf (12) maanden voorafgaand aan de schadeveroorzakende gebeurtenis heeft
-                betaald voor het betreffende abonnement, met een absoluut maximum van{' '}
-                <strong>€ 500,-</strong> per jaar. Deze beperkingen gelden niet bij opzet of
-                bewuste roekeloosheid van de <strong>bedrijfsleiding</strong> van Qrispon;
-                aansprakelijkheid voor opzet of bewuste roekeloosheid van niet-leidinggevende
-                ondergeschikten of ingeschakelde hulppersonen (art. 6:76 BW) is uitgesloten.
+                aansprakelijkheid van Qrispon jegens Zakelijke Gebruikers — voor zover wettelijk
+                toegestaan — uitgesloten. Bij betaald zakelijk gebruik is Qrispon uitsluitend
+                aansprakelijk voor <strong>directe schade</strong> (uitsluitend de redelijke kosten
+                ter vaststelling van de oorzaak en omvang van de schade en redelijke kosten voor
+                herstel of vervangende functionaliteit, met uitsluiting van alle gevolgschade) die
+                het rechtstreekse gevolg is van een toerekenbare tekortkoming van Qrispon. De
+                totale cumulatieve aansprakelijkheid per gebeurtenis of reeks van samenhangende
+                gebeurtenissen is beperkt tot maximaal het bedrag (exclusief btw) dat de Zakelijke
+                Gebruiker heeft betaald voor de betreffende eenmalige aankoop, dan wel in de twaalf
+                (12) maanden voorafgaand aan de schadeveroorzakende gebeurtenis heeft betaald voor
+                het betreffende abonnement, met een maximum van <strong>€ 500,-</strong> per jaar,
+                voor zover wettelijk toegestaan. Deze beperkingen gelden niet bij opzet of bewuste
+                roekeloosheid van de bedrijfsleiding van Qrispon; aansprakelijkheid voor
+                hulppersonen (art. 6:76 BW) is uitgesloten voor zover wettelijk toegestaan.
               </p>
               <p>
-                <strong>5.3 Consumenten (B2C) &amp; wettelijke remedie-volgorde:</strong> De in dit
+                <strong>5.3 Consumenten (B2C) &amp; dwingend EU-/NL-recht:</strong> De in dit
                 artikel opgenomen uitsluitingen en beperkingen gelden jegens Consumenten uitsluitend{' '}
                 <em>voor zover wettelijk toegestaan</em>. Bij een eventueel gebrek aan conformiteit
                 van een betaalde digitale tool of dienst krijgt Qrispon eerst de gelegenheid tot
                 kosteloos <strong>herstel binnen een redelijke termijn</strong>, voordat een recht
                 op prijsvermindering of ontbinding ontstaat; ontbinding is uitgesloten bij een
                 tekortkoming van geringe betekenis. Niets in deze voorwaarden beperkt of sluit de
-                dwingendrechtelijke rechten en wettelijke conformiteitswaarborgen uit die aan
-                Consumenten toekomen op grond van het{' '}
+                dwingendrechtelijke rechten en aanspraken uit die voortvloeien uit Boek 6 en Titel
+                7.1AA van het{' '}
                 <a
                   href="https://wetten.overheid.nl/BWBR0005289"
                   target="_blank"
@@ -323,8 +352,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
                 >
                   <span>Implementatiewet digitale inhoud</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                </a>{' '}
-                en{' '}
+                </a>
+                ,{' '}
                 <a
                   href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770"
                   target="_blank"
@@ -332,6 +361,26 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
                   className="inline-flex items-center gap-1 font-semibold text-[#0066FF] underline"
                 >
                   <span>Richtlijn (EU) 2019/770</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+                , de{' '}
+                <a
+                  href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#0066FF] underline"
+                >
+                  <span>Richtlijn (EU) 2024/2853</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>{' '}
+                (productaansprakelijkheid voor software) en{' '}
+                <a
+                  href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#0066FF] underline"
+                >
+                  <span>art. 82 AVG</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
                 .
@@ -344,15 +393,20 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               Gebruiker Qrispon onverwijld na ontdekking schriftelijk en deugdelijk in gebreke
               heeft gesteld, waarbij aan Qrispon een redelijke termijn van ten minste 14 dagen wordt
               gegund om alsnog na te komen of het gebrek te herstellen, en Qrispon ook na afloop
-              van die termijn toerekenbaar tekort blijft schieten.
+              van die termijn toerekenbaar tekort blijft schieten (tenzij nakoming blijvend
+              onmogelijk is onder art. 6:74 lid 2 BW of verzuim van rechtswege intreedt onder art.
+              6:83 BW).
             </p>
             <p>
               <strong>5.5 Verzekeringsplafond als vangnet:</strong> Indien in rechte komt vast te
               staan dat een in dit artikel opgenomen uitsluiting of beperking niet kan worden
               ingeroepen, is de aansprakelijkheid van Qrispon — voor zover wettelijk toegestaan —
-              in ieder geval beperkt tot het bedrag dat in het desbetreffende geval onder de
-              bedrijfs- of beroepsaansprakelijkheidsverzekering van Qrispon daadwerkelijk wordt
-              uitgekeerd, vermeerderd met het eigen risico.
+              beperkt tot het bedrag dat in het desbetreffende geval onder de
+              aansprakelijkheidsverzekering van Qrispon daadwerkelijk wordt uitgekeerd. Indien geen
+              verzekeringsuitkering plaatsvindt, is de totale aansprakelijkheid — voor zover
+              wettelijk toegestaan — beperkt tot het door de Gebruiker voor de betreffende tool
+              betaalde factuurbedrag in de betreffende maand of het betreffende jaar tot het
+              overeengekomen maximum.
             </p>
           </article>
 
@@ -362,45 +416,46 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
             </h2>
             <p>
               <strong>6.1 Vrijwaring (Zakelijke Gebruikers):</strong> De Zakelijke Gebruiker
-              vrijwaart Qrispon volledig voor alle aanspraken van derden (waaronder opdrachtgevers,
-              eindklanten, toezichthouders, keuringsinstanties en netbeheerders) tot vergoeding van
-              schade, kosten (inclusief redelijke kosten van juridische bijstand) of boetes die
-              direct of indirect verband houden met het gebruik van de tools, rapportages of
-              berekeningen door de Zakelijke Gebruiker, dan wel met een schending van deze Algemene
-              Voorwaarden of rechten van derden door de Gebruiker.
+              vrijwaart Qrispon — voor zover wettelijk toegestaan — voor aanspraken van derden
+              (waaronder opdrachtgevers, eindklanten, toezichthouders, keuringsinstanties en
+              netbeheerders) tot vergoeding van schade, kosten of boetes voor zover deze
+              voortvloeien uit onrechtmatig handelen, onjuiste invoer, het niet-naleven van de
+              verificatieplicht uit art. 2.4 of een schending van deze Algemene Voorwaarden door de
+              Zakelijke Gebruiker.
             </p>
             <p>
               <strong>6.2 Overmacht (art. 6:75 BW):</strong> Qrispon is niet gehouden tot nakoming
               of schadevergoeding indien zij daartoe verhinderd wordt door overmacht, waaronder mede
-              verstaan cyberaanvallen, DDoS-aanvallen, storingen in telecommunicatie-, internet-,
-              cloud- of hostinginfrastructuur, uitval van externe databronnen of API’s, stroomuitval,
-              arbeidsongeschiktheid van sleutelpersoneel en wijzigingen in wet- of regelgeving.
-              Tegenover Consumenten laat dit bij betaalde diensten de eventuele wettelijke rechten
-              op herstel, prijsvermindering of ontbinding bij langdurige niet-levering onverlet.
+              verstaan externe cyberaanvallen of DDoS-aanvallen die ondanks redelijke
+              beveiligingsmaatregelen optreden, storingen in telecommunicatie-, internet-, cloud- of
+              hostinginfrastructuur, uitval van externe databronnen of API’s, stroomuitval en
+              wijzigingen in wet- of regelgeving. Indien een overmachtssituatie langer dan 30
+              dagen aanhoudt, kunnen beide partijen de overeenkomst kosteloos ontbinden met
+              pro-rata restitutie van vooruitbetaalde, niet-genoten vergoedingen. Tegenover
+              Consumenten blijven dwingende rechten bij langdurige niet-levering onverlet.
             </p>
             <p>
               <strong>6.3 Klachtplicht &amp; verjaring:</strong> Zakelijke Gebruikers dienen een
               vermeend gebrek of schadeoorzaak — voor zover wettelijk toegestaan en onverminderd
-              dwingendrechtelijke bepalingen — binnen <strong>14 dagen</strong> na ontdekking (of het
-              moment waarop zij dit redelijkerwijs hadden behoren te ontdekken) schriftelijk en
-              gemotiveerd te melden via{' '}
+              eventuele reflexwerking — binnen bekwame tijd en uiterlijk binnen <strong>30 dagen</strong>{' '}
+              na ontdekking schriftelijk en gemotiveerd te melden via{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
                 className="font-semibold text-[#0066FF] underline"
               >
                 {SITE_CONFIG.contact.email}
-              </a>
-              , bij gebreke waarvan ieder recht op herstel, vervanging of schadevergoeding vervalt
+              </a>{' '}
               (art. 6:89 BW). Iedere rechtsvordering van een Zakelijke Gebruiker verjaart door
-              verloop van <strong>12 maanden</strong> na het ontstaan van de vordering, voor zover
-              wettelijk toegestaan. Consumenten dienen een gebrek binnen bekwame tijd (
-              <strong>ten minste 2 maanden</strong> na ontdekking) te melden.
+              verloop van <strong>24 maanden</strong> na het ontstaan van de vordering, voor zover
+              wettelijk toegestaan. Voor Consumenten met betrekking tot betaalde digitale inhoud of
+              diensten gelden de wettelijke termijnen van titel 7.1AA BW, waaronder de wettelijke
+              verjaringstermijn van 2 jaar na vaststelling van een gebrek (art. 7:50ak BW).
             </p>
           </article>
 
           <article className="space-y-2.5">
             <h2 className="font-display text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
-              Artikel 7 — Intellectueel eigendom &amp; verboden gebruik
+              Artikel 7 — Intellectueel eigendom, rapportgebruik &amp; AVG
             </h2>
             <p>
               <strong>7.1 Intellectuele eigendomsrechten:</strong> Alle intellectuele
@@ -409,14 +464,22 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               websites en tools van Qrispon berusten uitsluitend bij Qrispon of haar licentiegevers.
             </p>
             <p>
-              <strong>7.2 Gebruiksrecht &amp; verboden handelingen:</strong> De Gebruiker verkrijgt
-              uitsluitend een beperkt, persoonlijk, niet-exclusief en niet-overdraagbaar recht om de
-              websites en tools te gebruiken overeenkomstig hun bestemming en deze Algemene
-              Voorwaarden. Het is niet toegestaan om de software, broncode, rekenmodellen of
-              uitkomsten te kopiëren, te decompileren, te reverse-engineeren, geautomatiseerd te
-              scrapen, door te verkopen of anderszins commercieel te exploiteren buiten het beoogde
-              gebruik van de tool, dan wel de werking, integriteit, beschikbaarheid of beveiliging
-              van de systemen van Qrispon of derden te verstoren.
+              <strong>7.2 Gebruiksrecht, eigen rapportages &amp; verboden handelingen:</strong> De
+              Gebruiker verkrijgt een beperkt, niet-exclusief en niet-overdraagbaar recht om de
+              websites en tools te gebruiken overeenkomstig hun bestemming. Zakelijke Gebruikers
+              mogen zelf gegenereerde exports en rapportages gebruiken binnen hun eigen
+              dienstverlening aan opdrachtgevers (met inachtneming van art. 2.4). Het is niet
+              toegestaan om de software, broncode of rekenmodellen zelf te kopiëren, te
+              decompileren, te reverse-engineeren, geautomatiseerd te scrapen of de veiligheid en
+              beschikbaarheid van de systemen te verstoren.
+            </p>
+            <p>
+              <strong>7.3 Privacy &amp; Verwerkersovereenkomst (art. 28 AVG):</strong> Waar tools
+              uitsluitend client-side in de browser werken, verzenden zij geen ingevoerde
+              persoonsgegevens naar Qrispon. Indien een betaalde of servergebaseerde tool ten
+              behoeve van een Zakelijke Gebruiker persoonsgegevens van diens eindklanten verwerkt,
+              is daarop een afzonderlijke Verwerkersovereenkomst (DPA) in de zin van art. 28 AVG
+              van toepassing voordat die verwerking plaatsvindt.
             </p>
           </article>
 
@@ -427,9 +490,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
             <p>
               <strong>8.1 Wijziging van de voorwaarden:</strong> Qrispon mag deze Algemene
               Voorwaarden wijzigen. De actuele versie is steeds beschikbaar via{' '}
-              <span className="font-mono text-xs">/algemene-voorwaarden</span>. Bij wezenlijke
-              wijzigingen die doorlopende abonnementen raken, stelt Qrispon de betrokken Gebruiker
-              vooraf op passende wijze in kennis.
+              <span className="font-mono text-xs">/algemene-voorwaarden</span>. Bij een wezenlijke,
+              nadelige wijziging voor een doorlopend Consumentenabonnement stelt Qrispon de
+              Consument vooraf op de hoogte en heeft de Consument het recht het abonnement vóór
+              inwerkingtreding kosteloos op te zeggen (art. 6:237 sub c BW).
             </p>
             <p>
               <strong>8.2 Klachten:</strong> Klachten of vragen over de dienstverlening kunnen
@@ -446,9 +510,12 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               <strong>8.3 Toepasselijk recht &amp; bevoegde rechter:</strong> Op deze Algemene
               Voorwaarden en alle rechtsverhoudingen tussen Qrispon en de Gebruiker is uitsluitend
               Nederlands recht van toepassing (met uitsluiting van het Weens Koopverdrag).
-              Geschillen met Zakelijke Gebruikers worden uitsluitend voorgelegd aan de bevoegde
-              rechter in het arrondissement waarin Qrispon statutair is gevestigd; voor Consumenten
-              geldt de op grond van de wet bevoegde rechter.
+              Geschillen met Zakelijke Gebruikers worden voorgelegd aan de bevoegde rechter in het
+              arrondissement waarin Qrispon is gevestigd, met dien verstande dat een kleine
+              Zakelijke Gebruiker die een beroep kan doen op reflexwerking van art. 6:237 sub n BW
+              gedurende één maand nadat Qrispon zich schriftelijk op dit beding beroept alsnog kan
+              kiezen voor de volgens de wet bevoegde rechter. Voor Consumenten geldt altijd de op
+              grond van de wet bevoegde rechter.
             </p>
             <p>
               <strong>8.4 Nietigheid &amp; conversie (art. 3:42 BW):</strong> Indien enige bepaling
@@ -459,9 +526,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               aansprakelijkheidsbeperking aansluit.
             </p>
             <p className="text-xs pt-2" style={{ color: 'var(--ink-muted)' }}>
-              Opmerking: deze voorwaarden zijn opgesteld ter voorbereiding op lancering. Laat de
-              definitieve tekst vóór commerciële ingebruikname en aansluiting op een betaalde
-              checkout toetsen door een Nederlands jurist of advocaat.
+              Opmerking: vóór de officiële lancering van betaalde B2C/B2B-tools (met name bij
+              veiligheids- of inspectietools) dienen rechtsvorm/KvK-gegevens te worden ingevuld, een
+              passende beroepsaansprakelijkheidsverzekering (BAV) te worden afgesloten en de
+              checkout-inrichting te worden getoetst door een Nederlands IT-/contractenrechtadvocaat.
             </p>
           </article>
         </div>
