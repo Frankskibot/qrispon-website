@@ -187,8 +187,8 @@ export const Hero: React.FC<HeroProps> = ({
           className="mt-4 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto"
           style={{ color: 'var(--ink-secondary)' }}
         >
-          Elke Qrispon-tool draait op een eigen, lichte website voor één concrete taak. Zoek direct
-          in het overzicht of kies een categorie om naar de juiste tool te gaan.
+          Elke Qrispon-tool draait op een eigen, lichte website of applicatie voor één concrete taak.
+          Zoek direct in het overzicht of kies een categorie om naar de juiste tool te gaan.
         </p>
 
         {/* Master Search Bar (TinyWow-style Command Center) */}
