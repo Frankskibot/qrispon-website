@@ -1,0 +1,16 @@
+# Qrispon
+
+> Eenvoudige apps, direct doelgericht — Heldere software voor elke dag en maatschappelijk nut.
+
+Qrispon ontwikkelt lichte, betrouwbare webapplicaties en Progressive Web Apps (PWA's) zonder overbodige ballast. Elke app richt zich op één helder doel: van alledaagse administratie tot maatschappelijke ondersteuning zoals mantelzorg-overdracht, buurtinitiatieven en nabestaandenzorg.
+
+## Kernprincipes
+- **Eenvoud voorop**: Alleen wat nodig is om de taak af te ronden.
+- **Maatschappelijk nut**: Software die mensen rust en overzicht geeft op belangrijke momenten.
+- **Privacy by Design**: Lokale opslag in de browser, geen advertentie-trackers, AVG-conform en opt-in analytics.
+- **Altijd beschikbaar**: Offline-first PWA voor Windows, Android en iOS.
+
+## Domeinen & Bronnen
+- Hoofdsite (Nederlands): https://www.qrispon.nl/
+- Internationaal (Engels): https://www.qrispon.com/
+- Uitgebreide AI-samenvatting: https://www.qrispon.nl/llms-full.txt

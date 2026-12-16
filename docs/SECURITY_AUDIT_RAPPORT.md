@@ -1,0 +1,95 @@
+# Beveiligings-, Privacy- & Kwaliteitsauditrapport — Qrispon Website
+
+**Project:** Qrispon Website (`qrispon-website`, v1.0.0)  
+**Doelmap:** `C:\Users\frank\OneDrive\Desktop\Qrispon\Website`  
+**Auditdatum:** 16 december 2026  
+**Auditor:** `security-auditor` (onafhankelijke 2-ronden audit)  
+**Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
+
+---
+
+## 1. Rolscheidingsverklaring
+
+Om belangenverstrengeling uit te sluiten is binnen deze opdracht strikte functiescheiding gehanteerd:
+
+- **Ontwikkeling (`builder-core` & `builder-ui`):** Verantwoordelijk voor architectuur, configuratie, build/PWA-setup, SEO/GEO, styling, data, validatie, UI-componenten en geautomatiseerde tests (`src/`, `index.html`, `public/`, `scripts/`, `colab/`, `package.json`, `vite.config.ts`).
+- **Onafhankelijke audit (`security-auditor`):** Heeft **nul** applicatiebroncode, configuratiebestanden, testbestanden of build-scripts geschreven of gewijzigd. De `security-auditor` heeft uitsluitend broncode en build-output gelezen, statische patroonscans uitgevoerd, de volledige verificatiesuite zelfstandig gedraaid na de laatste bouwwijziging en uitsluitend dit rapport (`docs/SECURITY_AUDIT_RAPPORT.md`) opgesteld.
+
+---
+
+## 2. Ronde 1 — Statische & Architecturale Audit
+
+### 2.1 Gecontroleerde bestanden en paden
+- **Beveiligingsheaders & CSP:** `index.html`, `public/_headers`
+- **Consent & Analytics:** `src/lib/consent.ts`, `src/lib/analytics.ts`, `src/config/site.ts`, `src/App.tsx`
+- **Invoervalidatie & Sanitisatie:** `src/lib/validation.ts`
+- **Interactieve UI-componenten:** `src/components/Header.tsx`, `src/components/CoreSimulator.tsx`, `src/components/UseCasesSection.tsx`, `src/components/ContactSection.tsx`, `src/components/CookieBanner.tsx`, `src/components/LegalModals.tsx`
+- **Build & Dependencies:** `package.json`, `vite.config.ts`, `src/main.tsx`
+- **Patroonscan:** Volledige scan over `src/**/*.ts`, `src/**/*.tsx` en `index.html`
+
+### 2.2 Onderzoekspunten & Verificatie
+| Controlepunt | Bevinding / Bewijs | Risico |
+| :--- | :--- | :--- |
+| **XSS-sinks (`dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `document.write`, `eval`, `new Function`)** | 0 treffers in `src/` en `index.html`. Alle gebruikersinvoer wordt via React-tekstnodes gerenderd. | Geen |
+| **Open redirects & onveilige URL/mailto-afhandeling** | Geen `window.open` of directe `location.href`-toewijzingen. `buildSafeMailtoHref` (`src/lib/validation.ts:86-98`) valideert ontvanger via `z.string().email()`, stript control-karakters, begrenst lengte (onderwerp 120, body 1500) en codeert met `encodeURIComponent`. | Geen |
+| **Externe links (`target="_blank"`)** | Enige `target="_blank"`-link (`src/components/LegalModals.tsx:119` naar `autoriteitpersoonsgegevens.nl`) bevat `rel="noopener noreferrer"` (`regel 120`). | Geen |
+| **Geëxposeerde secrets / tokens** | Geen hardcoded API-sleutels of tokens. Enige env-variabele is `VITE_GA4_MEASUREMENT_ID` (`src/lib/analytics.ts:20`), strikt gevalideerd met `GA4_ID_REGEX` (`/^G-[A-Z0-9]{6,15}$/`). | Geen |
+| **Content Security Policy (CSP) & HTTP-headers** | `index.html:9-12` en `public/_headers:1-8` bevatten strikte CSP (`default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, geen `'unsafe-inline'` of `'unsafe-eval'` in `script-src`) plus `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` en `HSTS`. | Geen |
+| **GA4 Consent Mode v2 (default-denied)** | `ensureDefaultConsentMode()` (`src/lib/analytics.ts:28-44`) zet `analytics_storage`, `ad_storage`, `ad_user_data` en `ad_personalization` standaard op `'denied'` (`wait_for_update: 500`). `initAnalyticsIfConsented()` (`regel 46-72`) breekt af vóór het aanmaken van het `googletagmanager.com/gtag/js`-scriptelement zolang geen expliciete opt-in bestaat. | Geen |
+| **Dependency-kwetsbaarheden (`npm audit --omit=dev`)** | `found 0 vulnerabilities` (exit code 0). | Geen |
+
+### 2.3 Status Ronde 1
+**PASS** — 0 Blocker-, 0 High- en 0 Medium-bevindingen.
+
+---
+
+## 3. Ronde 2 — Interactieve Audit, Randgevallen, AVG/NL-EU & Hercontrole
+
+### 3.1 Interactieve invoer, filters, formulieren & randgevallen
+1. **Kern-Simulator (`src/components/CoreSimulator.tsx` & `src/lib/validation.ts`):**
+   - Vrije invoer wordt geschoond met `sanitizePlainText(val, false)` (stript ASCII-controltekens `0`, `127` en `< 32`) en gevalideerd met `simulatorInputSchema` (min. 3, max. 160 tekens).
+   - XSS-payload (`<script>alert(1)</script><img src=x onerror=alert(1)>`) is geverifieerd als letterlijke tekstweergave zonder DOM-injectie.
+2. **Toepassingen & Filters (`src/components/UseCasesSection.tsx`):**
+   - Domein-, platform- en zoekfilters werken client-side op statische data zonder PII; zoekterm wordt geschoond via `sanitizePlainText(searchTerm, false).slice(0, 80)`.
+   - Detailmodal ondersteunt `Escape`-toetsafhandeling en veilige overdracht naar de simulator.
+3. **Contact- & Ideeformulier (`src/components/ContactSection.tsx`):**
+   - Volledig client-side en lokaal: geen netwerkverzoek, geen backend-opslag.
+   - Valideert `naam` (2–80), `organisatie` (max. 80), `categorie` (vaste enum), `bericht` (10–1000) en expliciete checkbox `lokaalAkkoord`.
+   - Genereert uitsluitend een kopieerbare samenvatting en een veilig gecodeerde `mailto:`-conceptlink.
+
+### 3.2 AVG / Telecommunicatiewet art. 11.7a & `localStorage`-hygiëne
+- **`localStorage`-gebruik (0 PII):**
+  - `qrispon_theme` (`src/components/Header.tsx:18,65`): uitsluitend `'light'` of `'dark'`.
+  - `qrispon_cookie_consent_v1` (`src/lib/consent.ts:22-27,51,104`): uitsluitend `{ necessary: true, analytics: boolean, updatedAt: string, version: 1 }`, gevalideerd met Zod bij uitlezen.
+  - Geen namen, e-mailadressen, formulierinvoer of tracking-ID's in `localStorage` of `sessionStorage`.
+- **Cookiebanner-pariteit (`src/components/CookieBanner.tsx`):**
+  - Knoppen *"Alleen noodzakelijk"* en *"Alles accepteren"* hebben gelijkwaardige visuele prominentie en aanraakgrootte (`min-h-[44px]`, `border-2 border-[#0066FF]`, gelijke padding en typografie).
+  - Granulaire voorkeuren hebben *Privacyvriendelijke statistieken (GA4)* standaard **UIT** (`analytics: false`).
+  - Banner is te allen tijde opnieuw te openen via de footer (*Cookie-instellingen aanpassen*).
+- **Wettelijke informatie (`src/components/LegalModals.tsx`):**
+  - Bevat Privacyverklaring (AVG art. 13/14 + link naar Autoriteit Persoonsgegevens), Cookieverklaring (Tw art. 11.7a), Colofon / Bedrijfsgegevens (BW 3:15d-vermelding) en Toegankelijkheidsverklaring (WCAG 2.1 AA).
+
+### 3.3 Offline PWA Build Outputs (`dist/`)
+- `dist/manifest.webmanifest`: Geldige PWA-manifestconfiguratie aanwezig (`display: "standalone"`, `start_url: "/"`, `lang: "nl"`, 192x192 & 512x512 iconen incl. `maskable`).
+- `dist/sw.js` + `dist/workbox-9c191d2f.js`: Workbox service worker gegenereerd met **61 precache entries (1173.33 KiB)** voor offline gebruik.
+
+### 3.4 Hercontrole & Zelfstandig Uitgevoerde Verificatiesuite
+Alle commando's zijn na de laatste bouwwijziging onafhankelijk door `security-auditor` uitgevoerd in `C:\Users\frank\OneDrive\Desktop\Qrispon\Website`:
+
+| Commando | Uitkomst | Details |
+| :--- | :--- | :--- |
+| `npm.cmd run typecheck` (`tsc -b`) | **GESLAAGD** (exit 0) | 0 TypeScript-fouten |
+| `npm.cmd run lint` (`eslint .`) | **GESLAAGD** (exit 0) | 0 lint-fouten of waarschuwingen |
+| `npm.cmd run test` (`vitest run`) | **GESLAAGD** (exit 0) | `src/__tests__/app.test.tsx`: **6/6 tests geslaagd** (thema-toggle, cookie-consent default-denied & opt-in, Kern-Simulator + XSS-payload, UseCases-filters & modal, Contact-validatie & mailto, Legal-modals) |
+| `npm.cmd run build` (`tsc -b && vite build`) | **GESLAAGD** (exit 0) | 1744 modules getransformeerd in 10.58s; `dist/index.html`, `dist/manifest.webmanifest`, `dist/sw.js` (61 precache entries) gegenereerd |
+| `npm.cmd run seo:check` (`node scripts/seo-geo-check.mjs`) | **GESLAAGD** (exit 0) | **38 geslaagd, 0 fouten** (SEO, GEO, PWA & security-headers) |
+| `npm.cmd audit --omit=dev` | **GESLAAGD** (exit 0) | `found 0 vulnerabilities` |
+
+---
+
+## 4. Eindoordeel & Ondertekening
+
+Alle controles in Ronde 1 en Ronde 2 zijn volledig doorlopen en geverifieerd zonder openstaande bevindingen.
+
+- **Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
+- **Ondertekend:** `security-auditor` — *Onafhankelijke Beveiligings-, Privacy- & Kwaliteitsaudit, 16 december 2026*
