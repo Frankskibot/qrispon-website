@@ -50,7 +50,7 @@ const CATEGORY_CARDS: CategoryCardConfig[] = [
   {
     id: 'cat-zakelijk',
     title: 'Zakelijk & ZZP',
-    subtitle: 'Inspecties, energie & zzp',
+    subtitle: 'Woninginspectie, GACS & net',
     accentColor: '#06B6D4',
     icon: Building2,
     selection: { domain: 'Zakelijk & ZZP', platform: 'Alle' },
@@ -59,7 +59,7 @@ const CATEGORY_CARDS: CategoryCardConfig[] = [
   {
     id: 'cat-maatschappelijk',
     title: 'Maatschappelijk nut',
-    subtitle: 'Zorg, buurt & steun',
+    subtitle: 'GPK Navigatie & Nabestaanden',
     accentColor: '#10B981',
     icon: HeartHandshake,
     selection: { domain: 'Maatschappelijk nut', platform: 'Alle' },
@@ -68,7 +68,7 @@ const CATEGORY_CARDS: CategoryCardConfig[] = [
   {
     id: 'cat-dagelijks',
     title: 'Dagelijks leven',
-    subtitle: 'Budget & vereniging',
+    subtitle: 'BatterijCheck, EV & auto',
     accentColor: '#0066FF',
     icon: Sparkles,
     selection: { domain: 'Dagelijks leven', platform: 'Alle' },

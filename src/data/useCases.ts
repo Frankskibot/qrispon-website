@@ -1,14 +1,14 @@
 export type UseCaseDomain = 'Dagelijks leven' | 'Maatschappelijk nut' | 'Zakelijk & ZZP';
 export type UseCasePlatform = 'Web' | 'Mobiel & PWA';
 export type ToolIconName =
-  | 'heart-handshake'
-  | 'clipboard-list'
-  | 'users'
-  | 'wallet'
-  | 'calendar-check'
-  | 'building-2'
+  | 'battery-charging'
+  | 'map-pin'
+  | 'car'
+  | 'activity'
+  | 'home'
   | 'zap'
-  | 'activity';
+  | 'building-2'
+  | 'heart-handshake';
 
 export interface QrisponTool {
   id: string;
@@ -30,8 +30,155 @@ export type UseCaseItem = QrisponTool;
 
 export const USE_CASES: QrisponTool[] = [
   {
-    id: 'nabestaanden-gids',
-    title: 'Nabestaanden-gids',
+    id: 'batterijcheck-nl',
+    title: 'BatterijCheck NL',
+    domain: 'Dagelijks leven',
+    platform: 'Web',
+    iconName: 'battery-charging',
+    toolUrl: 'https://batterijcheck.nl',
+    hostLabel: 'batterijcheck.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Thuisbatterij & Terugleverkosten Calculator: helpt Nederlandse huishoudens met zonnepanelen onafhankelijk en zonder verkooppraatjes te berekenen of een thuisbatterij financieel rendabel is.',
+    problemSolved:
+      'Huishoudens krijgen vaak tegenstrijdige en commercieel gekleurde adviezen over terugleverkosten, saldering en de terugverdientijd van een thuisbatterij.',
+    howItWorks: [
+      'Rekenmodel op basis van eigen jaarverbruik, opwek en terugleverkosten.',
+      'Geen verkooptrechter of verplichte offerte-aanvraag achteraf.',
+      'Dummy-voorbeeld van een compacte Qrispon-rekenhulp op een eigen domein.',
+    ],
+    privacyNote: 'Alleen energiegetallen voor de berekening; geen adres- of klantprofiel nodig.',
+  },
+  {
+    id: 'gpk-navigatie',
+    title: 'GPK Navigatie',
+    domain: 'Maatschappelijk nut',
+    platform: 'Mobiel & PWA',
+    iconName: 'map-pin',
+    toolUrl: 'https://gpknavigatie.nl',
+    hostLabel: 'gpknavigatie.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Voor mensen met een Gehandicaptenparkeerkaart (GPK) in Nederland: real-time parkeer- en navigatie-informatie, gemeentelijke regelgeving en automatische aanmeldondersteuning bij scanauto’s.',
+    problemSolved:
+      'Parkeerregels voor GPK-houders verschillen per gemeente en digitale aanmelding tegen scanauto’s is onderweg vaak omslachtig.',
+    howItWorks: [
+      'Direct overzicht van dichtstbijzijnde gehandicaptenparkeerplaatsen en lokale voorwaarden.',
+      'Snelle aanmeldhulp voor gemeenten die kentekenregistratie gebruiken.',
+      'Grote, rustige bediening voor onderweg op smartphone of tablet.',
+    ],
+    privacyNote: 'Dataminimalisatie: alleen benodigde locatie- en kentekeninvoer tijdens gebruik.',
+  },
+  {
+    id: 'tweedehands-auto-koop',
+    title: '2dehands Auto Koopadvies',
+    domain: 'Dagelijks leven',
+    platform: 'Web',
+    iconName: 'car',
+    toolUrl: 'https://autokoopcheck.nl',
+    hostLabel: 'autokoopcheck.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Ondersteunt particulieren bij het beslissen over en onderhandelen van een tweedehands auto voor een specifiek merk en type.',
+    problemSolved:
+      'Kopers missen bij een bezichtiging vaak de model-specifieke aandachtspunten, bekende kwalen en reële onderhandelingsruimte.',
+    howItWorks: [
+      'Compacte beslishulp per merk, model en bouwjaar met concrete controlepunten.',
+      'Heldere onderhandelingstips op basis van onderhoudshistorie en aandachtspunten.',
+      'Direct tijdens of vóór de proefrit te openen zonder account.',
+    ],
+    privacyNote: 'Geen verplicht profiel of koppeling met autodealers.',
+  },
+  {
+    id: 'netcongestie-hulp',
+    title: 'Netcongestie Hulp',
+    domain: 'Zakelijk & ZZP',
+    platform: 'Web',
+    iconName: 'activity',
+    toolUrl: 'https://netcongestiehulp.nl',
+    hostLabel: 'netcongestiehulp.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Voor zowel particulieren als bedrijven en adviseurs: helder inzicht in netcongestie, aansluitcapaciteit, piekbelasting en haalbare vervolgstappen.',
+    problemSolved:
+      'Onduidelijkheid over transportcapaciteit en piekbelasting vertraagt verduurzaming en uitbreiding bij zowel bedrijven als woningeigenaren.',
+    howItWorks: [
+      'Brengt gecontracteerd vermogen, piekverbruik en alternatieven overzichtelijk in kaart.',
+      'Toont concrete vervolgstappen voor energiebeheer, fasering of opslag.',
+      'Dummy-voorbeeld voor installateurs, adviseurs en eindgebruikers.',
+    ],
+    privacyNote: 'Aansluitgegevens blijven bij de gebruiker en worden niet verhandeld.',
+  },
+  {
+    id: 'nederlandse-woninginspectie',
+    title: 'Nederlandse Woninginspectie',
+    domain: 'Zakelijk & ZZP',
+    platform: 'Mobiel & PWA',
+    iconName: 'home',
+    toolUrl: 'https://woninginspectieapp.nl',
+    hostLabel: 'woninginspectieapp.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Mobile-first woninginspectie-app voor inspecteurs, makelaars en zzp’ers om bouwkundige opnames, foto’s en aandachtspunten op locatie vast te leggen.',
+    problemSolved:
+      'Op locatie werken inspecteurs vaak met losse foto’s en omslachtige formulieren die achteraf op kantoor opnieuw moeten worden overgetypt.',
+    howItWorks: [
+      'Gestructureerde opnamelijst per bouwdeel met directe fotokoppeling.',
+      'Ontworpen voor vlotte bediening met één hand tijdens een inspectieronde.',
+      'Levert een overzichtelijke samenvatting op zonder zware kantoorsoftware.',
+    ],
+    privacyNote: 'Alleen opnamegegevens die de inspecteur zelf vastlegt.',
+  },
+  {
+    id: 'evlaadcheck',
+    title: 'EVLaadcheck',
+    domain: 'Dagelijks leven',
+    platform: 'Web',
+    iconName: 'zap',
+    toolUrl: 'https://evlaadcheck.nl',
+    hostLabel: 'evlaadcheck.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Elektrische Auto Occasion Batterij- & LaadsnelheidCheck: helpt kopers van een gebruikte EV checken hoe snel de auto echt laadt (1-fase vs. 3-fase, DC-snelladen) en hoe je de accustatus beoordeelt.',
+    problemSolved:
+      'Bij gebruikte elektrische auto’s zijn boordladers (1-fase vs. 3-fase), werkelijke DC-laadsnelheid en accudegradatie vaak onduidelijk in advertenties.',
+    howItWorks: [
+      'Vergelijkt boordlader (AC) en snellaadcurve (DC) in begrijpelijke laadtijden.',
+      'Biedt een checklist om de accustatus (SoH) tijdens bezichtiging te beoordelen.',
+      'Geen verkooppraatjes; direct toepasbaar op elke occasion-advertentie.',
+    ],
+    privacyNote: 'Geen account nodig en geen tracking over autoportals heen.',
+  },
+  {
+    id: 'gacs-tool',
+    title: 'GACS Inventarisatie Tool',
+    domain: 'Zakelijk & ZZP',
+    platform: 'Mobiel & PWA',
+    iconName: 'building-2',
+    toolUrl: 'https://gacstool.nl',
+    hostLabel: 'gacstool.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Interactieve GACS-inventarisatieapp voor het opbouwen van portefeuilledossiers met foto’s, energielabelgegevens en plattegronden met aantekeningen.',
+    problemSolved:
+      'Voor gebouwenbeheerders en inspecteurs kost het opbouwen van een compleet GACS-dossier vaak onnodig veel handmatig knip- en plakwerk.',
+    howItWorks: [
+      'Combineert installatie-opname, foto’s en energielabelgegevens in één werkstroom.',
+      'Ondersteunt plattegronden met directe aantekeningen per gebouwonderdeel.',
+      'Dummy-voorbeeld voor zakelijke energie- en gebouwprofessionals.',
+    ],
+    privacyNote: 'Dossierinformatie blijft onder beheer van de uitvoerende gebruiker.',
+  },
+  {
+    id: 'nabestaanden-app',
+    title: 'Nabestaanden App',
     domain: 'Maatschappelijk nut',
     platform: 'Web',
     iconName: 'heart-handshake',
@@ -40,162 +187,15 @@ export const USE_CASES: QrisponTool[] = [
     isLive: false,
     statusLabel: 'Dummy-voorbeeld',
     shortSummary:
-      'Rustige, stapsgewijze begeleiding bij praktische regelzaken na een overlijden, zonder account of dataverzameling.',
+      'Rustige, stapsgewijze begeleiding bij praktische regelzaken na een overlijden, overzichtelijk per fase in heldere Nederlandse taal.',
     problemSolved:
       'Na een overlijden krijgen nabestaanden te maken met tientallen instanties tegelijk. Algemene portals zijn vaak te zakelijk of versnipperd.',
     howItWorks: [
-      'Draait op een eigen, lichte website zonder afleiding of commerciële pop-ups.',
       'Ingedeeld in overzichtelijke tijdfasen: eerste dagen, eerste weken en afronding.',
-      'Voortgang blijft uitsluitend lokaal in de browser van de gebruiker.',
+      'Heldere Nederlandse taal zonder juridisch jargon.',
+      'Geen accountverplichting of opdringerige meldingen.',
     ],
-    privacyNote: 'Geen account nodig, geen opslag van persoonsgegevens op servers.',
-  },
-  {
-    id: 'mantelzorg-overdracht',
-    title: 'Mantelzorg-overdracht',
-    domain: 'Maatschappelijk nut',
-    platform: 'Mobiel & PWA',
-    iconName: 'clipboard-list',
-    toolUrl: 'https://mantelzorgoverdracht.nl',
-    hostLabel: 'mantelzorgoverdracht.nl',
-    isLive: false,
-    statusLabel: 'Dummy-voorbeeld',
-    shortSummary:
-      'Eén compacte dagkaart waarmee familieleden en vrijwilligers afspraken, medicatie en aandachtspunten foutloos overdragen.',
-    problemSolved:
-      'Belangrijke zorgupdates verdwijnen snel in drukke groepschats, waardoor helpers onzeker zijn wat al gedaan is.',
-    howItWorks: [
-      'Drie vaste blokken: vandaag gedaan, afspraken en korte overdrachtsnotitie.',
-      'Grote, toegankelijke tikvelden die ook voor oudere helpers prettig werken.',
-      'Direct als zelfstandige PWA-app op het beginscherm te plaatsen.',
-    ],
-    privacyNote: 'Ontworpen voor dataminimalisatie: alleen noodzakelijke daginformatie.',
-  },
-  {
-    id: 'buurtklussen-bord',
-    title: 'Buurtklussen-bord',
-    domain: 'Maatschappelijk nut',
-    platform: 'Mobiel & PWA',
-    iconName: 'users',
-    toolUrl: 'https://buurtklussen.nl',
-    hostLabel: 'buurtklussen.nl',
-    isLive: false,
-    statusLabel: 'Dummy-voorbeeld',
-    shortSummary:
-      'Laagdrempelig wijkbord voor klusdagen, groenonderhoud of burenhulp zonder verplichte accounts of spreadsheets.',
-    problemSolved:
-      'Lokale initiatieven verzanden vaak in lange e-mailketens of zware projecttools waar vrijwilligers niet op inloggen.',
-    howItWorks: [
-      'Direct overzicht van openstaande taken, benodigd gereedschap en tijdstippen.',
-      'Intekenen met één tik en directe terugkoppeling naar de coördinator.',
-      'Blijft ook leesbaar op locaties met zwakke mobiele dekking.',
-    ],
-    privacyNote: 'Geen publieke profielen of tracking tussen verschillende buurten.',
-  },
-  {
-    id: 'rustige-budgetcheck',
-    title: 'Rustige Budgetcheck',
-    domain: 'Dagelijks leven',
-    platform: 'Mobiel & PWA',
-    iconName: 'wallet',
-    toolUrl: 'https://budgetcheck.nl',
-    hostLabel: 'budgetcheck.nl',
-    isLive: false,
-    statusLabel: 'Dummy-voorbeeld',
-    shortSummary:
-      'Eerlijk maand- en weekoverzicht van vaste lasten en opzegdata, volledig offline bruikbaar zonder bankkoppeling.',
-    problemSolved:
-      'Veel financiële apps vragen om volledige bankinzage, tonen advertenties of overweldigen met complexe grafieken.',
-    howItWorks: [
-      'Brengt vaste lasten en contract-einddata samen op één rustig scherm.',
-      'Rekent direct de vrije weekruimte uit in duidelijke cijfers.',
-      'Volledig offline te gebruiken op telefoon, tablet en desktop.',
-    ],
-    privacyNote: 'Financiële cijfers verlaten nooit jouw eigen apparaat.',
-  },
-  {
-    id: 'verenigings-presentie',
-    title: 'Verenigings-presentie',
-    domain: 'Dagelijks leven',
-    platform: 'Web',
-    iconName: 'calendar-check',
-    toolUrl: 'https://verenigingspresentie.nl',
-    hostLabel: 'verenigingspresentie.nl',
-    isLive: false,
-    statusLabel: 'Dummy-voorbeeld',
-    shortSummary:
-      'Snelle aanwezigheids- en bardienstlijst voor sportclubs, koren en vrijwilligersorganisaties zonder zwaar ledenportaal.',
-    problemSolved:
-      'Bestuurders en coaches verliezen wekelijks tijd aan losse afmeldingen via appjes en onleesbare Excel-bestanden.',
-    howItWorks: [
-      'Één overzichtelijke lijst voor de eerstvolgende training, repetitie of dienst.',
-      'Direct zien wie aanwezig is en of een taak nog bezet moet worden.',
-      'Geen advertenties, geen nieuwsbrieven en direct bruikbaar op een eigen adres.',
-    ],
-    privacyNote: 'Alleen voornaam of rol nodig; geen overbodige ledenprofielen.',
-  },
-  {
-    id: 'gacs-inspectiecheck',
-    title: 'GACS Inspectiecheck',
-    domain: 'Zakelijk & ZZP',
-    platform: 'Mobiel & PWA',
-    iconName: 'building-2',
-    toolUrl: 'https://gacscheck.nl',
-    hostLabel: 'gacscheck.nl',
-    isLive: false,
-    statusLabel: 'Dummy-voorbeeld',
-    shortSummary:
-      'Compacte veldinspectie- en GACS/EPBD-check voor gebouwautomatisering, energiebesparing en controlepunten voor inspecteurs en zzp’ers.',
-    problemSolved:
-      'Inspecteurs en technisch adviseurs werken op locatie vaak met losse Excel-lijsten of zware ERP-systemen die slecht werken op een tablet of zonder bereik.',
-    howItWorks: [
-      'Directe controlelijst per gebouwinstallatie, meetpunt en regelniveau.',
-      'Werkt ook offline in technische ruimtes en kelders zonder mobiel bereik.',
-      'Exporteert lokaal een helder inspectierapport voor opdrachtgever of dossier.',
-    ],
-    privacyNote: 'Inspectienotities blijven lokaal op het apparaat van de inspecteur of zzp’er.',
-  },
-  {
-    id: 'evlaadcheck',
-    title: 'EVlaadcheck',
-    domain: 'Zakelijk & ZZP',
-    platform: 'Mobiel & PWA',
-    iconName: 'zap',
-    toolUrl: 'https://evlaadcheck.nl',
-    hostLabel: 'evlaadcheck.nl',
-    isLive: false,
-    statusLabel: 'Dummy-voorbeeld',
-    shortSummary:
-      'Snelle opname- en keuringstool voor EV-laadpunten, groepenkastcapaciteit en opleverpunten voor installateurs en zzp’ers.',
-    problemSolved:
-      'Bij plaatsing of keuring van laadpalen raken foto’s, meterkastwaarden en opleverpunten snel verspreid over losse notities en mailtjes.',
-    howItWorks: [
-      'Vaste opnamestappen: aansluitwaarde, beveiliging, load-balancing en testmeting.',
-      'Duidelijke controlepunten die op locatie met één tik af te ronden zijn.',
-      'Direct als standalone PWA op telefoon of werk-tablet te gebruiken.',
-    ],
-    privacyNote: 'Geen cloud-verplichting; meetgegevens verlaten het apparaat niet ongevraagd.',
-  },
-  {
-    id: 'netcongestie-scan',
-    title: 'Netcongestie-scan',
-    domain: 'Zakelijk & ZZP',
-    platform: 'Web',
-    iconName: 'activity',
-    toolUrl: 'https://netcongestiescan.nl',
-    hostLabel: 'netcongestiescan.nl',
-    isLive: false,
-    statusLabel: 'Dummy-voorbeeld',
-    shortSummary:
-      'Helder eerste inzicht in aansluitcapaciteit, piekbelasting en vervolgopties bij netcongestie voor ondernemers, adviseurs en zzp’ers.',
-    problemSolved:
-      'Ondernemers en energieadviseurs verdwalen in versnipperde netbeheerderskaarten en taaie technische tabellen als zij uitbreiding of verzwaring willen toetsen.',
-    howItWorks: [
-      'Brengt gecontracteerd vermogen, piekuren en ruimte voor opslag of sturing samen.',
-      'Geeft in heldere taal aan welke vervolgstappen of alternatieven realistisch zijn.',
-      'Geen verplicht account of langdurig adviestraject vooraf nodig.',
-    ],
-    privacyNote: 'Verbruiks- en aansluitprofielen blijven volledig lokaal in de browser.',
+    privacyNote: 'Geen account nodig; maximale rust en privacy op een kwetsbaar moment.',
   },
 ];
 

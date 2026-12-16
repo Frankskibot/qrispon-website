@@ -9,13 +9,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'wat-is-qrispon',
     question: 'Hoe werkt de centrale Qrispon tool-hub?',
     answer:
-      'Qrispon.nl is het centrale overzichtspunt van waaruit je alle losse Qrispon-tools kunt vinden en openen. Elke tool draait op een eigen, lichte website (zoals nabestaanden.qrispon.nl) voor één specifieke taak, zonder zwaar alles-in-één portaal.',
+      'Qrispon.nl is het centrale overzichtspunt van waaruit je alle losse Qrispon-tools kunt vinden en openen. Elke tool draait op een eigen, lichte website (zoals batterijcheck.nl, gacstool.nl of nabestaanden.nl) voor één specifieke taak, zonder zwaar alles-in-één portaal.',
   },
   {
     id: 'voor-wie-is-qrispon',
     question: 'Voor wie zijn de tools van Qrispon bedoeld?',
     answer:
-      'Qrispon-tools zijn bedoeld voor zowel particulieren (voor dagelijks leven en maatschappelijke regelzaken zoals nabestaanden- en mantelzorgondersteuning) als zakelijke gebruikers (zoals zzp’ers, inspecteurs, installateurs en ondernemers die snel en doelgericht willen werken).',
+      'Qrispon-tools zijn bedoeld voor zowel particulieren (zoals BatterijCheck NL, EVLaadcheck, 2dehands Auto Koopadvies, GPK Navigatie en de Nabestaanden App) als zakelijke gebruikers (zoals Nederlandse Woninginspectie, GACS Inventarisatie Tool en Netcongestie Hulp voor zzp’ers, inspecteurs, installateurs en adviseurs).',
   },
   {
     id: 'hoe-gaat-qrispon-om-met-privacy',

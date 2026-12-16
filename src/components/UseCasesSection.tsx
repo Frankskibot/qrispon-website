@@ -2,18 +2,18 @@ import React, { useEffect, useState } from 'react';
 import {
   Activity,
   ArrowRight,
+  BatteryCharging,
   Building2,
-  CalendarCheck,
-  ClipboardList,
+  Car,
   ExternalLink,
   Globe,
   HeartHandshake,
+  Home,
   Info,
+  MapPin,
   PlusCircle,
   Search,
   Smartphone,
-  Users,
-  Wallet,
   X,
   Zap,
 } from 'lucide-react';
@@ -54,14 +54,14 @@ const PLATFORM_FILTERS: Array<'Alle' | UseCasePlatform> = [
 ];
 
 const TOOL_ICON_MAP: Record<ToolIconName, React.ComponentType<{ className?: string }>> = {
-  'heart-handshake': HeartHandshake,
-  'clipboard-list': ClipboardList,
-  users: Users,
-  wallet: Wallet,
-  'calendar-check': CalendarCheck,
-  'building-2': Building2,
-  zap: Zap,
+  'battery-charging': BatteryCharging,
+  'map-pin': MapPin,
+  car: Car,
   activity: Activity,
+  home: Home,
+  zap: Zap,
+  'building-2': Building2,
+  'heart-handshake': HeartHandshake,
 };
 
 const DOMAIN_ACCENT_MAP: Record<UseCaseDomain, { hex: string; badgeClass: string }> = {

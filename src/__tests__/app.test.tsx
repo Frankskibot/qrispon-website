@@ -84,28 +84,35 @@ describe('Qrispon Tool-Hub Website', () => {
       name: /losse, doelgerichte tools op hun eigen website/i,
     });
 
-    // Click Hero category card "Zakelijk & ZZP" (inspecties & zzp'ers)
+    // Click Hero category card "Zakelijk & ZZP" (Woninginspectie, GACS & net)
     const categoryGroup = screen.getByRole('group', { name: /snelle toolcategorieën/i });
     await user.click(within(categoryGroup).getByRole('button', { name: /zakelijk & zzp/i }));
-    expect(within(toolsSection).getByText('GACS Inspectiecheck')).toBeInTheDocument();
-    expect(within(toolsSection).getByText('EVlaadcheck')).toBeInTheDocument();
-    expect(within(toolsSection).getByText('Netcongestie-scan')).toBeInTheDocument();
-    expect(within(toolsSection).queryByText('Nabestaanden-gids')).not.toBeInTheDocument();
+    expect(within(toolsSection).getByText('Netcongestie Hulp')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('Nederlandse Woninginspectie')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('GACS Inventarisatie Tool')).toBeInTheDocument();
+    expect(within(toolsSection).queryByText('Nabestaanden App')).not.toBeInTheDocument();
 
-    // Click Hero category card "Dagelijks leven"
+    // Click Hero category card "Dagelijks leven" (BatterijCheck, EV & auto)
     await user.click(within(categoryGroup).getByRole('button', { name: /dagelijks leven/i }));
-    expect(within(toolsSection).getByText('Rustige Budgetcheck')).toBeInTheDocument();
-    expect(within(toolsSection).queryByText('Nabestaanden-gids')).not.toBeInTheDocument();
+    expect(within(toolsSection).getByText('BatterijCheck NL')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('2dehands Auto Koopadvies')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('EVLaadcheck')).toBeInTheDocument();
+    expect(within(toolsSection).queryByText('Nabestaanden App')).not.toBeInTheDocument();
+
+    // Click Hero category card "Maatschappelijk nut" (GPK Navigatie & Nabestaanden)
+    await user.click(within(categoryGroup).getByRole('button', { name: /maatschappelijk nut/i }));
+    expect(within(toolsSection).getByText('GPK Navigatie')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('Nabestaanden App')).toBeInTheDocument();
 
     // Reset via "Alle tools" category card and search for Nabestaanden
     await user.click(within(categoryGroup).getByRole('button', { name: /alle tools/i }));
     await user.type(heroSearch, 'Nabestaanden');
     expect(screen.getByText(/1 van 8 dummy-voorbeelden gevonden/i)).toBeInTheDocument();
-    expect(within(toolsSection).getByText('Nabestaanden-gids')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('Nabestaanden App')).toBeInTheDocument();
 
     // Open tool detail modal and verify separate domain badge
     await user.click(within(toolsSection).getByRole('button', { name: /bekijk tool & adres/i }));
-    const dialog = screen.getByRole('dialog', { name: 'Nabestaanden-gids' });
+    const dialog = screen.getByRole('dialog', { name: 'Nabestaanden App' });
     expect(within(dialog).getByText('nabestaanden.nl')).toBeInTheDocument();
     await user.click(within(dialog).getByRole('button', { name: /sluit detailvenster/i }));
 
@@ -145,7 +152,8 @@ describe('Qrispon Tool-Hub Website', () => {
     render(<App />);
 
     expect(screen.getByText(/let op: dit zijn dummy-voorbeelden\./i)).toBeInTheDocument();
-    expect(screen.getAllByText(/dummy-voorbeeld/i).length).toBeGreaterThanOrEqual(5);
+    expect(screen.getAllByText(/dummy-voorbeeld/i).length).toBeGreaterThanOrEqual(8);
+    expect(screen.getByRole('heading', { name: /mist u een micro-app\?/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /micro-app aanvragen/i }));
     const categorySelect = screen.getByLabelText(/onderwerp \*/i) as HTMLSelectElement;

@@ -10,14 +10,14 @@
 ## Belangrijkste onderdelen op de website
 1. **Centrale Tool-Hub & Zoekbalk (`#tools`)**: Een overzichtelijke hub waar bezoekers direct kunnen zoeken en filteren tussen alle losse Qrispon-tools (*Alle tools*, *Zakelijk & ZZP*, *Maatschappelijk nut*, *Dagelijks leven*) en meteen het eigen website-adres van elke applicatie kunnen openen of bekijken.
 2. **Dummy-voorbeelden (illustratieve losse tool-websites)**:
-   - *Nabestaanden-gids* (`nabestaanden.nl` — Maatschappelijk nut, algemeen en zonder persoonsgegevens)
-   - *Mantelzorg-overdracht* (`mantelzorgoverdracht.nl` — Maatschappelijk nut)
-   - *Buurtklussen-bord* (`buurtklussen.nl` — Maatschappelijk nut)
-   - *Rustige Budgetcheck* (`budgetcheck.nl` — Dagelijks leven)
-   - *Verenigings-presentie* (`verenigingspresentie.nl` — Dagelijks leven)
-   - *GACS Inspectiecheck* (`gacscheck.nl` — Zakelijk & ZZP, inspecties)
-   - *EVlaadcheck* (`evlaadcheck.nl` — Zakelijk & ZZP, inspecties & laadpunten)
-   - *Netcongestie-scan* (`netcongestiescan.nl` — Zakelijk & ZZP, energie & advies)
+   - *BatterijCheck NL* (`batterijcheck.nl` — Dagelijks leven, thuisbatterij & terugleverkosten calculator)
+   - *GPK Navigatie* (`gpknavigatie.nl` — Maatschappelijk nut, parkeer- en navigatiehulp voor gehandicaptenparkeerkaart)
+   - *2dehands Auto Koopadvies* (`autokoopcheck.nl` — Dagelijks leven, beslis- en onderhandelingshulp voor occasions)
+   - *Netcongestie Hulp* (`netcongestiehulp.nl` — Zakelijk & ZZP, inzicht in aansluitcapaciteit en piekbelasting)
+   - *Nederlandse Woninginspectie* (`woninginspectieapp.nl` — Zakelijk & ZZP, mobile-first bouwkundige opnames)
+   - *EVLaadcheck* (`evlaadcheck.nl` — Dagelijks leven, 1-fase/3-fase/DC laadsnelheid en accustatus)
+   - *GACS Inventarisatie Tool* (`gacstool.nl` — Zakelijk & ZZP, interactieve GACS-portefeuilledossiers)
+   - *Nabestaanden App* (`nabestaanden.nl` — Maatschappelijk nut, stapsgewijze regelzaken na een overlijden)
 3. **Missie & Kernwaarden (`#missie`)**:
    - Eén taak per website — Geen alles-in-één doolhof
    - Privacy & NL/EU-waarborg (0 trackers actief, AVG / WCAG AA)
