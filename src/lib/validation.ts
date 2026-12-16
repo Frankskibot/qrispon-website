@@ -34,6 +34,18 @@ export const contactCategories = [
   'Toegankelijkheid of feedback',
 ] as const;
 
+export const microAppDomains = [
+  'Dagelijks leven',
+  'Maatschappelijk nut',
+  'Beide',
+] as const;
+
+export const microAppPlatforms = [
+  'Web',
+  'Mobiel & PWA',
+  'Beide',
+] as const;
+
 export const contactFormSchema = z.object({
   naam: z
     .string()
@@ -53,6 +65,8 @@ export const contactFormSchema = z.object({
   categorie: z.enum(contactCategories, {
     message: 'Kies een geldige categorie.',
   }),
+  gewenstDomein: z.enum(microAppDomains).optional(),
+  gewenstPlatform: z.enum(microAppPlatforms).optional(),
   bericht: z
     .string()
     .transform((val) => sanitizePlainText(val, true))

@@ -24,6 +24,7 @@ export interface HeroProps {
   activePlatform: 'Alle' | UseCasePlatform;
   onSelectCategory: (selection: HeroCategorySelection) => void;
   onOpenCommandPalette: () => void;
+  onRequestMicroApp: () => void;
 }
 
 interface CategoryCardConfig {
@@ -145,6 +146,7 @@ export const Hero: React.FC<HeroProps> = ({
   activePlatform,
   onSelectCategory,
   onOpenCommandPalette,
+  onRequestMicroApp,
 }) => {
   const handleCategoryClick = (selection: HeroCategorySelection) => {
     onSelectCategory(selection);
@@ -252,7 +254,14 @@ export const Hero: React.FC<HeroProps> = ({
             className="mt-2.5 text-xs font-medium tabular-nums"
             style={{ color: 'var(--ink-muted)' }}
           >
-            {matchingCount} van {totalCount} tools gevonden · 100% gratis &amp; privacy-vriendelijk
+            {matchingCount} van {totalCount} dummy-voorbeelden gevonden ·{' '}
+            <button
+              type="button"
+              onClick={onRequestMicroApp}
+              className="font-semibold text-[#0066FF] underline underline-offset-2 hover:opacity-80"
+            >
+              Verzoek voor een nieuwe micro-app indienen
+            </button>
           </p>
         </div>
 

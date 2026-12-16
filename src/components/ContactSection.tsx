@@ -1,12 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Copy, Mail, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import {
   buildSafeMailtoHref,
   contactCategories,
   contactFormSchema,
+  microAppDomains,
+  microAppPlatforms,
   type ContactFormValues,
 } from '../lib/validation';
+
+export interface MicroAppRequestSignal {
+  id: number;
+  topic?: string;
+}
+
+export interface ContactSectionProps {
+  requestSignal?: MicroAppRequestSignal | null;
+}
 
 interface FieldErrors {
   naam?: string;
@@ -16,11 +27,13 @@ interface FieldErrors {
   lokaalAkkoord?: string;
 }
 
-export const ContactSection: React.FC = () => {
+export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal }) => {
   const [formValues, setFormValues] = useState<ContactFormValues>({
     naam: '',
     organisatie: '',
     categorie: contactCategories[0],
+    gewenstDomein: microAppDomains[0],
+    gewenstPlatform: microAppPlatforms[2],
     bericht: '',
     lokaalAkkoord: false,
   });
@@ -28,6 +41,18 @@ export const ContactSection: React.FC = () => {
   const [generatedSummary, setGeneratedSummary] = useState<string | null>(null);
   const [mailtoHref, setMailtoHref] = useState<string>('#contact');
   const [copied, setCopied] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!requestSignal) return;
+    setFormValues((prev) => ({
+      ...prev,
+      categorie: 'Idee voor een micro-app',
+      bericht:
+        requestSignal.topic && !prev.bericht.trim()
+          ? requestSignal.topic
+          : prev.bericht,
+    }));
+  }, [requestSignal]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -47,12 +72,15 @@ export const ContactSection: React.FC = () => {
 
     setErrors({});
     const data = parsed.data;
+    const isMicroAppRequest = data.categorie === 'Idee voor een micro-app';
     const summaryLines = [
       `Categorie: ${data.categorie}`,
       `Naam: ${data.naam}`,
       data.organisatie ? `Organisatie / Buurt: ${data.organisatie}` : null,
+      isMicroAppRequest && data.gewenstDomein ? `Gewenst domein: ${data.gewenstDomein}` : null,
+      isMicroAppRequest && data.gewenstPlatform ? `Gewenst platform: ${data.gewenstPlatform}` : null,
       '',
-      'Bericht:',
+      'Bericht / Verzoek:',
       data.bericht,
     ].filter((line): line is string => line !== null);
 
@@ -90,19 +118,19 @@ export const ContactSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-4">
             <p className="text-xs font-bold uppercase tracking-wider text-[#10B981]">
-              Contact &amp; Ideeën
+              Micro-app verzoek &amp; Contact
             </p>
             <h2
               id="contact-heading"
               className="text-2xl sm:text-3xl font-bold tracking-tight"
               style={{ color: 'var(--ink-primary)' }}
             >
-              Deel een idee of maatschappelijk vraagstuk
+              Verzoek indienen voor een micro-app of contact opnemen
             </h2>
             <p className="text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-              Heb je een situatie waarin software nu te ingewikkeld is? Beschrijf het kort. Dit
-              formulier stuurt niets naar een externe server, maar maakt lokaal in je browser een
-              klare samenvatting en e-mailconcept.
+              Heeft u een dagelijks of maatschappelijk knelpunt waarvoor een eenvoudige app uitkomst
+              biedt? Dien uw verzoek in. Dit formulier stuurt niets naar een server, maar maakt lokaal
+              in uw browser een klare samenvatting en e-mailconcept.
             </p>
 
             <div
@@ -234,6 +262,76 @@ export const ContactSection: React.FC = () => {
                   ))}
                 </select>
               </div>
+
+              {formValues.categorie === 'Idee voor een micro-app' && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="contact-gewenst-domein"
+                      className="block text-sm font-semibold mb-1.5"
+                      style={{ color: 'var(--ink-primary)' }}
+                    >
+                      Gewenst domein
+                    </label>
+                    <select
+                      id="contact-gewenst-domein"
+                      name="gewenstDomein"
+                      value={formValues.gewenstDomein ?? microAppDomains[0]}
+                      onChange={(e) =>
+                        setFormValues((prev) => ({
+                          ...prev,
+                          gewenstDomein: e.target.value as ContactFormValues['gewenstDomein'],
+                        }))
+                      }
+                      className="min-h-[44px] w-full rounded-xl border px-3.5 py-2 text-sm"
+                      style={{
+                        backgroundColor: 'var(--bg-page)',
+                        borderColor: 'var(--border-subtle)',
+                        color: 'var(--ink-primary)',
+                      }}
+                    >
+                      {microAppDomains.map((dom) => (
+                        <option key={dom} value={dom}>
+                          {dom}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-gewenst-platform"
+                      className="block text-sm font-semibold mb-1.5"
+                      style={{ color: 'var(--ink-primary)' }}
+                    >
+                      Gewenst platform
+                    </label>
+                    <select
+                      id="contact-gewenst-platform"
+                      name="gewenstPlatform"
+                      value={formValues.gewenstPlatform ?? microAppPlatforms[2]}
+                      onChange={(e) =>
+                        setFormValues((prev) => ({
+                          ...prev,
+                          gewenstPlatform: e.target.value as ContactFormValues['gewenstPlatform'],
+                        }))
+                      }
+                      className="min-h-[44px] w-full rounded-xl border px-3.5 py-2 text-sm"
+                      style={{
+                        backgroundColor: 'var(--bg-page)',
+                        borderColor: 'var(--border-subtle)',
+                        color: 'var(--ink-primary)',
+                      }}
+                    >
+                      {microAppPlatforms.map((plat) => (
+                        <option key={plat} value={plat}>
+                          {plat}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette';
-import { ContactSection } from './components/ContactSection';
+import { ContactSection, type MicroAppRequestSignal } from './components/ContactSection';
 import { CookieBanner } from './components/CookieBanner';
 import { FaqGeoSection } from './components/FaqGeoSection';
 import { Footer } from './components/Footer';
@@ -58,6 +58,8 @@ export const App: React.FC = () => {
   );
   const [activeLegalModal, setActiveLegalModal] = useState<LegalModalType>(null);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
+  const [microAppRequestSignal, setMicroAppRequestSignal] =
+    useState<MicroAppRequestSignal | null>(null);
 
   useEffect(() => {
     initAnalyticsIfConsented();
@@ -119,6 +121,16 @@ export const App: React.FC = () => {
     setSearchQuery('');
   };
 
+  const handleRequestMicroApp = (suggestedTopic?: string) => {
+    setMicroAppRequestSignal({
+      id: Date.now(),
+      topic: suggestedTopic,
+    });
+    const contactEl = document.getElementById('contact');
+    if (contactEl && typeof contactEl.scrollIntoView === 'function') {
+      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
   const handleNavItemClick = (itemId: string) => {
     if (itemId === 'tools') {
       setDomainFilter('Alle');
@@ -161,6 +173,7 @@ export const App: React.FC = () => {
           activePlatform={platformFilter}
           onSelectCategory={handleSelectHeroCategory}
           onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+          onRequestMicroApp={() => handleRequestMicroApp()}
         />
         <UseCasesSection
           tools={filteredTools}
@@ -173,10 +186,11 @@ export const App: React.FC = () => {
           onResetFilters={handleResetFilters}
           selectedTool={selectedTool}
           onSelectTool={setSelectedTool}
+          onRequestMicroApp={handleRequestMicroApp}
         />
         <MissionValues />
         <FaqGeoSection />
-        <ContactSection />
+        <ContactSection requestSignal={microAppRequestSignal} />
       </main>
 
       <Footer

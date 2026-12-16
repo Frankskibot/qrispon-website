@@ -90,7 +90,7 @@ describe('Qrispon Tool-Hub Website', () => {
     // Reset via "Alle tools" category card and search for Nabestaanden
     await user.click(within(categoryGroup).getByRole('button', { name: /alle tools/i }));
     await user.type(heroSearch, 'Nabestaanden');
-    expect(screen.getByText(/1 van 5 tools gevonden/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 van 5 dummy-voorbeelden gevonden/i)).toBeInTheDocument();
     expect(within(toolsSection).getByText('Nabestaanden-gids')).toBeInTheDocument();
 
     // Open tool detail modal and verify separate domain badge
@@ -105,7 +105,7 @@ describe('Qrispon Tool-Hub Website', () => {
     await user.type(heroSearch, xssPayload);
     expect(document.querySelector('script')).toBeNull();
     expect(document.querySelector('img[src="x"]')).toBeNull();
-    expect(screen.getByText(/0 van 5 tools gevonden/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 van 5 dummy-voorbeelden gevonden/i)).toBeInTheDocument();
   });
 
   it('validates Contact form and generates local copyable summary & mailto draft', async () => {
@@ -125,8 +125,23 @@ describe('Qrispon Tool-Hub Website', () => {
 
     const summaryRegion = screen.getByRole('region', { name: /gegenereerde samenvatting/i });
     expect(summaryRegion).toHaveTextContent('Sanne de Vries');
+    expect(summaryRegion).toHaveTextContent(/gewenst domein/i);
     const mailtoLink = within(summaryRegion).getByRole('link', { name: /open in e-mailprogramma/i });
     expect(mailtoLink.getAttribute('href')).toMatch(/^mailto:contact@qrispon\.nl\?subject=/);
+  });
+
+  it('clearly labels dummy examples and supports requesting a new micro-app', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByText(/let op: dit zijn dummy-voorbeelden\./i)).toBeInTheDocument();
+    expect(screen.getAllByText(/dummy-voorbeeld/i).length).toBeGreaterThanOrEqual(5);
+
+    await user.click(screen.getByRole('button', { name: /micro-app aanvragen/i }));
+    const categorySelect = screen.getByLabelText(/onderwerp \*/i) as HTMLSelectElement;
+    expect(categorySelect.value).toBe('Idee voor een micro-app');
+    expect(screen.getByLabelText(/gewenst domein/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/gewenst platform/i)).toBeInTheDocument();
   });
 
   it('opens and closes Legal modals and verifies Studio Bento Grid', async () => {

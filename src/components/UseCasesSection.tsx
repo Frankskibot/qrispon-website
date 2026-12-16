@@ -6,6 +6,8 @@ import {
   ExternalLink,
   Globe,
   HeartHandshake,
+  Info,
+  PlusCircle,
   Search,
   Smartphone,
   Users,
@@ -32,6 +34,7 @@ export interface UseCasesSectionProps {
   onResetFilters: () => void;
   selectedTool: QrisponTool | null;
   onSelectTool: (tool: QrisponTool | null) => void;
+  onRequestMicroApp: (suggestedTopic?: string) => void;
 }
 
 const DOMAIN_FILTERS: Array<'Alle' | UseCaseDomain> = [
@@ -193,6 +196,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
   onResetFilters,
   selectedTool,
   onSelectTool,
+  onRequestMicroApp,
 }) => {
   const [localCloseFallback, setLocalCloseFallback] = useState(false);
 
@@ -218,9 +222,9 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
       style={{ borderColor: 'var(--border-subtle)' }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-8">
+        <div className="max-w-3xl mb-6">
           <p className="text-xs font-bold uppercase tracking-wider text-[#06B6D4] mb-2">
-            Qrispon Tool-Overzicht
+            Qrispon Tool-Overzicht · Dummy-voorbeelden
           </p>
           <h2
             id="tools-heading"
@@ -230,9 +234,41 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             Losse, doelgerichte tools op hun eigen website
           </h2>
           <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-            Elke applicatie heeft een eigen domein en doet precies één ding goed. Filter op domein,
-            platform of trefwoord om direct bij de juiste tool te komen.
+            Elke applicatie krijgt een eigen domein en doet precies één ding goed. De onderstaande
+            kaarten zijn <strong>dummy-voorbeelden</strong> om te laten zien wat Qrispon kan
+            ontwikkelen.
           </p>
+        </div>
+
+        {/* Dummy-voorbeelden disclaimer + Micro-app request CTA */}
+        <div
+          role="note"
+          aria-label="Toelichting dummy-voorbeelden en verzoek indienen"
+          className="rounded-2xl border p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          style={{
+            backgroundColor: 'var(--bg-card)',
+            borderColor: 'rgba(6, 182, 212, 0.45)',
+          }}
+        >
+          <div className="flex items-start gap-3">
+            <Info className="w-5 h-5 text-[#06B6D4] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+              <strong className="font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                Let op: dit zijn dummy-voorbeelden.
+              </strong>{' '}
+              De getoonde tools en <span className="font-mono">*.qrispon.nl</span>-adressen zijn
+              illustratief en nog niet live. Heeft u een concreet idee voor uw eigen situatie of
+              organisatie?
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onRequestMicroApp()}
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#0052CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+          >
+            <PlusCircle className="w-4 h-4" aria-hidden="true" />
+            <span>Micro-app aanvragen</span>
+          </button>
         </div>
 
         {/* Filters & Synced Search */}
@@ -371,6 +407,44 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                 onOpenDetail={onSelectTool}
               />
             ))}
+
+            {/* Dedicated CTA card for requesting a custom micro-app */}
+            <article
+              className="flex flex-col justify-between rounded-2xl border-2 border-dashed p-5 sm:p-6 transition-colors hover:border-[#0066FF]"
+              style={{
+                backgroundColor: 'var(--bg-card)',
+                borderColor: 'rgba(6, 182, 212, 0.5)',
+              }}
+            >
+              <div>
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#06B6D4]/15 text-[#06B6D4] mb-4">
+                  <PlusCircle className="w-6 h-6" aria-hidden="true" />
+                </span>
+                <span className="inline-block rounded-full bg-[#0066FF]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#0066FF] mb-2">
+                  Eigen verzoek
+                </span>
+                <h3
+                  className="font-display text-lg font-bold tracking-tight"
+                  style={{ color: 'var(--ink-primary)' }}
+                >
+                  Mist u een micro-app?
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                  Dien een verzoek in voor een eenvoudige web- of mobiele tool voor dagelijks
+                  gebruik of maatschappelijk nut.
+                </p>
+              </div>
+              <div className="mt-5 pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                <button
+                  type="button"
+                  onClick={() => onRequestMicroApp()}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-2 text-sm font-semibold text-[#0B192C] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                >
+                  <span>Verzoek indienen</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
           </div>
         )}
       </div>
@@ -427,7 +501,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             >
               <div className="min-w-0">
                 <span className="block text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
-                  Eigen website-adres
+                  Voorbeeldadres (dummy)
                 </span>
                 <span className="block font-mono text-sm font-semibold truncate" style={{ color: 'var(--ink-primary)' }}>
                   {selectedTool.hostLabel}
@@ -486,14 +560,18 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
               ) : (
-                <a
-                  href="#contact"
-                  onClick={() => onSelectTool(null)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const topic = selectedTool.title;
+                    onSelectTool(null);
+                    onRequestMicroApp(`Verzoek op basis van dummy-voorbeeld "${topic}": `);
+                  }}
                   className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
                 >
-                  <span>Vraag update aan</span>
+                  <span>Vraag soortgelijke micro-app aan</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </a>
+                </button>
               )}
               <button
                 type="button"

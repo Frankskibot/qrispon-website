@@ -16,7 +16,7 @@ export interface QrisponTool {
   toolUrl: string;
   hostLabel: string;
   isLive: boolean;
-  statusLabel: 'Binnenkort live' | 'In ontwikkeling';
+  statusLabel: 'Dummy-voorbeeld';
   shortSummary: string;
   problemSolved: string;
   howItWorks: string[];
@@ -35,7 +35,7 @@ export const USE_CASES: QrisponTool[] = [
     toolUrl: 'https://nabestaanden.qrispon.nl',
     hostLabel: 'nabestaanden.qrispon.nl',
     isLive: false,
-    statusLabel: 'Binnenkort live',
+    statusLabel: 'Dummy-voorbeeld',
     shortSummary:
       'Rustige, stapsgewijze begeleiding bij praktische regelzaken na een overlijden, zonder account of dataverzameling.',
     problemSolved:
@@ -56,7 +56,7 @@ export const USE_CASES: QrisponTool[] = [
     toolUrl: 'https://mantelzorg.qrispon.nl',
     hostLabel: 'mantelzorg.qrispon.nl',
     isLive: false,
-    statusLabel: 'In ontwikkeling',
+    statusLabel: 'Dummy-voorbeeld',
     shortSummary:
       'Eén compacte dagkaart waarmee familieleden en vrijwilligers afspraken, medicatie en aandachtspunten foutloos overdragen.',
     problemSolved:
@@ -77,7 +77,7 @@ export const USE_CASES: QrisponTool[] = [
     toolUrl: 'https://buurtklussen.qrispon.nl',
     hostLabel: 'buurtklussen.qrispon.nl',
     isLive: false,
-    statusLabel: 'In ontwikkeling',
+    statusLabel: 'Dummy-voorbeeld',
     shortSummary:
       'Laagdrempelig wijkbord voor klusdagen, groenonderhoud of burenhulp zonder verplichte accounts of spreadsheets.',
     problemSolved:
@@ -98,7 +98,7 @@ export const USE_CASES: QrisponTool[] = [
     toolUrl: 'https://budget.qrispon.nl',
     hostLabel: 'budget.qrispon.nl',
     isLive: false,
-    statusLabel: 'In ontwikkeling',
+    statusLabel: 'Dummy-voorbeeld',
     shortSummary:
       'Eerlijk maand- en weekoverzicht van vaste lasten en opzegdata, volledig offline bruikbaar zonder bankkoppeling.',
     problemSolved:
@@ -119,7 +119,7 @@ export const USE_CASES: QrisponTool[] = [
     toolUrl: 'https://presentie.qrispon.nl',
     hostLabel: 'presentie.qrispon.nl',
     isLive: false,
-    statusLabel: 'In ontwikkeling',
+    statusLabel: 'Dummy-voorbeeld',
     shortSummary:
       'Snelle aanwezigheids- en bardienstlijst voor sportclubs, koren en vrijwilligersorganisaties zonder zwaar ledenportaal.',
     problemSolved:

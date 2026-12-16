@@ -256,9 +256,9 @@ export const MissionValues: React.FC = () => {
                   borderColor: 'var(--border-subtle)',
                 }}
               >
-                <div className="font-bold text-[#10B981]">€0 drempel</div>
+                <div className="font-bold text-[#10B981]">Transparant model</div>
                 <div className="mt-0.5" style={{ color: 'var(--ink-secondary)' }}>
-                  Geen verborgen kosten of verplichte abonnementen
+                  Gratis basisdeel (beperkt inzicht); volledig via eenmalige koop of abonnement
                 </div>
               </div>
               <div
