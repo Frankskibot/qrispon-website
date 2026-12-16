@@ -297,9 +297,15 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            {/* Domain pills */}
-            <div className="md:col-span-5 flex flex-wrap gap-2" role="group" aria-label="Filter op domein">
+          {/* Row 1: Domain filter */}
+          <div className="space-y-2">
+            <p
+              className="text-[11px] font-semibold uppercase tracking-wider"
+              style={{ color: 'var(--ink-secondary)' }}
+            >
+              Domein
+            </p>
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2" role="group" aria-label="Filter op domein">
               {DOMAIN_FILTERS.map((domain) => {
                 const active = domainFilter === domain;
                 return (
@@ -308,7 +314,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                     type="button"
                     aria-pressed={active}
                     onClick={() => onDomainFilterChange(domain)}
-                    className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
+                    className={`min-h-[44px] whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
                       active ? 'bg-[#0066FF] text-white border-[#0066FF]' : 'hover:border-[#06B6D4]'
                     }`}
                     style={
@@ -326,38 +332,51 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                 );
               })}
             </div>
+          </div>
 
-            {/* Platform pills */}
-            <div className="md:col-span-4 flex flex-wrap gap-2" role="group" aria-label="Filter op platform">
-              {PLATFORM_FILTERS.map((platform) => {
-                const active = platformFilter === platform;
-                return (
-                  <button
-                    key={platform}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onPlatformFilterChange(platform)}
-                    className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
-                      active ? 'bg-[#06B6D4] text-[#0B192C] border-[#06B6D4]' : 'hover:border-[#06B6D4]'
-                    }`}
-                    style={
-                      active
-                        ? undefined
-                        : {
-                            backgroundColor: 'var(--bg-page)',
-                            borderColor: 'var(--border-subtle)',
-                            color: 'var(--ink-primary)',
-                          }
-                    }
-                  >
-                    {platform}
-                  </button>
-                );
-              })}
+          {/* Row 2: Platform filter & Search input */}
+          <div
+            className="border-t pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            <div className="space-y-2">
+              <p
+                className="text-[11px] font-semibold uppercase tracking-wider"
+                style={{ color: 'var(--ink-secondary)' }}
+              >
+                Platform
+              </p>
+              <div className="grid grid-cols-3 sm:inline-flex gap-2" role="group" aria-label="Filter op platform">
+                {PLATFORM_FILTERS.map((platform) => {
+                  const active = platformFilter === platform;
+                  return (
+                    <button
+                      key={platform}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onPlatformFilterChange(platform)}
+                      className={`min-h-[44px] whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
+                        active ? 'bg-[#06B6D4] text-[#0B192C] border-[#06B6D4]' : 'hover:border-[#06B6D4]'
+                      }`}
+                      style={
+                        active
+                          ? undefined
+                          : {
+                              backgroundColor: 'var(--bg-page)',
+                              borderColor: 'var(--border-subtle)',
+                              color: 'var(--ink-primary)',
+                            }
+                      }
+                    >
+                      {platform}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Synced Search input */}
-            <div className="md:col-span-3 relative">
+            <div className="w-full sm:w-72 md:w-80 relative">
               <label htmlFor="usecase-search" className="sr-only">
                 Zoek in tools
               </label>
