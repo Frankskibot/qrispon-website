@@ -1,22 +1,43 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Globe, Search, Smartphone, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
 import {
-  USE_CASES,
+  ArrowRight,
+  CalendarCheck,
+  ClipboardList,
+  ExternalLink,
+  Globe,
+  HeartHandshake,
+  Search,
+  Smartphone,
+  Users,
+  Wallet,
+  X,
+} from 'lucide-react';
+import {
+  type QrisponTool,
+  type ToolIconName,
   type UseCaseDomain,
-  type UseCaseItem,
   type UseCasePlatform,
 } from '../data/useCases';
-import { sanitizePlainText } from '../lib/validation';
+import { isSafeHttpsUrl } from '../lib/validation';
 import { useTilt3D } from '../hooks/useTilt3D';
 
 export interface UseCasesSectionProps {
-  onTestInSimulator: (scenarioId: string) => void;
+  tools: QrisponTool[];
+  domainFilter: 'Alle' | UseCaseDomain;
+  onDomainFilterChange: (domain: 'Alle' | UseCaseDomain) => void;
+  platformFilter: 'Alle' | UseCasePlatform;
+  onPlatformFilterChange: (platform: 'Alle' | UseCasePlatform) => void;
+  searchQuery: string;
+  onSearchChange: (value: string) => void;
+  onResetFilters: () => void;
+  selectedTool: QrisponTool | null;
+  onSelectTool: (tool: QrisponTool | null) => void;
 }
 
 const DOMAIN_FILTERS: Array<'Alle' | UseCaseDomain> = [
   'Alle',
-  'Dagelijks leven',
   'Maatschappelijk nut',
+  'Dagelijks leven',
 ];
 
 const PLATFORM_FILTERS: Array<'Alle' | UseCasePlatform> = [
@@ -25,19 +46,30 @@ const PLATFORM_FILTERS: Array<'Alle' | UseCasePlatform> = [
   'Mobiel & PWA',
 ];
 
-interface UseCaseCardProps {
-  item: UseCaseItem;
-  onOpenDetail: (item: UseCaseItem) => void;
+const TOOL_ICON_MAP: Record<ToolIconName, React.ComponentType<{ className?: string }>> = {
+  'heart-handshake': HeartHandshake,
+  'clipboard-list': ClipboardList,
+  users: Users,
+  wallet: Wallet,
+  'calendar-check': CalendarCheck,
+};
+
+interface ToolCardProps {
+  tool: QrisponTool;
+  onOpenDetail: (tool: QrisponTool) => void;
 }
 
-const UseCaseCard: React.FC<UseCaseCardProps> = ({ item, onOpenDetail }) => {
+const ToolCard: React.FC<ToolCardProps> = ({ tool, onOpenDetail }) => {
   const { ref, style, handlers } = useTilt3D<HTMLDivElement>({
     maxDeg: 4,
     perspective: 960,
     hoverScale: 1.01,
   });
 
-  const isCivic = item.domain === 'Maatschappelijk nut';
+  const isCivic = tool.domain === 'Maatschappelijk nut';
+  const accentColor = isCivic ? '#10B981' : '#0066FF';
+  const Icon = TOOL_ICON_MAP[tool.iconName];
+  const canOpenDirectly = tool.isLive && isSafeHttpsUrl(tool.toolUrl);
 
   return (
     <article
@@ -48,126 +80,162 @@ const UseCaseCard: React.FC<UseCaseCardProps> = ({ item, onOpenDetail }) => {
         backgroundColor: 'var(--bg-card)',
         borderColor: 'var(--border-subtle)',
       }}
-      className="group relative flex flex-col justify-between rounded-2xl border p-5 sm:p-6 shadow-sm transition-colors hover:border-[#06B6D4]"
+      className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border p-5 sm:p-6 shadow-sm transition-colors hover:border-[#06B6D4] card-3d"
     >
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="flex items-start justify-between gap-3 mb-4">
           <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-              isCivic
-                ? 'bg-[#10B981]/15 text-[#10B981]'
-                : 'bg-[#0066FF]/12 text-[#0066FF]'
-            }`}
+            className="inline-flex h-12 w-12 items-center justify-center rounded-xl shrink-0"
+            style={{ backgroundColor: `${accentColor}1A`, color: accentColor }}
           >
-            {item.domain}
+            <Icon className="w-6 h-6" aria-hidden="true" />
           </span>
-          <span
-            className="inline-flex items-center gap-1 text-xs font-medium"
-            style={{ color: 'var(--ink-secondary)' }}
-          >
-            {item.platform === 'Web' ? (
-              <Globe className="w-3.5 h-3.5 text-[#06B6D4]" aria-hidden="true" />
-            ) : (
-              <Smartphone className="w-3.5 h-3.5 text-[#06B6D4]" aria-hidden="true" />
-            )}
-            <span>{item.platform}</span>
-          </span>
+
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
+            <span
+              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                isCivic
+                  ? 'bg-[#10B981]/15 text-[#10B981]'
+                  : 'bg-[#0066FF]/12 text-[#0066FF]'
+              }`}
+            >
+              {tool.domain}
+            </span>
+            <span
+              className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--ink-secondary)',
+              }}
+            >
+              {tool.platform === 'Web' ? (
+                <Globe className="w-3 h-3 text-[#06B6D4]" aria-hidden="true" />
+              ) : (
+                <Smartphone className="w-3 h-3 text-[#06B6D4]" aria-hidden="true" />
+              )}
+              <span>{tool.platform}</span>
+            </span>
+          </div>
         </div>
 
         <h3
           className="font-display text-lg font-bold tracking-tight"
           style={{ color: 'var(--ink-primary)' }}
         >
-          {item.title}
+          {tool.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-          {item.shortSummary}
+          {tool.shortSummary}
         </p>
+
+        {/* Own website domain badge */}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium"
+            style={{
+              backgroundColor: 'var(--bg-page)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--ink-primary)',
+            }}
+          >
+            <Globe className="w-3 h-3 text-[#06B6D4]" aria-hidden="true" />
+            <span>{tool.hostLabel}</span>
+          </span>
+          <span
+            className="text-[11px] font-semibold text-[#06B6D4]"
+          >
+            {tool.statusLabel}
+          </span>
+        </div>
       </div>
 
-      <div className="mt-5 pt-4 border-t flex items-center justify-between gap-3" style={{ borderColor: 'var(--border-subtle)' }}>
-        <span className="text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
-          {item.statusLabel}
-        </span>
-        <button
-          type="button"
-          onClick={() => onOpenDetail(item)}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-[#0066FF] hover:bg-[#0066FF]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
-        >
-          <span>Bekijk details</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </button>
+      <div
+        className="mt-5 pt-4 border-t flex items-center justify-between gap-2"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        {canOpenDirectly ? (
+          <a
+            href={tool.toolUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0052CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+          >
+            <span>Open tool</span>
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onOpenDetail(tool)}
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold text-[#0066FF] hover:border-[#0066FF] hover:bg-[#0066FF]/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            style={{
+              backgroundColor: 'var(--bg-page)',
+              borderColor: 'var(--border-subtle)',
+            }}
+          >
+            <span>Bekijk tool &amp; adres</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        )}
       </div>
     </article>
   );
 };
 
-export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimulator }) => {
-  const [domainFilter, setDomainFilter] = useState<'Alle' | UseCaseDomain>('Alle');
-  const [platformFilter, setPlatformFilter] = useState<'Alle' | UseCasePlatform>('Alle');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCase, setSelectedCase] = useState<UseCaseItem | null>(null);
+export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
+  tools,
+  domainFilter,
+  onDomainFilterChange,
+  platformFilter,
+  onPlatformFilterChange,
+  searchQuery,
+  onSearchChange,
+  onResetFilters,
+  selectedTool,
+  onSelectTool,
+}) => {
+  const [localCloseFallback, setLocalCloseFallback] = useState(false);
 
   useEffect(() => {
-    if (!selectedCase) return;
+    if (!selectedTool) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedCase(null);
+        onSelectTool(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedCase]);
+  }, [selectedTool, onSelectTool]);
 
-  const filteredCases = useMemo(() => {
-    const cleanQuery = sanitizePlainText(searchTerm, false).slice(0, 80).toLowerCase();
-    return USE_CASES.filter((item) => {
-      if (domainFilter !== 'Alle' && item.domain !== domainFilter) return false;
-      if (platformFilter !== 'Alle' && item.platform !== platformFilter) return false;
-      if (!cleanQuery) return true;
-      return (
-        item.title.toLowerCase().includes(cleanQuery) ||
-        item.shortSummary.toLowerCase().includes(cleanQuery) ||
-        item.domain.toLowerCase().includes(cleanQuery)
-      );
-    });
-  }, [domainFilter, platformFilter, searchTerm]);
-
-  const handleTestInSimulator = (item: UseCaseItem) => {
-    setSelectedCase(null);
-    onTestInSimulator(item.simulatorScenarioId);
-    const simEl = document.getElementById('simulator');
-    if (simEl && typeof simEl.scrollIntoView === 'function') {
-      simEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  void localCloseFallback;
+  void setLocalCloseFallback;
 
   return (
     <section
-      id="toepassingen"
-      aria-labelledby="usecases-heading"
-      className="py-16 sm:py-24 border-t"
+      id="tools"
+      aria-labelledby="tools-heading"
+      className="py-14 sm:py-20 border-t"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-8">
           <p className="text-xs font-bold uppercase tracking-wider text-[#06B6D4] mb-2">
-            Toepassingen &amp; Concepten
+            Qrispon Tool-Overzicht
           </p>
           <h2
-            id="usecases-heading"
+            id="tools-heading"
             className="font-display text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: 'var(--ink-primary)' }}
           >
-            Doelgerichte micro-apps voor mens en samenleving
+            Losse, doelgerichte tools op hun eigen website
           </h2>
           <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-            Filter op domein, platform of trefwoord. Elk voorbeeld laat zien hoe Qrispon complexe
-            handelingen terugbrengt tot één overzichtelijke taak.
+            Elke applicatie heeft een eigen domein en doet precies één ding goed. Filter op domein,
+            platform of trefwoord om direct bij de juiste tool te komen.
           </p>
         </div>
 
-        {/* Filters & Safe Search */}
+        {/* Filters & Synced Search */}
         <div
           className="rounded-2xl border p-4 sm:p-5 mb-8 space-y-4"
           style={{
@@ -185,7 +253,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimula
                     key={domain}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setDomainFilter(domain)}
+                    onClick={() => onDomainFilterChange(domain)}
                     className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
                       active ? 'bg-[#0066FF] text-white border-[#0066FF]' : 'hover:border-[#06B6D4]'
                     }`}
@@ -214,7 +282,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimula
                     key={platform}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setPlatformFilter(platform)}
+                    onClick={() => onPlatformFilterChange(platform)}
                     className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
                       active ? 'bg-[#06B6D4] text-[#0B192C] border-[#06B6D4]' : 'hover:border-[#06B6D4]'
                     }`}
@@ -234,10 +302,10 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimula
               })}
             </div>
 
-            {/* Search input */}
+            {/* Synced Search input */}
             <div className="md:col-span-3 relative">
               <label htmlFor="usecase-search" className="sr-only">
-                Zoek in toepassingen
+                Zoek in tools
               </label>
               <Search
                 className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -248,12 +316,12 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimula
                 id="usecase-search"
                 type="search"
                 maxLength={80}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Zoek toepassing..."
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Zoek tool..."
                 className="min-h-[44px] w-full rounded-xl border pl-9 pr-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#06B6D4]"
                 style={{
-                  backgroundColor: 'var(--bg-canvas)',
+                  backgroundColor: 'var(--bg-page)',
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--ink-primary)',
                 }}
@@ -263,51 +331,59 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimula
         </div>
 
         {/* Cards grid */}
-        {filteredCases.length === 0 ? (
+        {tools.length === 0 ? (
           <div
-            className="rounded-2xl border p-8 text-center"
+            className="rounded-2xl border p-8 text-center space-y-4"
             style={{
               backgroundColor: 'var(--bg-card)',
               borderColor: 'var(--border-subtle)',
             }}
           >
             <p className="text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
-              Geen toepassingen gevonden voor deze filtercombinatie.
+              Geen tools gevonden voor deze zoek- of filtercombinatie.
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setDomainFilter('Alle');
-                setPlatformFilter('Alle');
-                setSearchTerm('');
-              }}
-              className="mt-4 min-h-[44px] rounded-xl bg-[#0066FF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
-            >
-              Filters herstellen
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={onResetFilters}
+                className="min-h-[44px] rounded-xl bg-[#0066FF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
+              >
+                Filters herstellen
+              </button>
+              <a
+                href="#contact"
+                className="inline-flex min-h-[44px] items-center rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#06B6D4]"
+                style={{
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--ink-primary)',
+                }}
+              >
+                Tool-idee aanvragen
+              </a>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCases.map((item) => (
-              <UseCaseCard
-                key={item.id}
-                item={item}
-                onOpenDetail={setSelectedCase}
+            {tools.map((tool) => (
+              <ToolCard
+                key={tool.id}
+                tool={tool}
+                onOpenDetail={onSelectTool}
               />
             ))}
           </div>
         )}
       </div>
 
-      {/* Accessible Detail Modal */}
-      {selectedCase && (
+      {/* Accessible Tool Detail Modal */}
+      {selectedTool && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="usecase-modal-title"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedCase(null);
+            if (e.target === e.currentTarget) onSelectTool(null);
           }}
         >
           <div
@@ -320,19 +396,19 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimula
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="text-xs font-semibold text-[#06B6D4]">
-                  {selectedCase.domain} · {selectedCase.platform}
+                  {selectedTool.domain} · {selectedTool.platform} · {selectedTool.statusLabel}
                 </span>
                 <h3
                   id="usecase-modal-title"
                   className="font-display text-xl font-bold mt-1"
                   style={{ color: 'var(--ink-primary)' }}
                 >
-                  {selectedCase.title}
+                  {selectedTool.title}
                 </h3>
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedCase(null)}
+                onClick={() => onSelectTool(null)}
                 aria-label="Sluit detailvenster"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border hover:border-[#06B6D4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
                 style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
@@ -341,22 +417,43 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimula
               </button>
             </div>
 
+            {/* Own website address block */}
+            <div
+              className="rounded-xl border p-3.5 flex items-center justify-between gap-3"
+              style={{
+                backgroundColor: 'var(--bg-page)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <div className="min-w-0">
+                <span className="block text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                  Eigen website-adres
+                </span>
+                <span className="block font-mono text-sm font-semibold truncate" style={{ color: 'var(--ink-primary)' }}>
+                  {selectedTool.hostLabel}
+                </span>
+              </div>
+              <span className="rounded-full bg-[#06B6D4]/15 px-2.5 py-1 text-xs font-semibold text-[#06B6D4] shrink-0">
+                {selectedTool.statusLabel}
+              </span>
+            </div>
+
             <div className="space-y-3">
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--ink-secondary)' }}>
                   Het knelpunt
                 </h4>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-primary)' }}>
-                  {selectedCase.problemSolved}
+                  {selectedTool.problemSolved}
                 </p>
               </div>
 
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: 'var(--ink-secondary)' }}>
-                  Zo werkt de Qrispon-aanpak
+                  Zo werkt deze losse tool
                 </h4>
                 <ul className="space-y-1.5 text-sm" style={{ color: 'var(--ink-secondary)' }}>
-                  {selectedCase.howItWorks.map((step) => (
+                  {selectedTool.howItWorks.map((step) => (
                     <li key={step} className="flex items-start gap-2">
                       <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#10B981] shrink-0" aria-hidden="true" />
                       <span>{step}</span>
@@ -368,19 +465,39 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimula
               <div
                 className="rounded-xl border p-3 text-xs font-medium"
                 style={{
-                  backgroundColor: 'var(--bg-canvas)',
+                  backgroundColor: 'var(--bg-page)',
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--ink-secondary)',
                 }}
               >
-                Privacy-ontwerp: {selectedCase.privacyNote}
+                Privacy-ontwerp: {selectedTool.privacyNote}
               </div>
             </div>
 
             <div className="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
+              {selectedTool.isLive && isSafeHttpsUrl(selectedTool.toolUrl) ? (
+                <a
+                  href={selectedTool.toolUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
+                >
+                  <span>Open {selectedTool.hostLabel}</span>
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              ) : (
+                <a
+                  href="#contact"
+                  onClick={() => onSelectTool(null)}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
+                >
+                  <span>Vraag update aan</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
               <button
                 type="button"
-                onClick={() => setSelectedCase(null)}
+                onClick={() => onSelectTool(null)}
                 className="min-h-[44px] rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#06B6D4]"
                 style={{
                   borderColor: 'var(--border-subtle)',
@@ -388,14 +505,6 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onTestInSimula
                 }}
               >
                 Sluiten
-              </button>
-              <button
-                type="button"
-                onClick={() => handleTestInSimulator(selectedCase)}
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
-              >
-                <span>Test in Kern-Simulator</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>

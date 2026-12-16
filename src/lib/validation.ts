@@ -22,16 +22,6 @@ export function sanitizePlainText(value: string, allowNewlines = false): string 
   return result.trim();
 }
 
-export const simulatorInputSchema = z
-  .string()
-  .transform((val) => sanitizePlainText(val, false))
-  .pipe(
-    z
-      .string()
-      .min(3, 'Beschrijf je situatie in minimaal 3 tekens.')
-      .max(160, 'Houd je beschrijving kort (maximaal 160 tekens).'),
-  );
-
 export const searchQuerySchema = z
   .string()
   .transform((val) => sanitizePlainText(val, false))
@@ -95,4 +85,16 @@ export function buildSafeMailtoHref(
   const cleanSubject = sanitizePlainText(subject, false).slice(0, 120);
   const cleanBody = sanitizePlainText(body, true).slice(0, 1500);
   return `mailto:${emailCheck.data}?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(cleanBody)}`;
+}
+
+/**
+ * Validate that a tool URL uses strictly HTTPS (blocking javascript:, data:, http:, etc.).
+ */
+export function isSafeHttpsUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === 'https:' && parsed.hostname.length > 0;
+  } catch {
+    return false;
+  }
 }

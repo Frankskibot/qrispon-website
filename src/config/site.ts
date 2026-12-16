@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   tagline:
     'Eenvoudige apps, direct doelgericht — Heldere software voor elke dag en maatschappelijk nut',
   description:
-    'Qrispon bouwt lichte, betrouwbare software en webapps zonder overbodige ballast. Voor dagelijkse regelzaken en maatschappelijk nut.',
+    'Qrispon is de centrale tool-hub voor lichte, doelgerichte web- en mobiele applicaties op hun eigen websites. Voor dagelijkse regelzaken en maatschappelijk nut.',
   domains: {
     nl: 'https://www.qrispon.nl',
     com: 'https://www.qrispon.com',
@@ -28,9 +28,10 @@ export const SITE_CONFIG = {
     consent: 'qrispon_cookie_consent_v1',
   },
   navItems: [
-    { id: 'simulator', label: 'Kern-Simulator', href: '#simulator' },
-    { id: 'toepassingen', label: 'Toepassingen', href: '#toepassingen' },
-    { id: 'missie', label: 'Missie & Waarden', href: '#missie' },
+    { id: 'tools', label: 'Alle tools', href: '#tools' },
+    { id: 'maatschappelijk', label: 'Maatschappelijk nut', href: '#tools' },
+    { id: 'dagelijks', label: 'Dagelijks leven', href: '#tools' },
+    { id: 'missie', label: 'Over Qrispon', href: '#missie' },
     { id: 'faq', label: 'Veelgestelde vragen', href: '#faq' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ] satisfies readonly NavItem[],

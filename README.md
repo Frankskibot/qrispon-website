@@ -2,12 +2,12 @@
 
 > **Eenvoudige apps, direct doelgericht** — Heldere software voor elke dag en maatschappelijk nut.
 
-Dit is de officiële webapplicatie en Progressive Web App (PWA) van **Qrispon** (`https://www.qrispon.nl/` & `https://www.qrispon.com/`).
+Dit is de officiële centrale tool-hub en Progressive Web App (PWA) van **Qrispon** (`https://www.qrispon.nl/` & `https://www.qrispon.com/`), waar losse web- en mobiele applicaties op hun eigen websites direct vindbaar en bereikbaar zijn.
 
 ## Kenmerken
 - **Licht & Privacy-vriendelijk**: Gebouwd met React 19, TypeScript (strict), Vite en Tailwind CSS v4. Geen advertentie-trackers, self-hosted lettertypen (`@fontsource`), en GA4 Consent Mode v2 standaard op `denied`.
 - **Offline-first PWA**: Volledig installeerbaar op Windows, Android en iOS dankzij `vite-plugin-pwa` (Workbox `generateSW`), een Web App Manifest en lokale browseropslag.
-- **Interactieve Kern-Simulator**: Ervaar in 3 stappen hoe complexe dagelijkse en maatschappelijke regelzaken worden teruggebracht tot een rustige, uitvoerbare kern.
+- **Centrale Tool-Hub & Snelle Zoekfunctie (`⌘K`)**: Direct zoeken en filteren op *Maatschappelijk nut*, *Dagelijks leven* en *Mobiel & PWA*, met per tool een eigen website-adres.
 - **SEO & GEO geoptimaliseerd**: Inclusief `robots.txt` (o.a. Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot), `sitemap.xml` met `hreflang`, `llms.txt`, `llms-full.txt` en JSON-LD (`Organization`, `WebSite`, `SoftwareApplication`, `FAQPage`).
 
 ## Lokaal ontwikkelen (Windows PowerShell)

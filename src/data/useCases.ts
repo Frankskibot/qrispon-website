@@ -1,44 +1,62 @@
 export type UseCaseDomain = 'Dagelijks leven' | 'Maatschappelijk nut';
 export type UseCasePlatform = 'Web' | 'Mobiel & PWA';
+export type ToolIconName =
+  | 'heart-handshake'
+  | 'clipboard-list'
+  | 'users'
+  | 'wallet'
+  | 'calendar-check';
 
-export interface UseCaseItem {
+export interface QrisponTool {
   id: string;
   title: string;
   domain: UseCaseDomain;
   platform: UseCasePlatform;
-  statusLabel: 'Praktijkvoorbeeld' | 'Concept-app';
+  iconName: ToolIconName;
+  toolUrl: string;
+  hostLabel: string;
+  isLive: boolean;
+  statusLabel: 'Binnenkort live' | 'In ontwikkeling';
   shortSummary: string;
   problemSolved: string;
   howItWorks: string[];
   privacyNote: string;
-  simulatorScenarioId: string;
 }
 
-export const USE_CASES: UseCaseItem[] = [
+export type UseCaseItem = QrisponTool;
+
+export const USE_CASES: QrisponTool[] = [
   {
     id: 'nabestaanden-gids',
     title: 'Nabestaanden-gids',
     domain: 'Maatschappelijk nut',
     platform: 'Web',
-    statusLabel: 'Praktijkvoorbeeld',
+    iconName: 'heart-handshake',
+    toolUrl: 'https://nabestaanden.qrispon.nl',
+    hostLabel: 'nabestaanden.qrispon.nl',
+    isLive: false,
+    statusLabel: 'Binnenkort live',
     shortSummary:
       'Rustige, stapsgewijze begeleiding bij praktische regelzaken na een overlijden, zonder account of dataverzameling.',
     problemSolved:
       'Na een overlijden krijgen nabestaanden te maken met tientallen instanties tegelijk. Algemene portals zijn vaak te zakelijk of versnipperd.',
     howItWorks: [
+      'Draait op een eigen, lichte website zonder afleiding of commerciële pop-ups.',
       'Ingedeeld in overzichtelijke tijdfasen: eerste dagen, eerste weken en afronding.',
-      'Heldere Nederlandse taal zonder juridisch jargon.',
       'Voortgang blijft uitsluitend lokaal in de browser van de gebruiker.',
     ],
     privacyNote: 'Geen account nodig, geen opslag van persoonsgegevens op servers.',
-    simulatorScenarioId: 'regelzaken-na-overlijden',
   },
   {
     id: 'mantelzorg-overdracht',
     title: 'Mantelzorg-overdracht',
     domain: 'Maatschappelijk nut',
     platform: 'Mobiel & PWA',
-    statusLabel: 'Concept-app',
+    iconName: 'clipboard-list',
+    toolUrl: 'https://mantelzorg.qrispon.nl',
+    hostLabel: 'mantelzorg.qrispon.nl',
+    isLive: false,
+    statusLabel: 'In ontwikkeling',
     shortSummary:
       'Eén compacte dagkaart waarmee familieleden en vrijwilligers afspraken, medicatie en aandachtspunten foutloos overdragen.',
     problemSolved:
@@ -46,17 +64,20 @@ export const USE_CASES: UseCaseItem[] = [
     howItWorks: [
       'Drie vaste blokken: vandaag gedaan, afspraken en korte overdrachtsnotitie.',
       'Grote, toegankelijke tikvelden die ook voor oudere helpers prettig werken.',
-      'Direct te installeren op beginscherm voor snelle toegang onderweg.',
+      'Direct als zelfstandige PWA-app op het beginscherm te plaatsen.',
     ],
     privacyNote: 'Ontworpen voor dataminimalisatie: alleen noodzakelijke daginformatie.',
-    simulatorScenarioId: 'mantelzorg-overdracht',
   },
   {
     id: 'buurtklussen-bord',
     title: 'Buurtklussen-bord',
     domain: 'Maatschappelijk nut',
     platform: 'Mobiel & PWA',
-    statusLabel: 'Concept-app',
+    iconName: 'users',
+    toolUrl: 'https://buurtklussen.qrispon.nl',
+    hostLabel: 'buurtklussen.qrispon.nl',
+    isLive: false,
+    statusLabel: 'In ontwikkeling',
     shortSummary:
       'Laagdrempelig wijkbord voor klusdagen, groenonderhoud of burenhulp zonder verplichte accounts of spreadsheets.',
     problemSolved:
@@ -67,14 +88,17 @@ export const USE_CASES: UseCaseItem[] = [
       'Blijft ook leesbaar op locaties met zwakke mobiele dekking.',
     ],
     privacyNote: 'Geen publieke profielen of tracking tussen verschillende buurten.',
-    simulatorScenarioId: 'buurtinitiatief-coordineren',
   },
   {
     id: 'rustige-budgetcheck',
     title: 'Rustige Budgetcheck',
     domain: 'Dagelijks leven',
     platform: 'Mobiel & PWA',
-    statusLabel: 'Concept-app',
+    iconName: 'wallet',
+    toolUrl: 'https://budget.qrispon.nl',
+    hostLabel: 'budget.qrispon.nl',
+    isLive: false,
+    statusLabel: 'In ontwikkeling',
     shortSummary:
       'Eerlijk maand- en weekoverzicht van vaste lasten en opzegdata, volledig offline bruikbaar zonder bankkoppeling.',
     problemSolved:
@@ -85,14 +109,17 @@ export const USE_CASES: UseCaseItem[] = [
       'Volledig offline te gebruiken op telefoon, tablet en desktop.',
     ],
     privacyNote: 'Financiële cijfers verlaten nooit jouw eigen apparaat.',
-    simulatorScenarioId: 'persoonlijke-administratie',
   },
   {
     id: 'verenigings-presentie',
     title: 'Verenigings-presentie',
     domain: 'Dagelijks leven',
     platform: 'Web',
-    statusLabel: 'Concept-app',
+    iconName: 'calendar-check',
+    toolUrl: 'https://presentie.qrispon.nl',
+    hostLabel: 'presentie.qrispon.nl',
+    isLive: false,
+    statusLabel: 'In ontwikkeling',
     shortSummary:
       'Snelle aanwezigheids- en bardienstlijst voor sportclubs, koren en vrijwilligersorganisaties zonder zwaar ledenportaal.',
     problemSolved:
@@ -100,9 +127,10 @@ export const USE_CASES: UseCaseItem[] = [
     howItWorks: [
       'Één overzichtelijke lijst voor de eerstvolgende training, repetitie of dienst.',
       'Direct zien wie aanwezig is en of een taak nog bezet moet worden.',
-      'Geen advertenties, geen nieuwsbrieven en direct bruikbaar in de browser.',
+      'Geen advertenties, geen nieuwsbrieven en direct bruikbaar op een eigen adres.',
     ],
     privacyNote: 'Alleen voornaam of rol nodig; geen overbodige ledenprofielen.',
-    simulatorScenarioId: 'buurtinitiatief-coordineren',
   },
 ];
+
+export const QRISPON_TOOLS = USE_CASES;

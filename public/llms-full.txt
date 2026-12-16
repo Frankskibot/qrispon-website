@@ -8,18 +8,18 @@
 - **Internationaal (Engels)**: https://www.qrispon.com/ (`en`)
 
 ## Belangrijkste onderdelen op de website
-1. **Kern-Simulator**: Een interactieve demonstratie waarin gebruikers in drie stappen ("De drukte vandaag" -> "Ontballasten" -> "De Qrispon-kern") ervaren hoe een complex vraagstuk wordt teruggebracht tot drie directe acties.
-   - Voorbeeldscenario's: Regelzaken na overlijden, Mantelzorg-overdracht, Buurtinitiatief coördineren, Persoonlijke administratie, plus eigen invoer.
-2. **Toepassingen & Conceptcases**:
-   - *Nabestaanden-gids* (Maatschappelijk nut — algemeen, zonder persoonsgegevens)
-   - *Mantelzorg-overdracht* (Maatschappelijk nut)
-   - *Buurtklussen-bord* (Maatschappelijk nut)
-   - *Rustige Budgetcheck* (Dagelijks leven)
-   - *Verenigings-presentie* (Dagelijks leven)
-3. **Missie & Kernwaarden**:
-   - Eenvoud voorop
-   - Maatschappelijk nut
-   - Heldere betrouwbaarheid
+1. **Centrale Tool-Hub & Zoekbalk (`#tools`)**: Een overzichtelijke hub waar bezoekers direct kunnen zoeken en filteren tussen alle losse Qrispon-tools (*Alle tools*, *Maatschappelijk nut*, *Dagelijks leven*, *Mobiel & PWA*) en meteen het eigen website-adres van elke applicatie kunnen openen of bekijken.
+2. **Beschikbare & Geplande Tool-Websites**:
+   - *Nabestaanden-gids* (`nabestaanden.qrispon.nl` — Maatschappelijk nut, algemeen en zonder persoonsgegevens)
+   - *Mantelzorg-overdracht* (`mantelzorg.qrispon.nl` — Maatschappelijk nut)
+   - *Buurtklussen-bord* (`buurtklussen.qrispon.nl` — Maatschappelijk nut)
+   - *Rustige Budgetcheck* (`budget.qrispon.nl` — Dagelijks leven)
+   - *Verenigings-presentie* (`presentie.qrispon.nl` — Dagelijks leven)
+3. **Missie & Kernwaarden (`#missie`)**:
+   - Eén taak per website — Geen alles-in-één doolhof
+   - Privacy & NL/EU-waarborg
+   - Offline-first PWA
+   - Maatschappelijk nut & Heldere betrouwbaarheid
 4. **Privacy, AVG & Toegankelijkheid**:
    - Volledig werkend zonder verplichte accountregistratie of externe opslag van persoonsgegevens.
    - Consent Mode v2 standaard op `denied`; GA4 wordt uitsluitend geladen na expliciete opt-in.

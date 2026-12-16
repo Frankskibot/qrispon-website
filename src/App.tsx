@@ -1,18 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactSection } from './components/ContactSection';
 import { CookieBanner } from './components/CookieBanner';
-import { CoreSimulator } from './components/CoreSimulator';
 import { FaqGeoSection } from './components/FaqGeoSection';
 import { Footer } from './components/Footer';
 import { Header, type ThemeMode } from './components/Header';
-import { Hero } from './components/Hero';
+import { Hero, type HeroCategorySelection } from './components/Hero';
 import { LegalModals, type LegalModalType } from './components/LegalModals';
 import { MissionValues } from './components/MissionValues';
 import { UseCasesSection } from './components/UseCasesSection';
 import { SITE_CONFIG } from './config/site';
+import {
+  USE_CASES,
+  type QrisponTool,
+  type UseCaseDomain,
+  type UseCasePlatform,
+} from './data/useCases';
 import { initAnalyticsIfConsented } from './lib/analytics';
 import { hasExplicitConsentChoice } from './lib/consent';
+import { sanitizePlainText } from './lib/validation';
 
 function readInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
@@ -30,9 +36,23 @@ function readInitialTheme(): ThemeMode {
   return 'light';
 }
 
+function readInitialSearchQuery(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const rawQ = params.get('q');
+    return rawQ ? sanitizePlainText(rawQ, false).slice(0, 80) : '';
+  } catch {
+    return '';
+  }
+}
+
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
-  const [activeScenarioId, setActiveScenarioId] = useState<string>('regelzaken-na-overlijden');
+  const [searchQuery, setSearchQuery] = useState<string>(readInitialSearchQuery);
+  const [domainFilter, setDomainFilter] = useState<'Alle' | UseCaseDomain>('Alle');
+  const [platformFilter, setPlatformFilter] = useState<'Alle' | UseCasePlatform>('Alle');
+  const [selectedTool, setSelectedTool] = useState<QrisponTool | null>(null);
   const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(
     () => !hasExplicitConsentChoice(),
   );
@@ -69,8 +89,47 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, []);
 
+  const filteredTools = useMemo(() => {
+    const cleanQuery = sanitizePlainText(searchQuery, false).slice(0, 80).toLowerCase();
+    return USE_CASES.filter((tool) => {
+      if (domainFilter !== 'Alle' && tool.domain !== domainFilter) return false;
+      if (platformFilter !== 'Alle' && tool.platform !== platformFilter) return false;
+      if (!cleanQuery) return true;
+      return (
+        tool.title.toLowerCase().includes(cleanQuery) ||
+        tool.shortSummary.toLowerCase().includes(cleanQuery) ||
+        tool.domain.toLowerCase().includes(cleanQuery) ||
+        tool.hostLabel.toLowerCase().includes(cleanQuery)
+      );
+    });
+  }, [domainFilter, platformFilter, searchQuery]);
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  const handleSelectHeroCategory = (selection: HeroCategorySelection) => {
+    setDomainFilter(selection.domain);
+    setPlatformFilter(selection.platform);
+  };
+
+  const handleResetFilters = () => {
+    setDomainFilter('Alle');
+    setPlatformFilter('Alle');
+    setSearchQuery('');
+  };
+
+  const handleNavItemClick = (itemId: string) => {
+    if (itemId === 'tools') {
+      setDomainFilter('Alle');
+      setPlatformFilter('Alle');
+    } else if (itemId === 'maatschappelijk') {
+      setDomainFilter('Maatschappelijk nut');
+      setPlatformFilter('Alle');
+    } else if (itemId === 'dagelijks') {
+      setDomainFilter('Dagelijks leven');
+      setPlatformFilter('Alle');
+    }
   };
 
   return (
@@ -89,15 +148,32 @@ export const App: React.FC = () => {
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+        onNavItemClick={handleNavItemClick}
       />
 
       <main id="main-content" className="flex-1">
-        <Hero onOpenSimulatorScenario={setActiveScenarioId} />
-        <CoreSimulator
-          activeScenarioId={activeScenarioId}
-          onScenarioChange={setActiveScenarioId}
+        <Hero
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          matchingCount={filteredTools.length}
+          totalCount={USE_CASES.length}
+          activeDomain={domainFilter}
+          activePlatform={platformFilter}
+          onSelectCategory={handleSelectHeroCategory}
+          onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         />
-        <UseCasesSection onTestInSimulator={setActiveScenarioId} />
+        <UseCasesSection
+          tools={filteredTools}
+          domainFilter={domainFilter}
+          onDomainFilterChange={setDomainFilter}
+          platformFilter={platformFilter}
+          onPlatformFilterChange={setPlatformFilter}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onResetFilters={handleResetFilters}
+          selectedTool={selectedTool}
+          onSelectTool={setSelectedTool}
+        />
         <MissionValues />
         <FaqGeoSection />
         <ContactSection />
@@ -125,7 +201,11 @@ export const App: React.FC = () => {
         onClose={() => setCommandPaletteOpen(false)}
         theme={theme}
         onToggleTheme={toggleTheme}
-        onSelectScenario={setActiveScenarioId}
+        onSelectTool={(tool) => setSelectedTool(tool)}
+        onSelectDomainFilter={(domain) => {
+          setDomainFilter(domain);
+          setPlatformFilter('Alle');
+        }}
         onOpenCookieSettings={() => setCookieBannerOpen(true)}
         onOpenPrivacyModal={() => setActiveLegalModal('privacy')}
       />

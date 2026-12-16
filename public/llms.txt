@@ -2,7 +2,7 @@
 
 > Eenvoudige apps, direct doelgericht — Heldere software voor elke dag en maatschappelijk nut.
 
-Qrispon ontwikkelt lichte, betrouwbare webapplicaties en Progressive Web Apps (PWA's) zonder overbodige ballast. Elke app richt zich op één helder doel: van alledaagse administratie tot maatschappelijke ondersteuning zoals mantelzorg-overdracht, buurtinitiatieven en nabestaandenzorg.
+Qrispon is een centrale tool-hub voor lichte, betrouwbare web- en mobiele applicaties op hun eigen websites. Elke losse tool richt zich op één helder doel: van alledaagse administratie tot maatschappelijke ondersteuning zoals mantelzorg-overdracht, buurtinitiatieven en nabestaandenzorg.
 
 ## Kernprincipes
 - **Eenvoud voorop**: Alleen wat nodig is om de taak af te ronden.

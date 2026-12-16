@@ -110,11 +110,12 @@ export const MissionValues: React.FC = () => {
               <Compass className="w-5 h-5" aria-hidden="true" />
             </div>
             <h3 className="font-display text-xl font-bold tracking-tight" style={{ color: 'var(--ink-primary)' }}>
-              Eenvoud voorop — Van 18 schermen naar 3 acties
+              Eén taak per website — Geen alles-in-één doolhof
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed max-w-xl" style={{ color: 'var(--ink-secondary)' }}>
-              Software hoort rust te geven, geen extra werk. Elke Qrispon-app snoeit alle
-              overbodige tussenstappen weg tot alleen de kernhandeling overblijft.
+              Software hoort rust te geven, geen extra werk. Elke Qrispon-tool draait op een eigen
+              lichte website en snoeit alle overbodige menu’s weg tot alleen de kernhandeling
+              overblijft.
             </p>
 
             {/* Visual comparison bar */}
@@ -140,10 +141,10 @@ export const MissionValues: React.FC = () => {
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                    Qrispon-kern
+                    Losse Qrispon-website
                   </span>
                   <span className="tabular-nums font-bold text-[#06B6D4]">
-                    3 directe acties
+                    1 doel · 3 directe acties
                   </span>
                 </div>
                 <div className="h-2.5 w-full rounded-full bg-[#06B6D4]/15 overflow-hidden">

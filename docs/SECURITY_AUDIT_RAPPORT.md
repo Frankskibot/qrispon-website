@@ -123,3 +123,34 @@ Alle controles in Ronde 1 en Ronde 2 zijn volledig doorlopen en geverifieerd zon
 ### 5.3 Eindstatus Hercontrole
 - **Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
 - **Ondertekend:** `security-auditor` — *Onafhankelijke Hercontrole na Linear/Raycast-upgrade, 16 december 2026*
+
+
+---
+
+## 6. Addendum — Hercontrole na TinyWow-hub herstructurering
+
+**Hercontroledatum:** 16 december 2026  
+**Gecontroleerde wijzigingen:** Verwijdering van `CoreSimulator.tsx`, `simulatorScenarios.ts` en `Prism3DHeroVisual.tsx`; ombouw naar centrale tool-hub in `src/lib/validation.ts`, `src/data/useCases.ts`, `src/components/Hero.tsx`, `src/components/UseCasesSection.tsx`, `src/components/CommandPalette.tsx`, `src/components/Header.tsx`, `src/components/MissionValues.tsx`, `src/components/FaqGeoSection.tsx`, `src/config/site.ts`, `src/App.tsx`, `index.html` en `src/__tests__/app.test.tsx`.
+
+### 6.1 Beveiligings-, URL- & Hygiënebevindingen
+| Controlepunt | Bevinding / Bewijs | Risico |
+| :--- | :--- | :--- |
+| **Verwijdering dode simulator-code** | `Test-Path` op `src/components/CoreSimulator.tsx`, `src/data/simulatorScenarios.ts` en `src/components/Prism3DHeroVisual.tsx` geeft driemaal `False`. Patroonscan naar deze symbolen in `src/` en `index.html` geeft **0** treffers. | Geen |
+| **`isSafeHttpsUrl` (`src/lib/validation.ts:93-100`)** | Parst via `new URL(url.trim())` en vereist strikt `parsed.protocol === 'https:' && parsed.hostname.length > 0`. Blokkeert `javascript:`, `data:`, `http:` en ongeldige URL's. | Geen |
+| **Externe tool-links (`noopener noreferrer`)** | `src/components/CommandPalette.tsx:61-63` (`window.open(tool.toolUrl, '_blank', 'noopener,noreferrer')`) en `src/components/UseCasesSection.tsx:72,156-160,478-482` (`target="_blank" rel="noopener noreferrer"`) controleren eerst `tool.isLive && isSafeHttpsUrl(tool.toolUrl)`. `LegalModals.tsx:119-120` behoudt `rel="noopener noreferrer"`. | Geen |
+| **`?q=` URL-parameter & Hero-zoekbalk** | `readInitialSearchQuery()` (`src/App.tsx:39-48`) leest `?q=` uit `URLSearchParams` en schoont via `sanitizePlainText(rawQ, false).slice(0, 80)`. Alle zoek- en filterweergave is plaintext React-rendering; 0 XSS-sinks en 0 open redirects. | Geen |
+| **Statische patroonscan (`src/` & `index.html`)** | **0** treffers voor `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `document.write`, `eval`, `new Function` en `location.href`. | Geen |
+
+### 6.2 Zelfstandig Uitgevoerde Verificatiesuite (na herstructurering)
+| Commando | Uitkomst | Details |
+| :--- | :--- | :--- |
+| `npm.cmd run typecheck` (`tsc -b`) | **GESLAAGD** (exit 0) | 0 fouten |
+| `npm.cmd run lint` (`eslint .`) | **GESLAAGD** (exit 0) | 0 fouten |
+| `npm.cmd run test` (`vitest run`) | **GESLAAGD** (exit 0) | `src/__tests__/app.test.tsx`: **7/7 tests geslaagd** (afwezigheid Kern-Simulator, `isSafeHttpsUrl`, Hero-zoekbalk & categoriekaarten + XSS-veiligheid, `CommandPalette`, thema, cookies, contactformulier, Bento Grid & legal modals) |
+| `npm.cmd run build` (`tsc -b && vite build`) | **GESLAAGD** (exit 0) | 1742 modules getransformeerd in 6.07s; `dist/index.html`, `dist/manifest.webmanifest`, `dist/sw.js` (61 precache entries, 1172.19 KiB) |
+| `npm.cmd run seo:check` (`node scripts/seo-geo-check.mjs`) | **GESLAAGD** (exit 0) | **38 geslaagd, 0 fouten** |
+| `npm.cmd audit --omit=dev` | **GESLAAGD** (exit 0) | `found 0 vulnerabilities` |
+
+### 6.3 Eindstatus Hercontrole
+- **Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
+- **Ondertekend:** `security-auditor` — *Onafhankelijke Hercontrole na TinyWow-hub herstructurering, 16 december 2026*

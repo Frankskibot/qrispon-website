@@ -4,12 +4,25 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { SITE_CONFIG } from '../config/site';
+import { isSafeHttpsUrl } from '../lib/validation';
 
-describe('Qrispon Website', () => {
+describe('Qrispon Tool-Hub Website', () => {
   beforeEach(() => {
     window.localStorage.clear();
     document.documentElement.removeAttribute('data-theme');
     document.querySelectorAll('script[data-qrispon-ga4="true"]').forEach((el) => el.remove());
+  });
+
+  it('does not render any Kern-Simulator and enforces isSafeHttpsUrl security', () => {
+    render(<App />);
+
+    expect(screen.queryByText(/kern-simulator/i)).not.toBeInTheDocument();
+
+    expect(isSafeHttpsUrl('https://nabestaanden.qrispon.nl')).toBe(true);
+    expect(isSafeHttpsUrl('javascript:alert(1)')).toBe(false);
+    expect(isSafeHttpsUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
+    expect(isSafeHttpsUrl('http://nabestaanden.qrispon.nl')).toBe(false);
+    expect(isSafeHttpsUrl('not-a-url')).toBe(false);
   });
 
   it('toggles Light and Dark theme and persists to localStorage', async () => {
@@ -33,12 +46,10 @@ describe('Qrispon Website', () => {
     const banner = screen.getByRole('dialog', { name: /cookies en privacyvoorkeuren/i });
     expect(banner).toBeInTheDocument();
 
-    // Open preferences: Analytics must be OFF by default
     await user.click(within(banner).getByRole('button', { name: /voorkeuren aanpassen/i }));
     const analyticsCheckbox = within(banner).getByLabelText(/privacyvriendelijke statistieken/i);
     expect(analyticsCheckbox).not.toBeChecked();
 
-    // Close preferences to verify equal-prominence accept/reject buttons
     await user.click(within(banner).getByRole('button', { name: /verberg voorkeuren/i }));
     const onlyNecessaryBtn = within(banner).getByRole('button', { name: /alleen noodzakelijk/i });
     const acceptAllBtn = within(banner).getByRole('button', { name: /alles accepteren/i });
@@ -51,7 +62,6 @@ describe('Qrispon Website', () => {
     expect(stored.analytics).toBe(false);
     expect(document.querySelector('script[data-qrispon-ga4="true"]')).toBeNull();
 
-    // Re-open from footer and opt-in
     await user.click(screen.getByRole('button', { name: /cookie-instellingen aanpassen/i }));
     const reopened = screen.getByRole('dialog', { name: /cookies en privacyvoorkeuren/i });
     await user.click(within(reopened).getByRole('button', { name: /alles accepteren/i }));
@@ -62,72 +72,40 @@ describe('Qrispon Website', () => {
     expect(storedAfterAccept.analytics).toBe(true);
   });
 
-  it('runs Kern-Simulator presets, 3-step switch, checklist, and renders XSS payload safely as text', async () => {
+  it('filters tools in real time via Hero master search & category cards and renders XSS safely', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // Switch preset
-    await user.click(screen.getByRole('button', { name: /mantelzorg-overdracht/i }));
-    expect(screen.getByText(/zorgmoment-overdracht/i)).toBeInTheDocument();
-
-    // Toggle a checklist item in Step 3
-    const simulatorSection = screen.getByRole('region', {
-      name: /zie hoe qrispon een druk probleem ontballast/i,
+    const heroSearch = screen.getByLabelText(/zoek een qrispon-tool/i);
+    const toolsSection = screen.getByRole('region', {
+      name: /losse, doelgerichte tools op hun eigen website/i,
     });
-    const firstCheck = within(simulatorSection).getByRole('button', {
-      name: /ochtendmedicatie en ontbijt bevestigen/i,
-    });
-    await user.click(firstCheck);
-    expect(firstCheck).toHaveAttribute('aria-pressed', 'true');
-    expect(within(simulatorSection).getByText(/1\/3 afgerond/i)).toBeInTheDocument();
 
-    // Switch between steps 1 and 2
-    await user.click(screen.getByRole('tab', { name: /1\. de drukte vandaag/i }));
-    expect(screen.getByText(/lange groepsapps waarin belangrijke zorgdetails verdwijnen/i)).toBeInTheDocument();
+    // Click Hero category card "Dagelijks leven"
+    const categoryGroup = screen.getByRole('group', { name: /snelle toolcategorieën/i });
+    await user.click(within(categoryGroup).getByRole('button', { name: /dagelijks leven/i }));
+    expect(within(toolsSection).getByText('Rustige Budgetcheck')).toBeInTheDocument();
+    expect(within(toolsSection).queryByText('Nabestaanden-gids')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('tab', { name: /2\. ontballasten/i }));
-    expect(screen.getByText(/gedeelde overdrachtskaart zonder sociaal-media-ruis/i)).toBeInTheDocument();
+    // Reset via "Alle tools" category card and search for Nabestaanden
+    await user.click(within(categoryGroup).getByRole('button', { name: /alle tools/i }));
+    await user.type(heroSearch, 'Nabestaanden');
+    expect(screen.getByText(/1 van 5 tools gevonden/i)).toBeInTheDocument();
+    expect(within(toolsSection).getByText('Nabestaanden-gids')).toBeInTheDocument();
 
-    // Test validation & XSS-safe rendering on custom input
-    const input = screen.getByLabelText(/of omschrijf je eigen situatie/i);
-    await user.type(input, 'ab');
-    await user.click(screen.getByRole('button', { name: /^ontballast$/i }));
-    expect(screen.getByRole('alert')).toHaveTextContent(/minimaal 3 tekens/i);
+    // Open tool detail modal and verify separate domain badge
+    await user.click(within(toolsSection).getByRole('button', { name: /bekijk tool & adres/i }));
+    const dialog = screen.getByRole('dialog', { name: 'Nabestaanden-gids' });
+    expect(within(dialog).getByText('nabestaanden.qrispon.nl')).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: /sluit detailvenster/i }));
 
+    // XSS payload in Hero search renders safely with 0 injected DOM nodes
     const xssPayload = '<script>alert(1)</script><img src=x onerror=alert(1)>';
-    await user.clear(input);
-    await user.type(input, xssPayload);
-    await user.click(screen.getByRole('button', { name: /^ontballast$/i }));
-
-    // Must render as literal text, never as injected DOM elements
+    await user.clear(heroSearch);
+    await user.type(heroSearch, xssPayload);
     expect(document.querySelector('script')).toBeNull();
     expect(document.querySelector('img[src="x"]')).toBeNull();
-    expect(screen.getByRole('heading', { name: xssPayload })).toBeInTheDocument();
-  });
-
-  it('filters UseCases by domain, platform, and search and opens detail modal', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    const useCasesSection = screen.getByRole('region', {
-      name: /doelgerichte micro-apps voor mens en samenleving/i,
-    });
-
-    await user.click(within(useCasesSection).getByRole('button', { name: 'Dagelijks leven' }));
-    expect(within(useCasesSection).getByText('Rustige Budgetcheck')).toBeInTheDocument();
-    expect(within(useCasesSection).queryByText('Nabestaanden-gids')).not.toBeInTheDocument();
-
-    await user.click(within(useCasesSection).getByRole('button', { name: 'Alle', pressed: false }));
-    const searchInput = within(useCasesSection).getByLabelText(/zoek in toepassingen/i);
-    await user.type(searchInput, 'Nabestaanden');
-    expect(within(useCasesSection).getByText('Nabestaanden-gids')).toBeInTheDocument();
-
-    // Open detail modal and test in simulator
-    await user.click(within(useCasesSection).getByRole('button', { name: /bekijk details/i }));
-    const dialog = screen.getByRole('dialog', { name: 'Nabestaanden-gids' });
-    expect(dialog).toBeInTheDocument();
-    await user.click(within(dialog).getByRole('button', { name: /test in kern-simulator/i }));
-    expect(screen.queryByRole('dialog', { name: 'Nabestaanden-gids' })).not.toBeInTheDocument();
+    expect(screen.getByText(/0 van 5 tools gevonden/i)).toBeInTheDocument();
   });
 
   it('validates Contact form and generates local copyable summary & mailto draft', async () => {
@@ -151,9 +129,14 @@ describe('Qrispon Website', () => {
     expect(mailtoLink.getAttribute('href')).toMatch(/^mailto:contact@qrispon\.nl\?subject=/);
   });
 
-  it('opens and closes Legal modals from the footer', async () => {
+  it('opens and closes Legal modals and verifies Studio Bento Grid', async () => {
     const user = userEvent.setup();
     render(<App />);
+
+    expect(
+      screen.getByRole('heading', { name: /taak per website — geen alles-in-één doolhof/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/0 trackers actief/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /privacyverklaring \(avg\)/i }));
     const privacyDialog = screen.getByRole('dialog', { name: /privacyverklaring \(avg\)/i });
@@ -169,13 +152,11 @@ describe('Qrispon Website', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // Open via header button
     await user.click(screen.getByRole('button', { name: /open snelle navigatie/i }));
     const palette = screen.getByRole('dialog', { name: /snelle navigatie en opdrachten/i });
     expect(palette).toBeInTheDocument();
 
-    // Filter with XSS payload -> safely rendered as text
-    const searchInput = within(palette).getByLabelText(/zoek sectie, simulator of instelling/i);
+    const searchInput = within(palette).getByLabelText(/zoek tool, categorie of instelling/i);
     const xssQuery = '<img src=x onerror=alert(1)>';
     await user.type(searchInput, xssQuery);
     expect(document.querySelector('img[src="x"]')).toBeNull();
@@ -183,48 +164,14 @@ describe('Qrispon Website', () => {
       within(palette).getByText((content) => content.includes(xssQuery)),
     ).toBeInTheDocument();
 
-    // Escape closes it
     await user.keyboard('{Escape}');
     expect(
       screen.queryByRole('dialog', { name: /snelle navigatie en opdrachten/i }),
     ).not.toBeInTheDocument();
 
-    // Ctrl+K re-opens it
     await user.keyboard('{Control>}k{/Control}');
     expect(
       screen.getByRole('dialog', { name: /snelle navigatie en opdrachten/i }),
     ).toBeInTheDocument();
-  });
-
-  it('supports interactive 3D Hero Studio App-Window tabs, checklist, and Bento Grid', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    const heroPreview = screen.getByRole('region', {
-      name: /interactieve qrispon studio app-voorvertoning/i,
-    });
-    expect(within(heroPreview).getByText(/1\/3 afgerond/i)).toBeInTheDocument();
-
-    // Switch mini-app tab to Mantelzorg-overdracht and toggle an action
-    await user.click(within(heroPreview).getByRole('tab', { name: 'Mantelzorg-overdracht' }));
-    const actionBtn = within(heroPreview).getByRole('button', {
-      name: /ochtendmedicatie bevestigen/i,
-    });
-    await user.click(actionBtn);
-    expect(actionBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(within(heroPreview).getByText(/1\/3 afgerond/i)).toBeInTheDocument();
-
-    // Open in Kern-Simulator
-    await user.click(
-      within(heroPreview).getByRole('button', { name: /open volledig in kern-simulator/i }),
-    );
-    expect(screen.getByText(/zorgmoment-overdracht/i)).toBeInTheDocument();
-
-    // Verify Bento Grid cards
-    expect(
-      screen.getByRole('heading', { name: /eenvoud voorop — van 18 schermen naar 3 acties/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/0 trackers actief/i)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /offline-first pwa/i })).toBeInTheDocument();
   });
 });

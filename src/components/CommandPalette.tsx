@@ -3,20 +3,21 @@ import {
   ArrowRight,
   Compass,
   Cookie,
+  Globe,
+  Layers,
   Moon,
   Search,
   ShieldCheck,
-  Sparkles,
   Sun,
   X,
 } from 'lucide-react';
-import { SIMULATOR_SCENARIOS } from '../data/simulatorScenarios';
+import { USE_CASES, type QrisponTool, type UseCaseDomain } from '../data/useCases';
 import { SITE_CONFIG } from '../config/site';
-import { sanitizePlainText } from '../lib/validation';
+import { isSafeHttpsUrl, sanitizePlainText } from '../lib/validation';
 
 export interface CommandItem {
   id: string;
-  group: 'Navigatie' | 'Kern-Simulator' | 'Voorkeuren & Juridisch';
+  group: 'Tools' | 'Categorieën' | 'Navigatie' | 'Voorkeuren & Juridisch';
   label: string;
   hint: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -28,7 +29,8 @@ export interface CommandPaletteProps {
   onClose: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
-  onSelectScenario: (scenarioId: string) => void;
+  onSelectTool: (tool: QrisponTool) => void;
+  onSelectDomainFilter: (domain: 'Alle' | UseCaseDomain) => void;
   onOpenCookieSettings: () => void;
   onOpenPrivacyModal: () => void;
 }
@@ -38,7 +40,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onClose,
   theme,
   onToggleTheme,
-  onSelectScenario,
+  onSelectTool,
+  onSelectDomainFilter,
   onOpenCookieSettings,
   onOpenPrivacyModal,
 }) => {
@@ -47,6 +50,40 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const allItems = useMemo<CommandItem[]>(() => {
+    const toolCommands: CommandItem[] = USE_CASES.map((tool) => ({
+      id: `tool-${tool.id}`,
+      group: 'Tools',
+      label: tool.title,
+      hint: tool.hostLabel,
+      icon: Globe,
+      onSelect: () => {
+        onClose();
+        if (tool.isLive && isSafeHttpsUrl(tool.toolUrl)) {
+          window.open(tool.toolUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        onSelectTool(tool);
+      },
+    }));
+
+    const categoryCommands: CommandItem[] = (
+      ['Alle', 'Maatschappelijk nut', 'Dagelijks leven'] as const
+    ).map((domain) => ({
+      id: `cat-${domain}`,
+      group: 'Categorieën',
+      label: domain === 'Alle' ? 'Toon alle Qrispon-tools' : `Filter: ${domain}`,
+      hint: 'Tool-overzicht',
+      icon: Layers,
+      onSelect: () => {
+        onClose();
+        onSelectDomainFilter(domain);
+        const toolsEl = document.getElementById('tools');
+        if (toolsEl && typeof toolsEl.scrollIntoView === 'function') {
+          toolsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      },
+    }));
+
     const navCommands: CommandItem[] = SITE_CONFIG.navItems.map((nav) => ({
       id: `nav-${nav.id}`,
       group: 'Navigatie',
@@ -58,22 +95,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         const target = document.getElementById(nav.href.replace('#', ''));
         if (target && typeof target.scrollIntoView === 'function') {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      },
-    }));
-
-    const scenarioCommands: CommandItem[] = SIMULATOR_SCENARIOS.map((sc) => ({
-      id: `sim-${sc.id}`,
-      group: 'Kern-Simulator',
-      label: `Simuleer: ${sc.title}`,
-      hint: sc.category,
-      icon: Sparkles,
-      onSelect: () => {
-        onClose();
-        onSelectScenario(sc.id);
-        const simEl = document.getElementById('simulator');
-        if (simEl && typeof simEl.scrollIntoView === 'function') {
-          simEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       },
     }));
@@ -114,8 +135,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       },
     ];
 
-    return [...scenarioCommands, ...navCommands, ...prefCommands];
-  }, [theme, onClose, onSelectScenario, onToggleTheme, onOpenCookieSettings, onOpenPrivacyModal]);
+    return [...toolCommands, ...categoryCommands, ...navCommands, ...prefCommands];
+  }, [
+    theme,
+    onClose,
+    onSelectTool,
+    onSelectDomainFilter,
+    onToggleTheme,
+    onOpenCookieSettings,
+    onOpenPrivacyModal,
+  ]);
 
   const cleanQuery = sanitizePlainText(query, false).slice(0, 80);
 
@@ -187,7 +216,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           borderColor: 'var(--border-subtle)',
         }}
       >
-        {/* Top facet accent bar */}
         <div
           className="h-1 w-full"
           style={{
@@ -196,14 +224,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           aria-hidden="true"
         />
 
-        {/* Search input row */}
         <div
           className="flex items-center gap-3 px-4 py-3 border-b"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           <Search className="w-4 h-4 shrink-0 text-[#06B6D4]" aria-hidden="true" />
           <label htmlFor="command-palette-search" className="sr-only">
-            Zoek sectie, simulator of instelling
+            Zoek tool, categorie of instelling
           </label>
           <input
             ref={inputRef}
@@ -215,7 +242,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Zoek een sectie, scenario of instelling..."
+            placeholder="Zoek een Qrispon-tool, categorie of instelling..."
             className="min-h-[40px] flex-1 bg-transparent text-sm focus:outline-none"
             style={{ color: 'var(--ink-primary)' }}
           />
@@ -230,7 +257,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           </button>
         </div>
 
-        {/* Results list */}
         <div className="max-h-[55vh] overflow-y-auto p-2" role="listbox" aria-label="Opdrachten">
           {filteredItems.length === 0 ? (
             <div className="px-4 py-8 text-center text-sm" style={{ color: 'var(--ink-secondary)' }}>
@@ -272,7 +298,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           )}
         </div>
 
-        {/* Keyboard legend */}
         <div
           className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-t text-[11px]"
           style={{
@@ -282,7 +307,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           }}
         >
           <span>↑↓ navigeer · Enter open · Esc sluit</span>
-          <span className="font-mono">Qrispon Studio</span>
+          <span className="font-mono">Qrispon Tool-Hub</span>
         </div>
       </div>
     </div>

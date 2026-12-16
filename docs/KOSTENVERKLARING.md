@@ -17,6 +17,6 @@ Alle onderdelen van de Qrispon-website en ontwikkelstraat zijn gekozen en ingeri
 | Optionele statistiek | Google Analytics 4 (standaard UIT / Consent Mode v2 `denied`) | Gratis standaard-tier | €0 |
 
 ## Belangrijke waarborgen
-- **Geen externe betaalde API's**: De Kern-Simulator en het AVG-vriendelijke contactformulier werken 100% lokaal in de browser.
+- **Geen externe betaalde API's**: De centrale tool-hub, zoekfilters en het AVG-vriendelijke contactformulier werken 100% lokaal in de browser.
 - **Geen Google Fonts CDN-kosten of tracking**: Alle lettertypen worden meegebundeld via `@fontsource`.
 - **Statische hosting**: De `dist/`-output en `public/_headers` zijn direct inzetbaar op gratis statische hosting (zoals Cloudflare Pages of Netlify Free Tier).

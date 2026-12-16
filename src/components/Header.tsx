@@ -9,6 +9,7 @@ export interface HeaderProps {
   theme?: ThemeMode;
   onToggleTheme?: () => void;
   onOpenCommandPalette?: () => void;
+  onNavItemClick?: (itemId: string) => void;
 }
 
 interface BeforeInstallPromptEvent extends Event {
@@ -59,6 +60,7 @@ export const Header: React.FC<HeaderProps> = ({
   theme: controlledTheme,
   onToggleTheme,
   onOpenCommandPalette,
+  onNavItemClick,
 }) => {
   const [internalTheme, setInternalTheme] = useState<ThemeMode>(readInitialTheme);
   const theme = controlledTheme ?? internalTheme;
@@ -157,8 +159,9 @@ export const Header: React.FC<HeaderProps> = ({
             <nav aria-label="Hoofdnavigatie" className="hidden lg:flex items-center gap-1">
               {NAV_LINKS.map((link) => (
                 <a
-                  key={link.href}
+                  key={link.href + link.id}
                   href={link.href}
+                  onClick={() => onNavItemClick?.(link.id)}
                   className="inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-[#0066FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
@@ -285,9 +288,12 @@ export const Header: React.FC<HeaderProps> = ({
             >
               {NAV_LINKS.map((link) => (
                 <a
-                  key={link.href}
+                  key={link.href + link.id}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    onNavItemClick?.(link.id);
+                    setMobileMenuOpen(false);
+                  }}
                   className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-medium hover:bg-[#06B6D4]/10"
                   style={{ color: 'var(--ink-primary)' }}
                 >
