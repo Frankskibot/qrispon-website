@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Download, Menu, Moon, Share, Sun, Wifi, WifiOff, X } from 'lucide-react';
+import { Download, Menu, Moon, Search, Share, Sun, Wifi, WifiOff, X } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { QrisponLogo } from './QrisponLogo';
 
 export type ThemeMode = 'light' | 'dark';
+
+export interface HeaderProps {
+  theme?: ThemeMode;
+  onToggleTheme?: () => void;
+  onOpenCommandPalette?: () => void;
+}
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -49,8 +55,13 @@ function detectIosSafari(): boolean {
 
 const NAV_LINKS = SITE_CONFIG.navItems;
 
-export const Header: React.FC = () => {
-  const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
+export const Header: React.FC<HeaderProps> = ({
+  theme: controlledTheme,
+  onToggleTheme,
+  onOpenCommandPalette,
+}) => {
+  const [internalTheme, setInternalTheme] = useState<ThemeMode>(readInitialTheme);
+  const theme = controlledTheme ?? internalTheme;
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
@@ -104,7 +115,11 @@ export const Header: React.FC = () => {
   }, [showIosModal]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    if (onToggleTheme) {
+      onToggleTheme();
+      return;
+    }
+    setInternalTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   const handleInstallClick = async () => {
@@ -154,6 +169,34 @@ export const Header: React.FC = () => {
 
             {/* Right controls */}
             <div className="flex items-center gap-2">
+              {/* Command Palette trigger (Ctrl+K / Cmd+K) */}
+              {onOpenCommandPalette && (
+                <button
+                  type="button"
+                  onClick={onOpenCommandPalette}
+                  aria-label="Open snelle navigatie (Ctrl+K)"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-colors hover:border-[#06B6D4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                  style={{
+                    backgroundColor: 'var(--bg-card)',
+                    borderColor: 'var(--border-subtle)',
+                    color: 'var(--ink-secondary)',
+                  }}
+                >
+                  <Search className="w-3.5 h-3.5 text-[#06B6D4]" aria-hidden="true" />
+                  <span className="hidden md:inline">Zoek</span>
+                  <kbd
+                    className="rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold"
+                    style={{
+                      backgroundColor: 'var(--bg-page)',
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--ink-primary)',
+                    }}
+                  >
+                    ⌘K
+                  </kbd>
+                </button>
+              )}
+
               {/* Online / Offline status badge */}
               <span
                 role="status"

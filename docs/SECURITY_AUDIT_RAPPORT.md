@@ -93,3 +93,33 @@ Alle controles in Ronde 1 en Ronde 2 zijn volledig doorlopen en geverifieerd zon
 
 - **Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
 - **Ondertekend:** `security-auditor` — *Onafhankelijke Beveiligings-, Privacy- & Kwaliteitsaudit, 16 december 2026*
+
+
+---
+
+## 5. Addendum — Hercontrole na Linear/Raycast-upgrade
+
+**Hercontroledatum:** 16 december 2026  
+**Gecontroleerde wijzigingen:** `src/components/CommandPalette.tsx` (nieuw), `src/components/Prism3DHeroVisual.tsx`, `src/components/Hero.tsx`, `src/components/Header.tsx`, `src/components/MissionValues.tsx`, `src/App.tsx`, `src/__tests__/app.test.tsx`.
+
+### 5.1 Beveiligings-, Privacy- & Toegankelijkheidsbevindingen
+| Controlepunt | Bevinding / Bewijs | Risico |
+| :--- | :--- | :--- |
+| **XSS-sinks & statische scan** | Herhaalde scan over `src/**/*.ts`, `src/**/*.tsx` en `index.html` levert **0** treffers voor `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `document.write`, `eval`, `new Function`, `window.open` en `location.href`. Enige `target="_blank"` (`src/components/LegalModals.tsx:119`) behoudt `rel="noopener noreferrer"`. | Geen |
+| **`CommandPalette.tsx` invoer & filtering** | Zoekterm wordt geschoond via `sanitizePlainText(query, false).slice(0, 80)` (`regel 120`) en uitsluitend als plaintext React-tekst gerenderd (`{cleanQuery}`, `{item.label}`, `{item.hint}`). Geen HTML-injectie mogelijk. | Geen |
+| **Toetsenbord- & focusafhandeling (`CommandPalette.tsx`, `App.tsx`)** | `role="dialog"`, `aria-modal="true"`, `role="listbox"`/`role="option"` met `aria-selected`; focus wordt bij openen naar `#command-palette-search` verplaatst (`regel 137`). Ondersteunt `Ctrl+K` / `⌘K`, `ArrowUp`, `ArrowDown`, `Enter`, `Escape` en sluiten via achtergrondklik. | Geen |
+| **Trackers & PII in nieuwe UI-componenten** | `Prism3DHeroVisual.tsx` gebruikt uitsluitend statische voorbeelddata en lokale React-state; `MissionValues.tsx` leest alleen de booleaanse consent-status (`isAnalyticsConsented()`) en `navigator.onLine`. Geen trackers vóór expliciete opt-in en 0 PII in `localStorage`. | Geen |
+
+### 5.2 Zelfstandig Uitgevoerde Verificatiesuite (na upgrade)
+| Commando | Uitkomst | Details |
+| :--- | :--- | :--- |
+| `npm.cmd run typecheck` (`tsc -b`) | **GESLAAGD** (exit 0) | 0 fouten |
+| `npm.cmd run lint` (`eslint .`) | **GESLAAGD** (exit 0) | 0 fouten |
+| `npm.cmd run test` (`vitest run`) | **GESLAAGD** (exit 0) | `src/__tests__/app.test.tsx`: **8/8 tests geslaagd** (inclusief `CommandPalette` `Ctrl+K`/XSS-filter/`Escape` en interactieve 3D Hero/Bento Grid) |
+| `npm.cmd run build` (`tsc -b && vite build`) | **GESLAAGD** (exit 0) | 1745 modules getransformeerd in 7.16s; `dist/index.html`, `dist/manifest.webmanifest`, `dist/sw.js` (61 precache entries, 1187.96 KiB) |
+| `npm.cmd run seo:check` (`node scripts/seo-geo-check.mjs`) | **GESLAAGD** (exit 0) | **38 geslaagd, 0 fouten** |
+| `npm.cmd audit --omit=dev` | **GESLAAGD** (exit 0) | `found 0 vulnerabilities` |
+
+### 5.3 Eindstatus Hercontrole
+- **Eindstatus:** **GOEDGEKEURD / GEEN OPENSTAANDE RISICO'S**
+- **Ondertekend:** `security-auditor` — *Onafhankelijke Hercontrole na Linear/Raycast-upgrade, 16 december 2026*

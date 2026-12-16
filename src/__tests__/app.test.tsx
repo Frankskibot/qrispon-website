@@ -71,10 +71,15 @@ describe('Qrispon Website', () => {
     expect(screen.getByText(/zorgmoment-overdracht/i)).toBeInTheDocument();
 
     // Toggle a checklist item in Step 3
-    const firstCheck = screen.getByRole('button', { name: /ochtendmedicatie en ontbijt bevestigen/i });
+    const simulatorSection = screen.getByRole('region', {
+      name: /zie hoe qrispon een druk probleem ontballast/i,
+    });
+    const firstCheck = within(simulatorSection).getByRole('button', {
+      name: /ochtendmedicatie en ontbijt bevestigen/i,
+    });
     await user.click(firstCheck);
     expect(firstCheck).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/1\/3 afgerond/i)).toBeInTheDocument();
+    expect(within(simulatorSection).getByText(/1\/3 afgerond/i)).toBeInTheDocument();
 
     // Switch between steps 1 and 2
     await user.click(screen.getByRole('tab', { name: /1\. de drukte vandaag/i }));
@@ -158,5 +163,68 @@ describe('Qrispon Website', () => {
 
     await user.click(screen.getByRole('button', { name: /toegankelijkheidsverklaring/i }));
     expect(screen.getByRole('dialog', { name: /toegankelijkheidsverklaring/i })).toBeInTheDocument();
+  });
+
+  it('opens CommandPalette via Ctrl+K or header button, filters safely, and closes on Escape', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Open via header button
+    await user.click(screen.getByRole('button', { name: /open snelle navigatie/i }));
+    const palette = screen.getByRole('dialog', { name: /snelle navigatie en opdrachten/i });
+    expect(palette).toBeInTheDocument();
+
+    // Filter with XSS payload -> safely rendered as text
+    const searchInput = within(palette).getByLabelText(/zoek sectie, simulator of instelling/i);
+    const xssQuery = '<img src=x onerror=alert(1)>';
+    await user.type(searchInput, xssQuery);
+    expect(document.querySelector('img[src="x"]')).toBeNull();
+    expect(
+      within(palette).getByText((content) => content.includes(xssQuery)),
+    ).toBeInTheDocument();
+
+    // Escape closes it
+    await user.keyboard('{Escape}');
+    expect(
+      screen.queryByRole('dialog', { name: /snelle navigatie en opdrachten/i }),
+    ).not.toBeInTheDocument();
+
+    // Ctrl+K re-opens it
+    await user.keyboard('{Control>}k{/Control}');
+    expect(
+      screen.getByRole('dialog', { name: /snelle navigatie en opdrachten/i }),
+    ).toBeInTheDocument();
+  });
+
+  it('supports interactive 3D Hero Studio App-Window tabs, checklist, and Bento Grid', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const heroPreview = screen.getByRole('region', {
+      name: /interactieve qrispon studio app-voorvertoning/i,
+    });
+    expect(within(heroPreview).getByText(/1\/3 afgerond/i)).toBeInTheDocument();
+
+    // Switch mini-app tab to Mantelzorg-overdracht and toggle an action
+    await user.click(within(heroPreview).getByRole('tab', { name: 'Mantelzorg-overdracht' }));
+    const actionBtn = within(heroPreview).getByRole('button', {
+      name: /ochtendmedicatie bevestigen/i,
+    });
+    await user.click(actionBtn);
+    expect(actionBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(within(heroPreview).getByText(/1\/3 afgerond/i)).toBeInTheDocument();
+
+    // Open in Kern-Simulator
+    await user.click(
+      within(heroPreview).getByRole('button', { name: /open volledig in kern-simulator/i }),
+    );
+    expect(screen.getByText(/zorgmoment-overdracht/i)).toBeInTheDocument();
+
+    // Verify Bento Grid cards
+    expect(
+      screen.getByRole('heading', { name: /eenvoud voorop — van 18 schermen naar 3 acties/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/0 trackers actief/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /offline-first pwa/i })).toBeInTheDocument();
   });
 });

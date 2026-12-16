@@ -2,7 +2,11 @@ import React from 'react';
 import { ArrowRight, Compass, ShieldCheck, WifiOff } from 'lucide-react';
 import { Prism3DHeroVisual } from './Prism3DHeroVisual';
 
-export const Hero: React.FC = () => {
+export interface HeroProps {
+  onOpenSimulatorScenario?: (scenarioId: string) => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onOpenSimulatorScenario }) => {
   return (
     <section
       id="hero"
@@ -113,9 +117,9 @@ export const Hero: React.FC = () => {
             </dl>
           </div>
 
-          {/* Right column: 3D Prism Stage */}
+          {/* Right column: 3D Prism Studio App-Window */}
           <div className="lg:col-span-5">
-            <Prism3DHeroVisual />
+            <Prism3DHeroVisual onOpenSimulatorScenario={onOpenSimulatorScenario} />
           </div>
         </div>
       </div>
