@@ -245,4 +245,31 @@ describe('Qrispon Tool-Hub Website', () => {
     await user.click(screen.getByRole('link', { name: /terug naar qrispon overzicht/i }));
     expect(window.location.pathname).toBe('/');
   });
+
+  it('keeps header navigation collapsed in a right-aligned dropdown menu and closes on Escape or link click', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.queryByRole('navigation', { name: /hoofdnavigatie/i })).not.toBeInTheDocument();
+
+    const menuButton = screen.getByRole('button', { name: /open menu/i });
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(menuButton);
+
+    const nav = screen.getByRole('navigation', { name: /hoofdnavigatie/i });
+    expect(nav).toHaveAttribute('id', 'header-dropdown-menu');
+    expect(screen.getByRole('button', { name: /sluit menu/i })).toHaveAttribute('aria-expanded', 'true');
+
+    const firstItem = SITE_CONFIG.navItems[0];
+    expect(within(nav).getByRole('link', { name: firstItem.label })).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('navigation', { name: /hoofdnavigatie/i })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /open menu/i }));
+    const reopenedNav = screen.getByRole('navigation', { name: /hoofdnavigatie/i });
+    await user.click(within(reopenedNav).getByRole('link', { name: firstItem.label }));
+    expect(screen.queryByRole('navigation', { name: /hoofdnavigatie/i })).not.toBeInTheDocument();
+  });
 });

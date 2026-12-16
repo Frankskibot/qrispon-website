@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Download, Menu, Moon, Search, Share, Sun, Wifi, WifiOff, X } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { QrisponLogo } from './QrisponLogo';
@@ -70,7 +70,9 @@ export const Header: React.FC<HeaderProps> = ({
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isIosInstallable, setIsIosInstallable] = useState<boolean>(false);
   const [showIosModal, setShowIosModal] = useState<boolean>(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     applyThemeToDocument(theme);
@@ -116,6 +118,27 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [showIosModal]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onPointerDown = (e: PointerEvent | MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [menuOpen]);
+
   const toggleTheme = () => {
     if (onToggleTheme) {
       onToggleTheme();
@@ -154,21 +177,6 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <QrisponLogo size="md" />
             </a>
-
-            {/* Desktop Navigation */}
-            <nav aria-label="Hoofdnavigatie" className="hidden lg:flex items-center gap-1">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href + link.id}
-                  href={link.href}
-                  onClick={() => onNavItemClick?.(link.id)}
-                  className="inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-[#0066FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
-                  style={{ color: 'var(--ink-secondary)' }}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
 
             {/* Right controls */}
             <div className="flex items-center gap-2">
@@ -255,64 +263,81 @@ export const Header: React.FC<HeaderProps> = ({
                 )}
               </button>
 
-              {/* Mobile menu button */}
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-expanded={mobileMenuOpen}
-                aria-controls="mobile-nav-drawer"
-                aria-label={mobileMenuOpen ? 'Sluit menu' : 'Open menu'}
-                className="lg:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
-                style={{
-                  backgroundColor: 'var(--bg-card)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--ink-primary)',
-                }}
-              >
-                {mobileMenuOpen ? (
-                  <X className="w-5 h-5" aria-hidden="true" />
-                ) : (
-                  <Menu className="w-5 h-5" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Navigation Drawer */}
-          {mobileMenuOpen && (
-            <nav
-              id="mobile-nav-drawer"
-              aria-label="Mobiele navigatie"
-              className="lg:hidden border-t py-3 space-y-1"
-              style={{ borderColor: 'var(--border-subtle)' }}
-            >
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href + link.id}
-                  href={link.href}
-                  onClick={() => {
-                    onNavItemClick?.(link.id);
-                    setMobileMenuOpen(false);
+              {/* Collapsible right-aligned navigation menu */}
+              <div ref={menuRef} className="relative">
+                <button
+                  ref={menuButtonRef}
+                  type="button"
+                  onClick={() => setMenuOpen((prev) => !prev)}
+                  aria-expanded={menuOpen}
+                  aria-controls="header-dropdown-menu"
+                  aria-label={menuOpen ? 'Sluit menu' : 'Open menu'}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 transition-colors hover:border-[#06B6D4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                  style={{
+                    backgroundColor: 'var(--bg-card)',
+                    borderColor: 'var(--border-subtle)',
+                    color: 'var(--ink-primary)',
                   }}
-                  className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-medium hover:bg-[#06B6D4]/10"
-                  style={{ color: 'var(--ink-primary)' }}
                 >
-                  {link.label}
-                </a>
-              ))}
-              <div className="pt-2 px-3 flex items-center gap-2 text-xs font-semibold">
-                {isOnline ? (
-                  <span className="inline-flex items-center gap-1.5 text-[#10B981]">
-                    <Wifi className="w-3.5 h-3.5" aria-hidden="true" /> Verbonden (online)
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 text-[#B45309]">
-                    <WifiOff className="w-3.5 h-3.5" aria-hidden="true" /> Offline modus actief
-                  </span>
+                  {menuOpen ? (
+                    <X className="w-5 h-5" aria-hidden="true" />
+                  ) : (
+                    <Menu className="w-5 h-5" aria-hidden="true" />
+                  )}
+                  <span className="hidden sm:inline text-sm font-semibold">Menu</span>
+                </button>
+
+                {menuOpen && (
+                  <nav
+                    id="header-dropdown-menu"
+                    aria-label="Hoofdnavigatie"
+                    className="absolute right-0 top-full z-50 mt-2 w-72 sm:w-80 rounded-2xl border p-2 shadow-xl"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor: 'var(--border-subtle)',
+                    }}
+                  >
+                    <p
+                      className="px-3 pt-1.5 pb-1 text-[11px] font-semibold uppercase tracking-wider"
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      Navigatie
+                    </p>
+                    <div className="space-y-1">
+                      {NAV_LINKS.map((link) => (
+                        <a
+                          key={link.href + link.id}
+                          href={link.href}
+                          onClick={() => {
+                            onNavItemClick?.(link.id);
+                            setMenuOpen(false);
+                          }}
+                          className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-[#06B6D4]/10 hover:text-[#0066FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                          style={{ color: 'var(--ink-primary)' }}
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                    <div
+                      className="mt-2 border-t pt-2 px-3 pb-1 flex items-center gap-2 text-xs font-semibold sm:hidden"
+                      style={{ borderColor: 'var(--border-subtle)' }}
+                    >
+                      {isOnline ? (
+                        <span className="inline-flex items-center gap-1.5 text-[#10B981]">
+                          <Wifi className="w-3.5 h-3.5" aria-hidden="true" /> Verbonden (online)
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-[#B45309]">
+                          <WifiOff className="w-3.5 h-3.5" aria-hidden="true" /> Offline modus actief
+                        </span>
+                      )}
+                    </div>
+                  </nav>
                 )}
               </div>
-            </nav>
-          )}
+            </div>
+          </div>
         </div>
       </header>
 
