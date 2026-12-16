@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { SITE_CONFIG } from '../config/site';
@@ -311,5 +311,54 @@ describe('Qrispon Tool-Hub Website', () => {
     expect(
       toolsSection.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+  });
+
+  it('shows inline fallback notice when mailto does not open an app, and hides it if window blurs', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByLabelText(/naam \*/i), 'Sanne de Vries');
+    await user.type(
+      screen.getByLabelText(/beschrijving of idee \*/i),
+      'Een rustige app om vrijwilligersdiensten in het buurthuis te verdelen.',
+    );
+    await user.click(screen.getByRole('checkbox', { name: /ik begrijp dat dit formulier lokaal/i }));
+    await user.click(screen.getByRole('button', { name: /maak samenvatting & e-mailconcept/i }));
+
+    const summaryRegion = screen.getByRole('region', { name: /gegenereerde samenvatting/i });
+    const mailtoLink = within(summaryRegion).getByRole('link', { name: /open in e-mailprogramma/i });
+    // Prevent jsdom navigation warning on mailto: while letting React onClick run
+    mailtoLink.addEventListener('click', (e) => e.preventDefault());
+
+    // Case 1: Window stays focused -> fallback notice appears after ~850ms
+    await user.click(mailtoLink);
+    await waitFor(
+      () => {
+        expect(
+          within(summaryRegion).getByText(/uw apparaat opende geen standaard e-mailprogramma\./i),
+        ).toBeInTheDocument();
+      },
+      { timeout: 2000 },
+    );
+    expect(
+      within(summaryRegion).getByRole('button', { name: /kopieer e-mailadres/i }),
+    ).toBeInTheDocument();
+
+    // Case 2: Re-submit to reset state, click mailto, and fire window blur -> fallback notice stays hidden
+    await user.click(screen.getByRole('button', { name: /maak samenvatting & e-mailconcept/i }));
+    expect(
+      within(summaryRegion).queryByText(/uw apparaat opende geen standaard e-mailprogramma\./i),
+    ).not.toBeInTheDocument();
+
+    const refreshedMailtoLink = within(summaryRegion).getByRole('link', {
+      name: /open in e-mailprogramma/i,
+    });
+    await user.click(refreshedMailtoLink);
+    window.dispatchEvent(new Event('blur'));
+
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    expect(
+      within(summaryRegion).queryByText(/uw apparaat opende geen standaard e-mailprogramma\./i),
+    ).not.toBeInTheDocument();
   });
 });

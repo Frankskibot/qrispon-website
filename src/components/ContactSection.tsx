@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Check, Copy, ExternalLink, Mail, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AlertCircle, Check, Copy, ExternalLink, Mail, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import {
   buildSafeGmailComposeHref,
@@ -41,10 +41,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [generatedSummary, setGeneratedSummary] = useState<string | null>(null);
+  const [generatedSubject, setGeneratedSubject] = useState<string | null>(null);
   const [mailtoHref, setMailtoHref] = useState<string>('#contact');
   const [gmailHref, setGmailHref] = useState<string>('#contact');
   const [outlookHref, setOutlookHref] = useState<string>('#contact');
   const [copied, setCopied] = useState<boolean>(false);
+  const [emailCopied, setEmailCopied] = useState<boolean>(false);
+  const [mailtoFallbackState, setMailtoFallbackState] = useState<'idle' | 'copied' | 'manual'>('idle');
+  const mailtoCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      mailtoCleanupRef.current?.();
+    };
+  }, []);
 
   useEffect(() => {
     if (!requestSignal) return;
@@ -71,6 +81,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
       }
       setErrors(nextErrors);
       setGeneratedSummary(null);
+      setGeneratedSubject(null);
+      setMailtoFallbackState('idle');
       return;
     }
 
@@ -91,6 +103,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
     const summaryText = summaryLines.join('\n');
     const subjectText = `[Qrispon] ${data.categorie} — ${data.naam}`;
     setGeneratedSummary(summaryText);
+    setGeneratedSubject(subjectText);
     setMailtoHref(
       buildSafeMailtoHref(SITE_CONFIG.contact.email, subjectText, summaryText),
     );
@@ -101,6 +114,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
       buildSafeOutlookWebComposeHref(SITE_CONFIG.contact.email, subjectText, summaryText),
     );
     setCopied(false);
+    setEmailCopied(false);
+    setMailtoFallbackState('idle');
   };
 
   const handleCopy = async () => {
@@ -112,6 +127,65 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
     } catch {
       setCopied(false);
     }
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.contact.email);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 3000);
+    } catch {
+      setEmailCopied(false);
+    }
+  };
+
+  const handleMailtoClick = () => {
+    mailtoCleanupRef.current?.();
+    setMailtoFallbackState('idle');
+
+    let timerId = 0;
+
+    const cleanup = () => {
+      window.clearTimeout(timerId);
+      window.removeEventListener('blur', onAppOpened);
+      document.removeEventListener('visibilitychange', onAppOpened);
+      if (mailtoCleanupRef.current === cleanup) {
+        mailtoCleanupRef.current = null;
+      }
+    };
+
+    const onAppOpened = (event: Event) => {
+      if (event.type === 'blur' || document.visibilityState === 'hidden') {
+        cleanup();
+      }
+    };
+
+    window.addEventListener('blur', onAppOpened);
+    document.addEventListener('visibilitychange', onAppOpened);
+    mailtoCleanupRef.current = cleanup;
+
+    timerId = window.setTimeout(async () => {
+      cleanup();
+      if (document.visibilityState !== 'visible') return;
+
+      const fullDraft = [
+        `Aan: ${SITE_CONFIG.contact.email}`,
+        `Onderwerp: ${generatedSubject ?? ''}`,
+        '',
+        generatedSummary ?? '',
+      ].join('\n');
+
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(fullDraft);
+          setMailtoFallbackState('copied');
+          return;
+        }
+      } catch {
+        // Fallback to manual copy instructions when clipboard permission is unavailable.
+      }
+      setMailtoFallbackState('manual');
+    }, 850);
   };
 
   return (
@@ -479,6 +553,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
                     </a>
                     <a
                       href={mailtoHref}
+                      onClick={handleMailtoClick}
                       className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold hover:border-[#06B6D4]"
                       style={{
                         backgroundColor: 'var(--bg-card)',
@@ -490,6 +565,70 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
                       <span>Open in e-mailprogramma</span>
                     </a>
                   </div>
+
+                  {mailtoFallbackState !== 'idle' && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="rounded-xl border p-3.5 space-y-2.5"
+                      style={{
+                        backgroundColor: 'var(--bg-card)',
+                        borderColor: '#06B6D4',
+                      }}
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <AlertCircle
+                          className="w-4 h-4 text-[#06B6D4] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <div className="space-y-1 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                          <p className="font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                            Uw apparaat opende geen standaard e-mailprogramma.
+                          </p>
+                          {mailtoFallbackState === 'copied' ? (
+                            <p>
+                              Het volledige e-mailconcept (inclusief ontvanger en onderwerp) is
+                              automatisch gekopieerd naar uw klembord. Gebruik hierboven{' '}
+                              <strong>Open in Gmail</strong> of <strong>Open in Outlook Web</strong>,
+                              of plak de tekst in uw eigen webmail.
+                            </p>
+                          ) : (
+                            <p>
+                              Kies hierboven <strong>Open in Gmail</strong> of{' '}
+                              <strong>Open in Outlook Web</strong>, of gebruik{' '}
+                              <strong>Kopieer tekst</strong> om het bericht zelf te versturen.
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <button
+                          type="button"
+                          onClick={handleCopyEmail}
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold hover:border-[#06B6D4]"
+                          style={{
+                            backgroundColor: 'var(--bg-page)',
+                            borderColor: 'var(--border-subtle)',
+                            color: 'var(--ink-primary)',
+                          }}
+                        >
+                          {emailCopied ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-[#10B981]" aria-hidden="true" />
+                              <span>E-mailadres gekopieerd</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Kopieer e-mailadres ({SITE_CONFIG.contact.email})</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   <p className="text-[11px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                     Opent uw standaard e-mailapp niet op dit apparaat? Gebruik dan{' '}
                     <strong>Open in Gmail</strong>, <strong>Open in Outlook Web</strong> of kopieer
