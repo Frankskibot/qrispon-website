@@ -15,7 +15,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'voor-wie-is-qrispon',
     question: 'Voor wie zijn de tools van Qrispon bedoeld?',
     answer:
-      'Onze tools richten zich op twee gebieden: het dagelijks leven (zoals overzicht houden over vaste lasten of verenigingszaken) en maatschappelijk nut (zoals ondersteuning voor nabestaanden, mantelzorgers en buurtinitiatieven).',
+      'Onze tools richten zich op drie gebieden: zakelijk & zzp (zoals veldinspecties, GACS, EV-laadpunten en netcongestie), maatschappelijk nut (nabestaanden, mantelzorg en buurtinitiatieven) en het dagelijks leven (vaste lasten of verenigingszaken).',
   },
   {
     id: 'hoe-gaat-qrispon-om-met-privacy',

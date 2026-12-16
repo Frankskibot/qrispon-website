@@ -1,9 +1,9 @@
 import React from 'react';
 import {
+  Building2,
   HeartHandshake,
   LayoutGrid,
   Search,
-  Smartphone,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -48,6 +48,15 @@ const CATEGORY_CARDS: CategoryCardConfig[] = [
     isActive: (d, p) => d === 'Alle' && p === 'Alle',
   },
   {
+    id: 'cat-zakelijk',
+    title: 'Zakelijk & ZZP',
+    subtitle: 'Inspecties, energie & zzp',
+    accentColor: '#06B6D4',
+    icon: Building2,
+    selection: { domain: 'Zakelijk & ZZP', platform: 'Alle' },
+    isActive: (d, p) => d === 'Zakelijk & ZZP' && p === 'Alle',
+  },
+  {
     id: 'cat-maatschappelijk',
     title: 'Maatschappelijk nut',
     subtitle: 'Zorg, buurt & steun',
@@ -60,19 +69,10 @@ const CATEGORY_CARDS: CategoryCardConfig[] = [
     id: 'cat-dagelijks',
     title: 'Dagelijks leven',
     subtitle: 'Budget & vereniging',
-    accentColor: '#06B6D4',
+    accentColor: '#0066FF',
     icon: Sparkles,
     selection: { domain: 'Dagelijks leven', platform: 'Alle' },
     isActive: (d, p) => d === 'Dagelijks leven' && p === 'Alle',
-  },
-  {
-    id: 'cat-pwa',
-    title: 'Mobiel & PWA',
-    subtitle: 'Direct op beginscherm',
-    accentColor: '#0066FF',
-    icon: Smartphone,
-    selection: { domain: 'Alle', platform: 'Mobiel & PWA' },
-    isActive: (d, p) => d === 'Alle' && p === 'Mobiel & PWA',
   },
 ];
 

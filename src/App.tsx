@@ -135,6 +135,9 @@ export const App: React.FC = () => {
     if (itemId === 'tools') {
       setDomainFilter('Alle');
       setPlatformFilter('Alle');
+    } else if (itemId === 'zakelijk') {
+      setDomainFilter('Zakelijk & ZZP');
+      setPlatformFilter('Alle');
     } else if (itemId === 'maatschappelijk') {
       setDomainFilter('Maatschappelijk nut');
       setPlatformFilter('Alle');

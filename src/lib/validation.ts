@@ -37,7 +37,8 @@ export const contactCategories = [
 export const microAppDomains = [
   'Dagelijks leven',
   'Maatschappelijk nut',
-  'Beide',
+  'Zakelijk & ZZP',
+  'Beide / Meerdere',
 ] as const;
 
 export const microAppPlatforms = [

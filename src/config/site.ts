@@ -29,6 +29,7 @@ export const SITE_CONFIG = {
   },
   navItems: [
     { id: 'tools', label: 'Alle tools', href: '#tools' },
+    { id: 'zakelijk', label: 'Zakelijk & ZZP', href: '#tools' },
     { id: 'maatschappelijk', label: 'Maatschappelijk nut', href: '#tools' },
     { id: 'dagelijks', label: 'Dagelijks leven', href: '#tools' },
     { id: 'missie', label: 'Over Qrispon', href: '#missie' },

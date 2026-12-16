@@ -67,7 +67,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     }));
 
     const categoryCommands: CommandItem[] = (
-      ['Alle', 'Maatschappelijk nut', 'Dagelijks leven'] as const
+      ['Alle', 'Zakelijk & ZZP', 'Maatschappelijk nut', 'Dagelijks leven'] as const
     ).map((domain) => ({
       id: `cat-${domain}`,
       group: 'Categorieën',

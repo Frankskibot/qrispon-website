@@ -81,8 +81,15 @@ describe('Qrispon Tool-Hub Website', () => {
       name: /losse, doelgerichte tools op hun eigen website/i,
     });
 
-    // Click Hero category card "Dagelijks leven"
+    // Click Hero category card "Zakelijk & ZZP" (inspecties & zzp'ers)
     const categoryGroup = screen.getByRole('group', { name: /snelle toolcategorieën/i });
+    await user.click(within(categoryGroup).getByRole('button', { name: /zakelijk & zzp/i }));
+    expect(within(toolsSection).getByText('GACS Inspectiecheck')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('EVlaadcheck')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('Netcongestie-scan')).toBeInTheDocument();
+    expect(within(toolsSection).queryByText('Nabestaanden-gids')).not.toBeInTheDocument();
+
+    // Click Hero category card "Dagelijks leven"
     await user.click(within(categoryGroup).getByRole('button', { name: /dagelijks leven/i }));
     expect(within(toolsSection).getByText('Rustige Budgetcheck')).toBeInTheDocument();
     expect(within(toolsSection).queryByText('Nabestaanden-gids')).not.toBeInTheDocument();
@@ -90,7 +97,7 @@ describe('Qrispon Tool-Hub Website', () => {
     // Reset via "Alle tools" category card and search for Nabestaanden
     await user.click(within(categoryGroup).getByRole('button', { name: /alle tools/i }));
     await user.type(heroSearch, 'Nabestaanden');
-    expect(screen.getByText(/1 van 5 dummy-voorbeelden gevonden/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 van 8 dummy-voorbeelden gevonden/i)).toBeInTheDocument();
     expect(within(toolsSection).getByText('Nabestaanden-gids')).toBeInTheDocument();
 
     // Open tool detail modal and verify separate domain badge
@@ -105,7 +112,7 @@ describe('Qrispon Tool-Hub Website', () => {
     await user.type(heroSearch, xssPayload);
     expect(document.querySelector('script')).toBeNull();
     expect(document.querySelector('img[src="x"]')).toBeNull();
-    expect(screen.getByText(/0 van 5 dummy-voorbeelden gevonden/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 van 8 dummy-voorbeelden gevonden/i)).toBeInTheDocument();
   });
 
   it('validates Contact form and generates local copyable summary & mailto draft', async () => {

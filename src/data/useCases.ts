@@ -1,11 +1,14 @@
-export type UseCaseDomain = 'Dagelijks leven' | 'Maatschappelijk nut';
+export type UseCaseDomain = 'Dagelijks leven' | 'Maatschappelijk nut' | 'Zakelijk & ZZP';
 export type UseCasePlatform = 'Web' | 'Mobiel & PWA';
 export type ToolIconName =
   | 'heart-handshake'
   | 'clipboard-list'
   | 'users'
   | 'wallet'
-  | 'calendar-check';
+  | 'calendar-check'
+  | 'building-2'
+  | 'zap'
+  | 'activity';
 
 export interface QrisponTool {
   id: string;
@@ -130,6 +133,69 @@ export const USE_CASES: QrisponTool[] = [
       'Geen advertenties, geen nieuwsbrieven en direct bruikbaar op een eigen adres.',
     ],
     privacyNote: 'Alleen voornaam of rol nodig; geen overbodige ledenprofielen.',
+  },
+  {
+    id: 'gacs-inspectiecheck',
+    title: 'GACS Inspectiecheck',
+    domain: 'Zakelijk & ZZP',
+    platform: 'Mobiel & PWA',
+    iconName: 'building-2',
+    toolUrl: 'https://gacscheck.nl',
+    hostLabel: 'gacscheck.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Compacte veldinspectie- en GACS/EPBD-check voor gebouwautomatisering, energiebesparing en controlepunten voor inspecteurs en zzp’ers.',
+    problemSolved:
+      'Inspecteurs en technisch adviseurs werken op locatie vaak met losse Excel-lijsten of zware ERP-systemen die slecht werken op een tablet of zonder bereik.',
+    howItWorks: [
+      'Directe controlelijst per gebouwinstallatie, meetpunt en regelniveau.',
+      'Werkt ook offline in technische ruimtes en kelders zonder mobiel bereik.',
+      'Exporteert lokaal een helder inspectierapport voor opdrachtgever of dossier.',
+    ],
+    privacyNote: 'Inspectienotities blijven lokaal op het apparaat van de inspecteur of zzp’er.',
+  },
+  {
+    id: 'evlaadcheck',
+    title: 'EVlaadcheck',
+    domain: 'Zakelijk & ZZP',
+    platform: 'Mobiel & PWA',
+    iconName: 'zap',
+    toolUrl: 'https://evlaadcheck.nl',
+    hostLabel: 'evlaadcheck.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Snelle opname- en keuringstool voor EV-laadpunten, groepenkastcapaciteit en opleverpunten voor installateurs en zzp’ers.',
+    problemSolved:
+      'Bij plaatsing of keuring van laadpalen raken foto’s, meterkastwaarden en opleverpunten snel verspreid over losse notities en mailtjes.',
+    howItWorks: [
+      'Vaste opnamestappen: aansluitwaarde, beveiliging, load-balancing en testmeting.',
+      'Duidelijke controlepunten die op locatie met één tik af te ronden zijn.',
+      'Direct als standalone PWA op telefoon of werk-tablet te gebruiken.',
+    ],
+    privacyNote: 'Geen cloud-verplichting; meetgegevens verlaten het apparaat niet ongevraagd.',
+  },
+  {
+    id: 'netcongestie-scan',
+    title: 'Netcongestie-scan',
+    domain: 'Zakelijk & ZZP',
+    platform: 'Web',
+    iconName: 'activity',
+    toolUrl: 'https://netcongestiescan.nl',
+    hostLabel: 'netcongestiescan.nl',
+    isLive: false,
+    statusLabel: 'Dummy-voorbeeld',
+    shortSummary:
+      'Helder eerste inzicht in aansluitcapaciteit, piekbelasting en vervolgopties bij netcongestie voor ondernemers, adviseurs en zzp’ers.',
+    problemSolved:
+      'Ondernemers en energieadviseurs verdwalen in versnipperde netbeheerderskaarten en taaie technische tabellen als zij uitbreiding of verzwaring willen toetsen.',
+    howItWorks: [
+      'Brengt gecontracteerd vermogen, piekuren en ruimte voor opslag of sturing samen.',
+      'Geeft in heldere taal aan welke vervolgstappen of alternatieven realistisch zijn.',
+      'Geen verplicht account of langdurig adviestraject vooraf nodig.',
+    ],
+    privacyNote: 'Verbruiks- en aansluitprofielen blijven volledig lokaal in de browser.',
   },
 ];
 

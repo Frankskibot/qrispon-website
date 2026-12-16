@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Activity,
   ArrowRight,
+  Building2,
   CalendarCheck,
   ClipboardList,
   ExternalLink,
@@ -13,6 +15,7 @@ import {
   Users,
   Wallet,
   X,
+  Zap,
 } from 'lucide-react';
 import {
   type QrisponTool,
@@ -39,6 +42,7 @@ export interface UseCasesSectionProps {
 
 const DOMAIN_FILTERS: Array<'Alle' | UseCaseDomain> = [
   'Alle',
+  'Zakelijk & ZZP',
   'Maatschappelijk nut',
   'Dagelijks leven',
 ];
@@ -55,6 +59,24 @@ const TOOL_ICON_MAP: Record<ToolIconName, React.ComponentType<{ className?: stri
   users: Users,
   wallet: Wallet,
   'calendar-check': CalendarCheck,
+  'building-2': Building2,
+  zap: Zap,
+  activity: Activity,
+};
+
+const DOMAIN_ACCENT_MAP: Record<UseCaseDomain, { hex: string; badgeClass: string }> = {
+  'Maatschappelijk nut': {
+    hex: '#10B981',
+    badgeClass: 'bg-[#10B981]/15 text-[#10B981]',
+  },
+  'Dagelijks leven': {
+    hex: '#0066FF',
+    badgeClass: 'bg-[#0066FF]/12 text-[#0066FF]',
+  },
+  'Zakelijk & ZZP': {
+    hex: '#06B6D4',
+    badgeClass: 'bg-[#06B6D4]/15 text-[#06B6D4]',
+  },
 };
 
 interface ToolCardProps {
@@ -69,8 +91,8 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onOpenDetail }) => {
     hoverScale: 1.01,
   });
 
-  const isCivic = tool.domain === 'Maatschappelijk nut';
-  const accentColor = isCivic ? '#10B981' : '#0066FF';
+  const domainStyle = DOMAIN_ACCENT_MAP[tool.domain];
+  const accentColor = domainStyle.hex;
   const Icon = TOOL_ICON_MAP[tool.iconName];
   const canOpenDirectly = tool.isLive && isSafeHttpsUrl(tool.toolUrl);
 
@@ -96,11 +118,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onOpenDetail }) => {
 
           <div className="flex flex-wrap items-center justify-end gap-1.5">
             <span
-              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                isCivic
-                  ? 'bg-[#10B981]/15 text-[#10B981]'
-                  : 'bg-[#0066FF]/12 text-[#0066FF]'
-              }`}
+              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${domainStyle.badgeClass}`}
             >
               {tool.domain}
             </span>
