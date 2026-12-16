@@ -10,6 +10,7 @@ export interface HeaderProps {
   onToggleTheme?: () => void;
   onOpenCommandPalette?: () => void;
   onNavItemClick?: (itemId: string) => void;
+  onLogoClick?: () => void;
 }
 
 interface BeforeInstallPromptEvent extends Event {
@@ -61,6 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleTheme,
   onOpenCommandPalette,
   onNavItemClick,
+  onLogoClick,
 }) => {
   const [internalTheme, setInternalTheme] = useState<ThemeMode>(readInitialTheme);
   const theme = controlledTheme ?? internalTheme;
@@ -171,7 +173,14 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex min-h-[68px] items-center justify-between gap-3">
             <a
-              href="#hero"
+              href="/"
+              onClick={(e) => {
+                if (onLogoClick) {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  onLogoClick();
+                }
+              }}
               aria-label="Qrispon startpagina"
               className="inline-flex min-h-[44px] items-center rounded-lg pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
             >
@@ -291,9 +300,9 @@ export const Header: React.FC<HeaderProps> = ({
                   <nav
                     id="header-dropdown-menu"
                     aria-label="Hoofdnavigatie"
-                    className="absolute right-0 top-full z-50 mt-2 w-72 sm:w-80 rounded-2xl border p-2 shadow-xl"
+                    className="absolute right-0 top-full z-50 mt-2 w-72 sm:w-80 rounded-2xl border p-2 opacity-100 shadow-2xl"
                     style={{
-                      backgroundColor: 'var(--bg-surface)',
+                      backgroundColor: theme === 'dark' ? '#11223A' : '#FFFFFF',
                       borderColor: 'var(--border-subtle)',
                     }}
                   >
@@ -355,7 +364,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div
             className="w-full max-w-md rounded-2xl border p-5 shadow-xl space-y-4"
             style={{
-              backgroundColor: 'var(--bg-surface)',
+              backgroundColor: 'var(--bg-card)',
               borderColor: 'var(--border-subtle)',
             }}
           >

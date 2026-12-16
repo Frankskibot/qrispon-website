@@ -194,6 +194,7 @@ export const App: React.FC = () => {
         onToggleTheme={toggleTheme}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onNavItemClick={handleNavItemClick}
+        onLogoClick={() => navigateTo('/')}
       />
 
       <main id="main-content" className="flex-1">
@@ -212,6 +213,9 @@ export const App: React.FC = () => {
               onOpenCommandPalette={() => setCommandPaletteOpen(true)}
               onRequestMicroApp={() => handleRequestMicroApp()}
             />
+            <MissionValues />
+            <FaqGeoSection />
+            <ContactSection requestSignal={microAppRequestSignal} />
             <UseCasesSection
               tools={filteredTools}
               domainFilter={domainFilter}
@@ -225,9 +229,6 @@ export const App: React.FC = () => {
               onSelectTool={setSelectedTool}
               onRequestMicroApp={handleRequestMicroApp}
             />
-            <MissionValues />
-            <FaqGeoSection />
-            <ContactSection requestSignal={microAppRequestSignal} />
           </>
         )}
       </main>

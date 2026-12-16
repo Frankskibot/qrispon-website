@@ -244,6 +244,13 @@ describe('Qrispon Tool-Hub Website', () => {
 
     await user.click(screen.getByRole('link', { name: /terug naar qrispon overzicht/i }));
     expect(window.location.pathname).toBe('/');
+
+    await user.click(screen.getByRole('link', { name: /algemene voorwaarden/i }));
+    expect(window.location.pathname).toBe('/algemene-voorwaarden');
+    const logoLink = screen.getByRole('link', { name: /qrispon startpagina/i });
+    expect(logoLink).toHaveAttribute('href', '/');
+    await user.click(logoLink);
+    expect(window.location.pathname).toBe('/');
   });
 
   it('keeps header navigation collapsed in a right-aligned dropdown menu and closes on Escape or link click', async () => {
@@ -259,6 +266,7 @@ describe('Qrispon Tool-Hub Website', () => {
 
     const nav = screen.getByRole('navigation', { name: /hoofdnavigatie/i });
     expect(nav).toHaveAttribute('id', 'header-dropdown-menu');
+    expect(nav.style.backgroundColor).toBe('rgb(255, 255, 255)');
     expect(screen.getByRole('button', { name: /sluit menu/i })).toHaveAttribute('aria-expanded', 'true');
 
     const firstItem = SITE_CONFIG.navItems[0];
@@ -271,5 +279,23 @@ describe('Qrispon Tool-Hub Website', () => {
     const reopenedNav = screen.getByRole('navigation', { name: /hoofdnavigatie/i });
     await user.click(within(reopenedNav).getByRole('link', { name: firstItem.label }));
     expect(screen.queryByRole('navigation', { name: /hoofdnavigatie/i })).not.toBeInTheDocument();
+  });
+
+  it('places the tools section at the bottom of main above the footer', () => {
+    render(<App />);
+
+    const contactSection = document.getElementById('contact');
+    const toolsSection = screen.getByRole('region', {
+      name: /losse, doelgerichte tools op hun eigen website/i,
+    });
+    const footer = screen.getByRole('contentinfo');
+
+    expect(contactSection).not.toBeNull();
+    expect(
+      contactSection!.compareDocumentPosition(toolsSection) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      toolsSection.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });
