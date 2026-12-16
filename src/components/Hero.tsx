@@ -178,8 +178,8 @@ export const Hero: React.FC<HeroProps> = ({
           className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12] max-w-3xl mx-auto"
           style={{ color: 'var(--ink-primary)' }}
         >
-          Eenvoudige Tools om uw zaken{' '}
-          <span className="text-[#0066FF]">dagelijks</span>{' '}
+          Eenvoudige Tools om uw{' '}
+          <span className="text-[#0066FF]">dagelijkse zaken</span>{' '}
           <span className="text-[#06B6D4]">eenvoudiger</span> te maken
         </h1>
 
