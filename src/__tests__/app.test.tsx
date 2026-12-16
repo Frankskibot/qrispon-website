@@ -222,8 +222,11 @@ describe('Qrispon Tool-Hub Website', () => {
     expect(screen.getAllByText(/zakelijk & zzp \(b2b\)/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/consumenten \(b2c\)/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/gratis basisdeel zonder tegenprestatie/i)).toBeInTheDocument();
-    expect(screen.getByText(/dubbele uitdrukkelijkheidstoets/i)).toBeInTheDocument();
-    expect(screen.getByText(/wettelijke remedie-volgorde/i)).toBeInTheDocument();
+    expect(screen.getByText(/art\. 7:50af lid 4 bw/i)).toBeInTheDocument();
+    expect(screen.getByText(/€ 500,-/i)).toBeInTheDocument();
+    expect(screen.getByText(/ingebrekestelling & verzuim/i)).toBeInTheDocument();
+    expect(screen.getByText(/nietigheid & conversie/i)).toBeInTheDocument();
+    expect(screen.getByText(/herroepingsrecht bij directe digitale levering/i)).toBeInTheDocument();
     expect(screen.getByText(/ten minste 2 maanden/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /terug naar qrispon overzicht/i }));
