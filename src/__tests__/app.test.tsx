@@ -145,6 +145,20 @@ describe('Qrispon Tool-Hub Website', () => {
     expect(summaryRegion).toHaveTextContent(/gewenst domein/i);
     const mailtoLink = within(summaryRegion).getByRole('link', { name: /open in e-mailprogramma/i });
     expect(mailtoLink.getAttribute('href')).toMatch(/^mailto:contact@qrispon\.nl\?subject=/);
+
+    const gmailLink = within(summaryRegion).getByRole('link', { name: /open in gmail/i });
+    expect(gmailLink.getAttribute('href')).toMatch(
+      /^https:\/\/mail\.google\.com\/mail\/\?view=cm&fs=1&to=contact%40qrispon\.nl/,
+    );
+    expect(gmailLink).toHaveAttribute('target', '_blank');
+    expect(gmailLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const outlookLink = within(summaryRegion).getByRole('link', { name: /open in outlook web/i });
+    expect(outlookLink.getAttribute('href')).toMatch(
+      /^https:\/\/outlook\.live\.com\/mail\/0\/deeplink\/compose\?to=contact%40qrispon\.nl/,
+    );
+    expect(outlookLink).toHaveAttribute('target', '_blank');
+    expect(outlookLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('clearly labels dummy examples and supports requesting a new micro-app', async () => {

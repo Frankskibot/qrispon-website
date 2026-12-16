@@ -84,6 +84,22 @@ export const contactFormSchema = z.object({
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;
 
+function prepareEmailComposeParts(
+  recipientEmail: string,
+  subject: string,
+  body: string,
+): { email: string; subject: string; body: string } | null {
+  const emailCheck = z.string().email().safeParse(recipientEmail.trim());
+  if (!emailCheck.success) {
+    return null;
+  }
+  return {
+    email: emailCheck.data,
+    subject: sanitizePlainText(subject, false).slice(0, 120),
+    body: sanitizePlainText(body, true).slice(0, 1500),
+  };
+}
+
 /**
  * Build a safe mailto: URI from validated plain-text inputs.
  * Never allows arbitrary schemes or unencoded header injection.
@@ -93,13 +109,35 @@ export function buildSafeMailtoHref(
   subject: string,
   body: string,
 ): string {
-  const emailCheck = z.string().email().safeParse(recipientEmail.trim());
-  if (!emailCheck.success) {
-    return '#contact';
-  }
-  const cleanSubject = sanitizePlainText(subject, false).slice(0, 120);
-  const cleanBody = sanitizePlainText(body, true).slice(0, 1500);
-  return `mailto:${emailCheck.data}?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(cleanBody)}`;
+  const parts = prepareEmailComposeParts(recipientEmail, subject, body);
+  if (!parts) return '#contact';
+  return `mailto:${parts.email}?subject=${encodeURIComponent(parts.subject)}&body=${encodeURIComponent(parts.body)}`;
+}
+
+/**
+ * Build a safe Gmail web compose URL from validated plain-text inputs.
+ */
+export function buildSafeGmailComposeHref(
+  recipientEmail: string,
+  subject: string,
+  body: string,
+): string {
+  const parts = prepareEmailComposeParts(recipientEmail, subject, body);
+  if (!parts) return '#contact';
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(parts.email)}&su=${encodeURIComponent(parts.subject)}&body=${encodeURIComponent(parts.body)}`;
+}
+
+/**
+ * Build a safe Outlook.com web compose URL from validated plain-text inputs.
+ */
+export function buildSafeOutlookWebComposeHref(
+  recipientEmail: string,
+  subject: string,
+  body: string,
+): string {
+  const parts = prepareEmailComposeParts(recipientEmail, subject, body);
+  if (!parts) return '#contact';
+  return `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(parts.email)}&subject=${encodeURIComponent(parts.subject)}&body=${encodeURIComponent(parts.body)}`;
 }
 
 /**

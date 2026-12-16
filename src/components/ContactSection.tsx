@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, Mail, ShieldCheck } from 'lucide-react';
+import { Check, Copy, ExternalLink, Mail, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import {
+  buildSafeGmailComposeHref,
   buildSafeMailtoHref,
+  buildSafeOutlookWebComposeHref,
   contactCategories,
   contactFormSchema,
   microAppDomains,
@@ -40,6 +42,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
   const [errors, setErrors] = useState<FieldErrors>({});
   const [generatedSummary, setGeneratedSummary] = useState<string | null>(null);
   const [mailtoHref, setMailtoHref] = useState<string>('#contact');
+  const [gmailHref, setGmailHref] = useState<string>('#contact');
+  const [outlookHref, setOutlookHref] = useState<string>('#contact');
   const [copied, setCopied] = useState<boolean>(false);
 
   useEffect(() => {
@@ -85,13 +89,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
     ].filter((line): line is string => line !== null);
 
     const summaryText = summaryLines.join('\n');
+    const subjectText = `[Qrispon] ${data.categorie} — ${data.naam}`;
     setGeneratedSummary(summaryText);
     setMailtoHref(
-      buildSafeMailtoHref(
-        SITE_CONFIG.contact.email,
-        `[Qrispon] ${data.categorie} — ${data.naam}`,
-        summaryText,
-      ),
+      buildSafeMailtoHref(SITE_CONFIG.contact.email, subjectText, summaryText),
+    );
+    setGmailHref(
+      buildSafeGmailComposeHref(SITE_CONFIG.contact.email, subjectText, summaryText),
+    );
+    setOutlookHref(
+      buildSafeOutlookWebComposeHref(SITE_CONFIG.contact.email, subjectText, summaryText),
     );
     setCopied(false);
   };
@@ -446,15 +453,49 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ requestSignal })
                     {generatedSummary}
                   </pre>
 
-                  <div className="pt-1">
+                  <div className="pt-1 flex flex-wrap gap-2">
+                    <a
+                      href={gmailHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#10B981] px-4 py-2 text-xs sm:text-sm font-semibold text-[#0B192C] hover:opacity-90"
+                    >
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                      <span>Open in Gmail</span>
+                    </a>
+                    <a
+                      href={outlookHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold hover:border-[#06B6D4]"
+                      style={{
+                        backgroundColor: 'var(--bg-card)',
+                        borderColor: 'var(--border-subtle)',
+                        color: 'var(--ink-primary)',
+                      }}
+                    >
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                      <span>Open in Outlook Web</span>
+                    </a>
                     <a
                       href={mailtoHref}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#10B981] px-4 py-2 text-xs sm:text-sm font-semibold text-[#0B192C] hover:opacity-90"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold hover:border-[#06B6D4]"
+                      style={{
+                        backgroundColor: 'var(--bg-card)',
+                        borderColor: 'var(--border-subtle)',
+                        color: 'var(--ink-primary)',
+                      }}
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
                       <span>Open in e-mailprogramma</span>
                     </a>
                   </div>
+                  <p className="text-[11px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                    Opent uw standaard e-mailapp niet op dit apparaat? Gebruik dan{' '}
+                    <strong>Open in Gmail</strong>, <strong>Open in Outlook Web</strong> of kopieer
+                    de tekst naar{' '}
+                    <span className="font-mono">{SITE_CONFIG.contact.email}</span>.
+                  </p>
                 </div>
               )}
             </form>
