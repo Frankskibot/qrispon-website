@@ -256,8 +256,8 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
               <strong className="font-semibold" style={{ color: 'var(--ink-primary)' }}>
                 Let op: dit zijn dummy-voorbeelden.
               </strong>{' '}
-              De getoonde tools en <span className="font-mono">*.qrispon.nl</span>-adressen zijn
-              illustratief en nog niet live. Heeft u een concreet idee voor uw eigen situatie of
+              De getoonde tools en eigen <span className="font-mono">.nl</span>-domeinen (zoals{' '}
+              <span className="font-mono">nabestaanden.nl</span>) zijn illustratief en nog niet live. Heeft u een concreet idee voor uw eigen situatie of
               organisatie?
             </div>
           </div>

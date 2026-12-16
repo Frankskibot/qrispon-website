@@ -9,12 +9,12 @@
 
 ## Belangrijkste onderdelen op de website
 1. **Centrale Tool-Hub & Zoekbalk (`#tools`)**: Een overzichtelijke hub waar bezoekers direct kunnen zoeken en filteren tussen alle losse Qrispon-tools (*Alle tools*, *Maatschappelijk nut*, *Dagelijks leven*, *Mobiel & PWA*) en meteen het eigen website-adres van elke applicatie kunnen openen of bekijken.
-2. **Beschikbare & Geplande Tool-Websites**:
-   - *Nabestaanden-gids* (`nabestaanden.qrispon.nl` — Maatschappelijk nut, algemeen en zonder persoonsgegevens)
-   - *Mantelzorg-overdracht* (`mantelzorg.qrispon.nl` — Maatschappelijk nut)
-   - *Buurtklussen-bord* (`buurtklussen.qrispon.nl` — Maatschappelijk nut)
-   - *Rustige Budgetcheck* (`budget.qrispon.nl` — Dagelijks leven)
-   - *Verenigings-presentie* (`presentie.qrispon.nl` — Dagelijks leven)
+2. **Dummy-voorbeelden (illustratieve losse tool-websites)**:
+   - *Nabestaanden-gids* (`nabestaanden.nl` — Maatschappelijk nut, algemeen en zonder persoonsgegevens)
+   - *Mantelzorg-overdracht* (`mantelzorgoverdracht.nl` — Maatschappelijk nut)
+   - *Buurtklussen-bord* (`buurtklussen.nl` — Maatschappelijk nut)
+   - *Rustige Budgetcheck* (`budgetcheck.nl` — Dagelijks leven)
+   - *Verenigings-presentie* (`verenigingspresentie.nl` — Dagelijks leven)
 3. **Missie & Kernwaarden (`#missie`)**:
    - Eén taak per website — Geen alles-in-één doolhof
    - Privacy & NL/EU-waarborg

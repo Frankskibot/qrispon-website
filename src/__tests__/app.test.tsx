@@ -18,10 +18,10 @@ describe('Qrispon Tool-Hub Website', () => {
 
     expect(screen.queryByText(/kern-simulator/i)).not.toBeInTheDocument();
 
-    expect(isSafeHttpsUrl('https://nabestaanden.qrispon.nl')).toBe(true);
+    expect(isSafeHttpsUrl('https://nabestaanden.nl')).toBe(true);
     expect(isSafeHttpsUrl('javascript:alert(1)')).toBe(false);
     expect(isSafeHttpsUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
-    expect(isSafeHttpsUrl('http://nabestaanden.qrispon.nl')).toBe(false);
+    expect(isSafeHttpsUrl('http://nabestaanden.nl')).toBe(false);
     expect(isSafeHttpsUrl('not-a-url')).toBe(false);
   });
 
@@ -96,7 +96,7 @@ describe('Qrispon Tool-Hub Website', () => {
     // Open tool detail modal and verify separate domain badge
     await user.click(within(toolsSection).getByRole('button', { name: /bekijk tool & adres/i }));
     const dialog = screen.getByRole('dialog', { name: 'Nabestaanden-gids' });
-    expect(within(dialog).getByText('nabestaanden.qrispon.nl')).toBeInTheDocument();
+    expect(within(dialog).getByText('nabestaanden.nl')).toBeInTheDocument();
     await user.click(within(dialog).getByRole('button', { name: /sluit detailvenster/i }));
 
     // XSS payload in Hero search renders safely with 0 injected DOM nodes

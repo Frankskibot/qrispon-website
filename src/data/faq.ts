@@ -9,7 +9,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'wat-is-qrispon',
     question: 'Hoe werkt de centrale Qrispon tool-hub?',
     answer:
-      'Qrispon.nl is het centrale overzichtspunt van waaruit je alle losse Qrispon-tools kunt vinden en openen. Elke tool draait op een eigen, lichte website (zoals nabestaanden.qrispon.nl) voor één specifieke taak, zonder zwaar alles-in-één portaal.',
+      'Qrispon.nl is het centrale overzichtspunt van waaruit je alle losse Qrispon-tools kunt vinden en openen. Elke tool draait op een eigen, lichte website (zoals nabestaanden.nl als voorbeeld) voor één specifieke taak, zonder zwaar alles-in-één portaal.',
   },
   {
     id: 'voor-wie-is-qrispon',
