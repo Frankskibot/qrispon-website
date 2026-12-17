@@ -79,7 +79,8 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
             <>
               <p>
                 <strong>Verwerkingsverantwoordelijke (AVG art. 13):</strong> {SITE_CONFIG.brandName}{' '}
-                ({SITE_CONFIG.contact.website}), bereikbaar via{' '}
+                (KvK-nummer {SITE_CONFIG.contact.kvkNumber}, {SITE_CONFIG.contact.website}),
+                bereikbaar via{' '}
                 <a href={`mailto:${SITE_CONFIG.contact.email}`} className="text-[#0066FF] underline">
                   {SITE_CONFIG.contact.email}
                 </a>
@@ -164,7 +165,10 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
           {activeModal === 'colofon' && (
             <>
               <p>
-                <strong>Naam:</strong> {SITE_CONFIG.brandName}
+                <strong>Bedrijfsnaam:</strong> {SITE_CONFIG.brandName}
+              </p>
+              <p>
+                <strong>KvK-nummer:</strong> {SITE_CONFIG.contact.kvkNumber}
               </p>
               <p>
                 <strong>Omschrijving:</strong> {SITE_CONFIG.tagline}

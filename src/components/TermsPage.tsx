@@ -55,7 +55,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
         >
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0066FF]">
             <Scale className="w-4 h-4" aria-hidden="true" />
-            <span>Juridische voorwaarden · Versie 1.0 · Laatst bijgewerkt: 16 december 2026</span>
+            <span>Juridische voorwaarden · Versie 1.0 · Laatst bijgewerkt: 17 december 2026</span>
           </div>
           <h1
             id="terms-heading"
@@ -85,8 +85,9 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               Artikel 1 — Identiteit van de ondernemer, definities &amp; toepasselijkheid
             </h2>
             <p>
-              <strong>1.1 Ondernemer (Qrispon):</strong> {SITE_CONFIG.brandName} (initiatief in
-              oprichting in {SITE_CONFIG.contact.country}), bereikbaar via{' '}
+              <strong>1.1 Ondernemer (Qrispon):</strong> {SITE_CONFIG.brandName}, ingeschreven bij
+              de Kamer van Koophandel onder nummer {SITE_CONFIG.contact.kvkNumber} (
+              {SITE_CONFIG.contact.country}), bereikbaar via{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
                 className="font-semibold text-[#0066FF] underline"
@@ -95,10 +96,9 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               </a>{' '}
               en actief via {SITE_CONFIG.domains.nl}, {SITE_CONFIG.domains.com} en de daaraan
               gekoppelde afzonderlijke tool-websites (gezamenlijk hierna: <strong>Qrispon</strong>).
-              Vóór commerciële ingebruikname worden de volledige officiële handelsnaam,
-              rechtsvorm, het fysieke vestigingsadres, het KvK-nummer en eventueel
-              btw-identificatienummer (art. 3:15d BW en art. 6:230m BW) in dit artikel en het
-              Colofon gepubliceerd.
+              Eventuele aanvullende wettelijke gegevens (zoals fysiek vestigingsadres en
+              btw-identificatienummer) worden vóór commerciële betaalde ingebruikname in dit artikel
+              en het Colofon aangevuld.
             </p>
             <p>
               <strong>1.2 Consument:</strong> iedere natuurlijke persoon die bij het gebruik van de

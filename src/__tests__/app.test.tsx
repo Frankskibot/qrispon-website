@@ -200,6 +200,20 @@ describe('Qrispon Tool-Hub Website', () => {
 
     await user.click(screen.getByRole('button', { name: /toegankelijkheidsverklaring/i }));
     expect(screen.getByRole('dialog', { name: /toegankelijkheidsverklaring/i })).toBeInTheDocument();
+    await user.click(
+      within(screen.getByRole('dialog', { name: /toegankelijkheidsverklaring/i })).getByRole(
+        'button',
+        { name: /sluit venster/i },
+      ),
+    );
+
+    const footer = screen.getByRole('contentinfo');
+    expect(within(footer).getAllByText(/42253807/).length).toBeGreaterThanOrEqual(1);
+
+    await user.click(screen.getByRole('button', { name: /colofon & bedrijfsgegevens/i }));
+    const colofonDialog = screen.getByRole('dialog', { name: /colofon & bedrijfsgegevens/i });
+    expect(within(colofonDialog).getAllByText(/42253807/).length).toBeGreaterThanOrEqual(1);
+    expect(within(colofonDialog).getAllByText(/qrispon/i).length).toBeGreaterThanOrEqual(1);
   });
 
   it('opens CommandPalette via Ctrl+K or header button, filters safely, and closes on Escape', async () => {
@@ -255,6 +269,7 @@ describe('Qrispon Tool-Hub Website', () => {
     expect(screen.getAllByText(/verwerkersovereenkomst/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/30 dagen/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/24 maanden/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/42253807/).length).toBeGreaterThanOrEqual(1);
 
     await user.click(screen.getByRole('link', { name: /terug naar qrispon overzicht/i }));
     expect(window.location.pathname).toBe('/');

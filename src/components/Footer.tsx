@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({
               {SITE_CONFIG.tagline}
             </p>
             <p className="text-xs" style={{ color: 'var(--ink-muted)' }}>
-              {SITE_CONFIG.domains.nl} · {SITE_CONFIG.domains.com}
+              {SITE_CONFIG.domains.nl} · {SITE_CONFIG.domains.com} · KvK {SITE_CONFIG.contact.kvkNumber}
             </p>
           </div>
 
@@ -130,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs" style={{ color: 'var(--ink-muted)' }}>
-          <p>© {year} {SITE_CONFIG.brandName}. {SITE_CONFIG.shortTagline}.</p>
+          <p>© {year} {SITE_CONFIG.brandName} · KvK {SITE_CONFIG.contact.kvkNumber}. {SITE_CONFIG.shortTagline}.</p>
           <p>Geen trackers zonder toestemming · Particulier &amp; Zakelijk</p>
         </div>
       </div>
