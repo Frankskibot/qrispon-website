@@ -2,7 +2,7 @@
 
 > Eenvoudige apps, direct doelgericht — Heldere software voor elke dag en maatschappelijk nut.
 
-Qrispon is een centrale tool-hub voor lichte, betrouwbare web- en mobiele applicaties op hun eigen websites. Elke losse tool richt zich op één helder doel voor zowel particulieren (dagelijkse zaken & maatschappelijk nut) als zakelijke gebruikers (zzp'ers, inspecteurs, installateurs en organisaties).
+Qrispon (KvK: 42253807) is een centrale tool-hub voor lichte, betrouwbare web- en mobiele applicaties op hun eigen websites. Elke losse tool richt zich op één helder doel voor zowel particulieren (dagelijkse zaken & maatschappelijk nut) als zakelijke gebruikers (zzp'ers, inspecteurs, installateurs en organisaties).
 
 ## Kernprincipes
 - **Eenvoud voorop**: Alleen wat nodig is om de taak af te ronden.
@@ -10,7 +10,13 @@ Qrispon is een centrale tool-hub voor lichte, betrouwbare web- en mobiele applic
 - **Privacy by Design**: Geen advertentie-trackers, AVG-conform en opt-in analytics.
 - **Direct bereikbaar**: Beschikbaar via de browser op Windows, Android en iOS.
 
+## English Summary
+Qrispon (Dutch Chamber of Commerce / KvK: 42253807) is a Netherlands-based software hub for focused, lightweight web and mobile micro-applications. Each standalone tool addresses one practical task for consumers (daily life & social impact) or professionals/SMEs (inspections, EV charging, grid congestion, building automation), built with Privacy by Design and GDPR compliance.
+
 ## Domeinen & Bronnen
 - Hoofdsite (Nederlands): https://www.qrispon.nl/
-- Internationaal (Engels): https://www.qrispon.com/
+- Internationaal (Engels / redirect): https://www.qrispon.com/
+- Algemene voorwaarden: https://www.qrispon.nl/algemene-voorwaarden
+- Sitemap: https://www.qrispon.nl/sitemap.xml
 - Uitgebreide AI-samenvatting: https://www.qrispon.nl/llms-full.txt
+- Contact: contact@qrispon.nl · info@qrispon.nl

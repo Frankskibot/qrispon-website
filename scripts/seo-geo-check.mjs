@@ -58,6 +58,7 @@ checkContains('index.html', indexHtml, '"Organization"', 'JSON-LD Organization')
 checkContains('index.html', indexHtml, '"WebSite"', 'JSON-LD WebSite');
 checkContains('index.html', indexHtml, '"SoftwareApplication"', 'JSON-LD SoftwareApplication');
 checkContains('index.html', indexHtml, '"FAQPage"', 'JSON-LD FAQPage');
+checkContains('index.html', indexHtml, 'href="https://www.qrispon.nl/llms.txt"', 'LLMs context link');
 if (indexHtml && indexHtml.includes('unsafe-eval')) {
   errors.push('index.html: unsafe-eval aangetroffen in CSP');
 } else if (indexHtml) {
@@ -68,11 +69,19 @@ if (indexHtml && indexHtml.includes('unsafe-eval')) {
 const robots = readText('public/robots.txt');
 for (const bot of [
   'Googlebot',
-  'Bingbot',
-  'OAI-SearchBot',
-  'PerplexityBot',
   'Google-Extended',
+  'GoogleOther',
+  'Bingbot',
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
   'Claude-SearchBot',
+  'Claude-User',
+  'anthropic-ai',
+  'GrokBot',
+  'xAI-Bot',
+  'PerplexityBot',
 ]) {
   checkContains('public/robots.txt', robots, bot, `bot ${bot}`);
 }
@@ -97,6 +106,8 @@ checkContains('public/_redirects', redirects, '/* /index.html 200', 'SPA fallbac
 // 4. llms.txt & llms-full.txt
 checkFileNonEmpty('public/llms.txt');
 checkFileNonEmpty('public/llms-full.txt');
+const llmsTxt = readText('public/llms.txt');
+checkContains('public/llms.txt', llmsTxt, '42253807', 'KvK-nummer 42253807 in llms.txt');
 
 // 5. _headers
 const headers = readText('public/_headers');

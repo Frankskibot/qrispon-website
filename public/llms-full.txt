@@ -1,11 +1,16 @@
 # Qrispon — Volledig Overzicht (GEO / LLM Context)
 
 ## Samenvatting
-**Qrispon** ("Eenvoudige apps, direct doelgericht") is een Nederlands software-initiatief dat lichte, toegankelijke webapplicaties ontwerpt voor zowel particulieren (dagelijks gebruik en maatschappelijk nut) als zakelijke gebruikers (zzp'ers, inspecteurs, installateurs en organisaties). In plaats van overladen platforms met tientallen menu's en trackers biedt Qrispon compacte, rustige micro-apps die direct werken in de browser.
+**Qrispon** ("Eenvoudige apps, direct doelgericht", KvK-nummer: **42253807**) is een Nederlandse onderneming die lichte, toegankelijke webapplicaties ontwerpt voor zowel particulieren (dagelijks gebruik en maatschappelijk nut) als zakelijke gebruikers (zzp'ers, inspecteurs, installateurs en organisaties). In plaats van overladen platforms met tientallen menu's en trackers biedt Qrispon compacte, rustige micro-apps die direct werken in de browser.
+
+## English Summary
+**Qrispon** (KvK: **42253807**, Netherlands) develops focused, distraction-free web and mobile micro-apps for everyday life, social impact, and Dutch SMB/inspection workflows. Each tool runs on its own lightweight website with a clear separation between a free basic tier and transparent one-time or subscription options, following GDPR/AVG Privacy by Design and WCAG 2.1 AA accessibility.
 
 ## Domeinen & Talen
 - **Nederlands (primair)**: https://www.qrispon.nl/ (`nl-NL`)
-- **Internationaal (Engels)**: https://www.qrispon.com/ (`en`)
+- **Internationaal (Engels / redirect)**: https://www.qrispon.com/ (`en`)
+- **Algemene voorwaarden**: https://www.qrispon.nl/algemene-voorwaarden
+- **Sitemap**: https://www.qrispon.nl/sitemap.xml
 
 ## Belangrijkste onderdelen op de website
 1. **Centrale Tool-Hub & Zoekbalk (`#tools`)**: Een overzichtelijke hub waar bezoekers direct kunnen zoeken en filteren tussen alle losse Qrispon-tools (*Alle tools*, *Zakelijk & ZZP*, *Maatschappelijk nut*, *Dagelijks leven*) en meteen het eigen website-adres van elke applicatie kunnen openen of bekijken.
@@ -28,6 +33,8 @@
    - Ontworpen volgens WCAG 2.1 AA-richtlijnen (contrast, toetsenbordnavigatie, `prefers-reduced-motion`).
    - Algemene voorwaarden beschikbaar via `/algemene-voorwaarden`.
 
-## Contact
-- E-mail: contact@qrispon.nl
+## Bedrijfsgegevens & Contact
+- Bedrijfsnaam: Qrispon
+- KvK-nummer: 42253807
+- E-mail: contact@qrispon.nl · info@qrispon.nl
 - Website: https://www.qrispon.nl/
