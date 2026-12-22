@@ -96,7 +96,7 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                   Deze tool-hub werkt volgens <em>Privacy by Design</em>. Bij gratis/lokale
                   functies (zoals gratis kennismaken in SchouwDossier.nl) blijven alle gegevens en
                   foto’s lokaal in jouw browser zonder cloudopslag. Bij betaalde cloudkluis-pakketten
-                  van SchouwDossier.nl worden dossiers versleuteld opgeslagen in de EU (Frankfurt)
+                  van SchouwDossier.nl worden dossiers versleuteld opgeslagen in de EU (Ierland, eu-west-1)
                   met automatische EXIF-/GPS-verwijdering en directe export/verwijdering.
                 </p>
               </div>

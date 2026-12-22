@@ -132,7 +132,7 @@ export const USE_CASES: QrisponTool[] = [
       'Offline-first PWA met automatische EXIF-/GPS-stripping en SHA-256 verzegeling.',
       'Gratis lokaal kennismaken, losse inspectie via iDEAL | Wero (€ 4,95) of Pro/Elite-abonnement.',
     ],
-    privacyNote: 'Gratis versie 100% lokaal op apparaat; betaald EU-cloudarchief in Frankfurt.',
+    privacyNote: 'Gratis versie 100% lokaal op apparaat; betaald EU-cloudarchief (Ierland, eu-west-1).',
   },
   {
     id: 'evlaadcheck',

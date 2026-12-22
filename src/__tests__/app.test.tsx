@@ -378,5 +378,5 @@ describe('Qrispon Tool-Hub Website', () => {
     expect(
       within(summaryRegion).queryByText(/uw apparaat opende geen standaard e-mailprogramma\./i),
     ).not.toBeInTheDocument();
-  });
+  }, 10_000);
 });

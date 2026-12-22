@@ -192,7 +192,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                   <tr>
                     <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>Supabase (Auth, DB &amp; Storage)</td>
                     <td className="py-2 pr-3">Alleen betaalde EU-cloudkluis &amp; e-mailcode login</td>
-                    <td className="py-2">EU (Frankfurt, <code>eu-central-1</code>), Postgres RLS &amp; encryptie</td>
+                    <td className="py-2">EU (Ierland, <code>eu-west-1</code>), Postgres RLS &amp; encryptie</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>Stripe</td>

@@ -529,7 +529,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               browser werken (zoals gratis kennismakingsdossiers in SchouwDossier.nl), worden geen
               dossiers of persoonsgegevens naar servers verzonden. Bij betaalde cloudfunctionaliteit
               (zoals het EU-cloudarchief van SchouwDossier.nl) vindt opslag plaats binnen de
-              Europese Economische Ruimte (EU-regio Frankfurt) met dataminimalisatie (waaronder
+              Europese Economische Ruimte (EU-regio Ierland, eu-west-1) met dataminimalisatie (waaronder
               automatische verwijdering van EXIF-/GPS-metadata uit foto’s), strikte toegangscontrole
               en vaste bewaartermijnen (12 maanden standaard, of 3 respectievelijk 7 jaar bij
               gekozen zakelijk archief). Indien een Zakelijke Gebruiker via een betaalde of
