@@ -13,12 +13,14 @@ export interface LegalModalsProps {
   activeModal: LegalModalType;
   onClose: () => void;
   onOpenCookieSettings: () => void;
+  onNavigatePrivacy?: () => void;
 }
 
 export const LegalModals: React.FC<LegalModalsProps> = ({
   activeModal,
   onClose,
   onOpenCookieSettings,
+  onNavigatePrivacy,
 }) => {
   useEffect(() => {
     if (!activeModal) return;
@@ -91,9 +93,11 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                   Welke gegevens verwerken wij?
                 </h3>
                 <p>
-                  Deze website werkt volgens <em>Privacy by Design</em>. Invoer in de
-                  Kern-Simulator en het lokale contactformulier blijft uitsluitend in jouw eigen
-                  browser en wordt niet naar een server verzonden of opgeslagen.
+                  Deze tool-hub werkt volgens <em>Privacy by Design</em>. Bij gratis/lokale
+                  functies (zoals gratis kennismaken in SchouwDossier.nl) blijven alle gegevens en
+                  foto’s lokaal in jouw browser zonder cloudopslag. Bij betaalde cloudkluis-pakketten
+                  van SchouwDossier.nl worden dossiers versleuteld opgeslagen in de EU (Frankfurt)
+                  met automatische EXIF-/GPS-verwijdering en directe export/verwijdering.
                 </p>
               </div>
               <div>
@@ -101,20 +105,19 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                   Grondslag &amp; bewaartermijnen
                 </h3>
                 <p>
-                  Noodzakelijke browseropslag (thema-instelling en cookievoorkeur) wordt gebruikt op
-                  basis van gerechtvaardigd belang / functionele noodzaak. Eventuele statistieken
-                  via Google Analytics 4 worden alleen geladen na jouw uitdrukkelijke toestemming
-                  (AVG art. 6 lid 1 sub a), met IP-anonimisering en zonder advertentieprofielen.
+                  Noodzakelijke browseropslag wordt gebruikt voor functionele werking. Eventuele
+                  statistieken op qrispon.nl (GA4) laden pas na expliciete toestemming. Betaalde
+                  clouddossiers kennen een bewaartermijn van 12 maanden (of 3 / 7 jaar zakelijk
+                  archief) en worden daarna automatisch gewist.
                 </p>
               </div>
               <div>
                 <h3 className="font-bold mb-1" style={{ color: 'var(--ink-primary)' }}>
-                  Jouw rechten &amp; toezichthouder
+                  Jouw rechten &amp; volledige verklaring
                 </h3>
                 <p>
-                  Je hebt recht op inzage, correctie, verwijdering en het intrekken van gegeven
-                  toestemming. Daarnaast heb je het recht een klacht in te dienen bij de Nederlandse
-                  toezichthouder, de{' '}
+                  Je hebt recht op inzage, dataportabiliteit, correctie en directe verwijdering,
+                  evenals klachtrecht bij de{' '}
                   <a
                     href="https://www.autoriteitpersoonsgegevens.nl"
                     target="_blank"
@@ -125,6 +128,21 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                   </a>
                   .
                 </p>
+                <div className="pt-2">
+                  <a
+                    href="/privacyverklaring"
+                    onClick={(e) => {
+                      if (onNavigatePrivacy) {
+                        e.preventDefault();
+                        onClose();
+                        onNavigatePrivacy();
+                      }
+                    }}
+                    className="inline-flex min-h-[44px] items-center rounded-xl bg-[#0066FF] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#0052CC]"
+                  >
+                    Open volledige privacyverklaring (/privacyverklaring)
+                  </a>
+                </div>
               </div>
             </>
           )}

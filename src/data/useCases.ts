@@ -19,7 +19,7 @@ export interface QrisponTool {
   toolUrl: string;
   hostLabel: string;
   isLive: boolean;
-  statusLabel: 'Dummy-voorbeeld';
+  statusLabel: 'Dummy-voorbeeld' | 'Live';
   shortSummary: string;
   problemSolved: string;
   howItWorks: string[];
@@ -115,24 +115,24 @@ export const USE_CASES: QrisponTool[] = [
   },
   {
     id: 'nederlandse-woninginspectie',
-    title: 'Nederlandse Woninginspectie',
+    title: 'SchouwDossier.nl (Woninginspectie)',
     domain: 'Zakelijk & ZZP',
     platform: 'Mobiel & PWA',
     iconName: 'home',
-    toolUrl: 'https://woninginspectieapp.nl',
-    hostLabel: 'woninginspectieapp.nl',
-    isLive: false,
-    statusLabel: 'Dummy-voorbeeld',
+    toolUrl: 'https://schouwdossier.nl',
+    hostLabel: 'schouwdossier.nl',
+    isLive: true,
+    statusLabel: 'Live',
     shortSummary:
-      'Mobile-first woninginspectie-app voor inspecteurs, makelaars en zzp’ers om bouwkundige opnames, foto’s en aandachtspunten op locatie vast te leggen.',
+      'Mobile-first woninginspectie- en opleverrapport-app voor particulieren én vastgoedorganisaties: begin-, voor- en eindinspecties, foto-annotatie, EP-online energielabel, PDOK kadaster en A4 PDF.',
     problemSolved:
-      'Op locatie werken inspecteurs vaak met losse foto’s en omslachtige formulieren die achteraf op kantoor opnieuw moeten worden overgetypt.',
+      'Particulieren, verhuurders en vastgoedbeheerders missen een eenduidig, juridisch sterk opleverrapport met foto-markeringen, meterstanden en herstelafspraken onder BW 7:224 en de Wet goed verhuurderschap.',
     howItWorks: [
-      'Gestructureerde opnamelijst per bouwdeel met directe fotokoppeling.',
-      'Ontworpen voor vlotte bediening met één hand tijdens een inspectieronde.',
-      'Levert een overzichtelijke samenvatting op zonder zware kantoorsoftware.',
+      'Automatisch adres-, kadaster- en energielabel-lookup via PDOK en EP-online.',
+      'Offline-first PWA met automatische EXIF-/GPS-stripping en SHA-256 verzegeling.',
+      'Gratis lokaal kennismaken, losse inspectie via iDEAL | Wero (€ 4,95) of Pro/Elite-abonnement.',
     ],
-    privacyNote: 'Alleen opnamegegevens die de inspecteur zelf vastlegt.',
+    privacyNote: 'Gratis versie 100% lokaal op apparaat; betaald EU-cloudarchief in Frankfurt.',
   },
   {
     id: 'evlaadcheck',

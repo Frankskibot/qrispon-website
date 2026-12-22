@@ -88,7 +88,7 @@ describe('Qrispon Tool-Hub Website', () => {
     const categoryGroup = screen.getByRole('group', { name: /snelle toolcategorieën/i });
     await user.click(within(categoryGroup).getByRole('button', { name: /zakelijk & zzp/i }));
     expect(within(toolsSection).getByText('Netcongestie Hulp')).toBeInTheDocument();
-    expect(within(toolsSection).getByText('Nederlandse Woninginspectie')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('SchouwDossier.nl (Woninginspectie)')).toBeInTheDocument();
     expect(within(toolsSection).getByText('GACS Inventarisatie Tool')).toBeInTheDocument();
     expect(within(toolsSection).queryByText('Nabestaanden App')).not.toBeInTheDocument();
 
@@ -192,11 +192,14 @@ describe('Qrispon Tool-Hub Website', () => {
     expect(screen.getAllByText(/zowel particulieren/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/zakelijke gebruikers/i).length).toBeGreaterThanOrEqual(1);
 
-    await user.click(screen.getByRole('button', { name: /privacyverklaring \(avg\)/i }));
-    const privacyDialog = screen.getByRole('dialog', { name: /privacyverklaring \(avg\)/i });
-    expect(within(privacyDialog).getByText(/autoriteit persoonsgegevens/i)).toBeInTheDocument();
-    await user.click(within(privacyDialog).getByRole('button', { name: /sluit venster/i }));
-    expect(screen.queryByRole('dialog', { name: /privacyverklaring \(avg\)/i })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /privacyverklaring \(avg\)/i }));
+    expect(window.location.pathname).toBe('/privacyverklaring');
+    expect(
+      screen.getByRole('heading', { name: /privacyverklaring — qrispon/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/autoriteit persoonsgegevens/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /terug naar qrispon overzicht/i }));
+    expect(window.location.pathname).toBe('/');
 
     await user.click(screen.getByRole('button', { name: /toegankelijkheidsverklaring/i }));
     expect(screen.getByRole('dialog', { name: /toegankelijkheidsverklaring/i })).toBeInTheDocument();
@@ -257,7 +260,7 @@ describe('Qrispon Tool-Hub Website', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText(/zakelijk & zzp \(b2b\)/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/consumenten \(b2c\)/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/versie 1\.0/i)).toBeInTheDocument();
+    expect(screen.getByText(/versie 1\.1/i)).toBeInTheDocument();
     expect(screen.getByText(/gratis basisdeel zonder tegenprestatie/i)).toBeInTheDocument();
     expect(screen.getByText(/art\. 7:50af lid 4 bw/i)).toBeInTheDocument();
     expect(screen.getByText(/€ 500,-/i)).toBeInTheDocument();

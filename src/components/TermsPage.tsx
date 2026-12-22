@@ -4,9 +4,13 @@ import { SITE_CONFIG } from '../config/site';
 
 export interface TermsPageProps {
   onBackToHome: () => void;
+  onNavigatePrivacy?: () => void;
 }
 
-export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
+export const TermsPage: React.FC<TermsPageProps> = ({
+  onBackToHome,
+  onNavigatePrivacy,
+}) => {
   return (
     <section
       aria-labelledby="terms-heading"
@@ -55,7 +59,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
         >
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0066FF]">
             <Scale className="w-4 h-4" aria-hidden="true" />
-            <span>Juridische voorwaarden · Versie 1.0 · Laatst bijgewerkt: 17 december 2026</span>
+            <span>Juridische voorwaarden · Versie 1.1 · Laatst bijgewerkt: 22 december 2026</span>
           </div>
           <h1
             id="terms-heading"
@@ -67,8 +71,17 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
           <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
             Van toepassing op het gebruik van de centrale tool-hub ({SITE_CONFIG.domains.nl} /{' '}
             {SITE_CONFIG.domains.com}) en de daaraan gekoppelde afzonderlijke Qrispon-tools op hun
-            eigen websites, voor zowel particuliere gebruikers (Consumenten) als zakelijke
-            gebruikers (zzp’ers, inspecteurs, installateurs, adviseurs en organisaties).
+            eigen websites (waaronder{' '}
+            <a
+              href="https://schouwdossier.nl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#0066FF] underline"
+            >
+              SchouwDossier.nl
+            </a>
+            ), voor zowel particuliere gebruikers (Consumenten) als zakelijke gebruikers (zzp’ers,
+            inspecteurs, vastgoedbeheerders, installateurs, adviseurs en organisaties).
           </p>
         </header>
 
@@ -95,10 +108,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
                 {SITE_CONFIG.contact.email}
               </a>{' '}
               en actief via {SITE_CONFIG.domains.nl}, {SITE_CONFIG.domains.com} en de daaraan
-              gekoppelde afzonderlijke tool-websites (gezamenlijk hierna: <strong>Qrispon</strong>).
-              Eventuele aanvullende wettelijke gegevens (zoals fysiek vestigingsadres en
-              btw-identificatienummer) worden vóór commerciële betaalde ingebruikname in dit artikel
-              en het Colofon aangevuld.
+              gekoppelde afzonderlijke tool-websites, waaronder{' '}
+              <span className="font-mono text-xs">schouwdossier.nl</span> (gezamenlijk hierna:{' '}
+              <strong>Qrispon</strong>). Eventuele aanvullende wettelijke gegevens worden via het
+              Colofon gepubliceerd.
             </p>
             <p>
               <strong>1.2 Consument:</strong> iedere natuurlijke persoon die bij het gebruik van de
@@ -164,11 +177,14 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               <strong>2.4 Eigen onderzoeks- en verificatieplicht:</strong> De Gebruiker blijft te
               allen tijde zelfstandig en volledig verantwoordelijk voor het laten controleren,
               nameten en verifiëren van uitkomsten, berekeningen, wettelijke of technische normen en
-              inspecties (zoals onder meer EPBD/GACS-beoordelingen, EV-laadcapaciteit,
-              NEN-normeringen of netcongestie-vraagstukken) door een daartoe bevoegde en
-              gecertificeerde deskundige, voordat op basis daarvan beslissingen worden genomen,
-              offertes worden uitgebracht, vergunningen of aansluitingen worden aangevraagd of
-              werkzaamheden worden uitgevoerd.
+              inspecties en dossiers (zoals onder meer woninginspecties en opleverrapporten onder
+              BW 7:224 of de Wet goed verhuurderschap, EP-online/EPBD/GACS-beoordelingen,
+              EV-laadcapaciteit, NEN-normeringen of netcongestie-vraagstukken) door een daartoe
+              bevoegde en gecertificeerde deskundige, voordat op basis daarvan beslissingen worden
+              genomen, offertes worden uitgebracht, vergunningen of aansluitingen worden aangevraagd
+              of werkzaamheden worden uitgevoerd. Voor woninginspectietools (zoals SchouwDossier.nl)
+              geldt dat de gebruiker zelf verantwoordelijk is voor de juiste feitelijke opname,
+              toelichting en ondertekening door partijen.
             </p>
           </article>
 
@@ -221,6 +237,27 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               vaste termijn verlengd, maar loopt hoogstens door voor onbepaalde tijd waarbij de
               Consument te allen tijde <strong>maandelijks kosteloos kan opzeggen</strong> met een
               opzegtermijn van maximaal één (1) maand (art. 6:236 sub j en o BW).
+            </p>
+            <p>
+              <strong>
+                3.6 Prijswijzigingen &amp; jaarlijkse indexering (CBS Consumentenprijsindex):
+              </strong>{' '}
+              Qrispon is gerechtigd om tarieven voor doorlopende abonnementen en aanvullende
+              bewaartermijn- of archiefmodules (waaronder abonnementen en 3- of 7-jaars
+              archiefuitbreidingen binnen SchouwDossier.nl) éénmaal per kalenderjaar per{' '}
+              <strong>1 januari</strong> te indexeren op basis van de meest recente
+              jaarmutatie van de{' '}
+              <strong>CBS Consumentenprijsindex (CPI, reeks alle huishoudens)</strong> zoals
+              gepubliceerd door het Centraal Bureau voor de Statistiek (bij een negatieve mutatie
+              blijven de geldende tarieven ten minste gelijk). Voor{' '}
+              <strong>Zakelijke Gebruikers</strong> geeft een reguliere jaarlijkse CPI-indexering
+              geen recht op tussentijdse ontbinding; overige tariefwijzigingen worden ten minste 30
+              dagen vóór inwerkingtreding aangekondigd. Voor <strong>Consumenten</strong> geldt dat
+              iedere prijswijziging ten minste <strong>30 dagen vooraf</strong> schriftelijk of per
+              e-mail wordt aangekondigd en dat een prijsverhoging binnen drie (3) maanden na het
+              sluiten van de overeenkomst — of een verhoging die uitgaat boven de objectieve CBS
+              CPI-indexatie — de Consument het wettelijke recht geeft het abonnement vóór de
+              ingangsdatum kosteloos op te zeggen (art. 6:236 sub i en art. 6:237 sub c BW).
             </p>
           </article>
 
@@ -474,12 +511,31 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               beschikbaarheid van de systemen te verstoren.
             </p>
             <p>
-              <strong>7.3 Privacy &amp; Verwerkersovereenkomst (art. 28 AVG):</strong> Waar tools
-              uitsluitend client-side in de browser werken, verzenden zij geen ingevoerde
-              persoonsgegevens naar Qrispon. Indien een betaalde of servergebaseerde tool ten
-              behoeve van een Zakelijke Gebruiker persoonsgegevens van diens eindklanten verwerkt,
-              is daarop een afzonderlijke Verwerkersovereenkomst (DPA) in de zin van art. 28 AVG
-              van toepassing voordat die verwerking plaatsvindt.
+              <strong>7.3 Privacy, EU-opslag &amp; Verwerkersovereenkomst (art. 28 AVG):</strong> Op
+              alle verwerkingen van persoonsgegevens is onze{' '}
+              <a
+                href="/privacyverklaring"
+                onClick={(e) => {
+                  if (onNavigatePrivacy) {
+                    e.preventDefault();
+                    onNavigatePrivacy();
+                  }
+                }}
+                className="font-semibold text-[#0066FF] underline"
+              >
+                Privacyverklaring
+              </a>{' '}
+              van toepassing. Waar gratis basisfuncties en lokale tools uitsluitend client-side in de
+              browser werken (zoals gratis kennismakingsdossiers in SchouwDossier.nl), worden geen
+              dossiers of persoonsgegevens naar servers verzonden. Bij betaalde cloudfunctionaliteit
+              (zoals het EU-cloudarchief van SchouwDossier.nl) vindt opslag plaats binnen de
+              Europese Economische Ruimte (EU-regio Frankfurt) met dataminimalisatie (waaronder
+              automatische verwijdering van EXIF-/GPS-metadata uit foto’s), strikte toegangscontrole
+              en vaste bewaartermijnen (12 maanden standaard, of 3 respectievelijk 7 jaar bij
+              gekozen zakelijk archief). Indien een Zakelijke Gebruiker via een betaalde of
+              servergebaseerde tool persoonsgegevens van derden of eindklanten verwerkt, is daarop
+              een Verwerkersovereenkomst (DPA) in de zin van art. 28 AVG van toepassing voordat die
+              verwerking plaatsvindt.
             </p>
           </article>
 
@@ -524,12 +580,6 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBackToHome }) => {
               zijn omgezet in een geldige bepaling die wat doel en strekking betreft het dichtst
               bij de oorspronkelijke bepaling en de maximaal wettelijk toegestane
               aansprakelijkheidsbeperking aansluit.
-            </p>
-            <p className="text-xs pt-2" style={{ color: 'var(--ink-muted)' }}>
-              Opmerking: vóór de officiële lancering van betaalde B2C/B2B-tools (met name bij
-              veiligheids- of inspectietools) dienen rechtsvorm/KvK-gegevens te worden ingevuld, een
-              passende beroepsaansprakelijkheidsverzekering (BAV) te worden afgesloten en de
-              checkout-inrichting te worden getoetst door een Nederlands IT-/contractenrechtadvocaat.
             </p>
           </article>
         </div>

@@ -8,6 +8,7 @@ import { Header, type ThemeMode } from './components/Header';
 import { Hero, type HeroCategorySelection } from './components/Hero';
 import { LegalModals, type LegalModalType } from './components/LegalModals';
 import { MissionValues } from './components/MissionValues';
+import { PrivacyPage } from './components/PrivacyPage';
 import { TermsPage } from './components/TermsPage';
 import { UseCasesSection } from './components/UseCasesSection';
 import { SITE_CONFIG } from './config/site';
@@ -116,7 +117,9 @@ export const App: React.FC = () => {
     }
   };
 
-  const isTermsPage = pathname.replace(/\/+$/, '') === '/algemene-voorwaarden';
+  const normalizedPath = pathname.replace(/\/+$/, '');
+  const isTermsPage = normalizedPath === '/algemene-voorwaarden';
+  const isPrivacyPage = normalizedPath === '/privacyverklaring';
 
   const filteredTools = useMemo(() => {
     const cleanQuery = sanitizePlainText(searchQuery, false).slice(0, 80).toLowerCase();
@@ -159,7 +162,7 @@ export const App: React.FC = () => {
     }
   };
   const handleNavItemClick = (itemId: string) => {
-    if (isTermsPage) {
+    if (isTermsPage || isPrivacyPage) {
       navigateTo('/');
     }
     if (itemId === 'tools') {
@@ -199,7 +202,15 @@ export const App: React.FC = () => {
 
       <main id="main-content" className="flex-1">
         {isTermsPage ? (
-          <TermsPage onBackToHome={() => navigateTo('/')} />
+          <TermsPage
+            onBackToHome={() => navigateTo('/')}
+            onNavigatePrivacy={() => navigateTo('/privacyverklaring')}
+          />
+        ) : isPrivacyPage ? (
+          <PrivacyPage
+            onBackToHome={() => navigateTo('/')}
+            onNavigateTerms={() => navigateTo('/algemene-voorwaarden')}
+          />
         ) : (
           <>
             <Hero
@@ -237,8 +248,9 @@ export const App: React.FC = () => {
         onOpenLegalModal={(modal) => setActiveLegalModal(modal)}
         onOpenCookieSettings={() => setCookieBannerOpen(true)}
         onNavigateTerms={() => navigateTo('/algemene-voorwaarden')}
+        onNavigatePrivacy={() => navigateTo('/privacyverklaring')}
         onNavigateHomeHref={(href) => {
-          if (isTermsPage) {
+          if (isTermsPage || isPrivacyPage) {
             navigateTo('/', href);
           }
         }}
@@ -254,6 +266,7 @@ export const App: React.FC = () => {
         activeModal={activeLegalModal}
         onClose={() => setActiveLegalModal(null)}
         onOpenCookieSettings={() => setCookieBannerOpen(true)}
+        onNavigatePrivacy={() => navigateTo('/privacyverklaring')}
       />
 
       <CommandPalette

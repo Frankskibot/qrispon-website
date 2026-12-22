@@ -7,6 +7,7 @@ export interface FooterProps {
   onOpenLegalModal: (type: Exclude<LegalModalType, null>) => void;
   onOpenCookieSettings: () => void;
   onNavigateTerms: () => void;
+  onNavigatePrivacy?: () => void;
   onNavigateHomeHref?: (href: string) => void;
 }
 
@@ -14,6 +15,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenLegalModal,
   onOpenCookieSettings,
   onNavigateTerms,
+  onNavigatePrivacy,
   onNavigateHomeHref,
 }) => {
   const year = new Date().getFullYear();
@@ -64,14 +66,21 @@ export const Footer: React.FC<FooterProps> = ({
             </h2>
             <ul className="space-y-1">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenLegalModal('privacy')}
+                <a
+                  href="/privacyverklaring"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onNavigatePrivacy) {
+                      onNavigatePrivacy();
+                    } else {
+                      onOpenLegalModal('privacy');
+                    }
+                  }}
                   className="inline-flex min-h-[44px] items-center text-sm hover:text-[#0066FF] text-left"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
                   Privacyverklaring (AVG)
-                </button>
+                </a>
               </li>
               <li>
                 <button

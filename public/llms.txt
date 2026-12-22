@@ -16,7 +16,9 @@ Qrispon (Dutch Chamber of Commerce / KvK: 42253807) is a Netherlands-based softw
 ## Domeinen & Bronnen
 - Hoofdsite (Nederlands): https://www.qrispon.nl/
 - Internationaal (Engels / redirect): https://www.qrispon.com/
-- Algemene voorwaarden: https://www.qrispon.nl/algemene-voorwaarden
+- Algemene voorwaarden (incl. CBS CPI-indexering): https://www.qrispon.nl/algemene-voorwaarden
+- Privacyverklaring (AVG / EU-opslag): https://www.qrispon.nl/privacyverklaring
+- SchouwDossier.nl (Woninginspectie & Bouwkundig Opleverrapport): https://schouwdossier.nl/
 - Sitemap: https://www.qrispon.nl/sitemap.xml
 - Uitgebreide AI-samenvatting: https://www.qrispon.nl/llms-full.txt
 - Contact: contact@qrispon.nl · info@qrispon.nl

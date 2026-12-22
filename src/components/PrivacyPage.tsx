@@ -1,0 +1,278 @@
+import React from 'react';
+import { ArrowLeft, Database, Lock, Printer, ShieldCheck } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
+
+export interface PrivacyPageProps {
+  onBackToHome: () => void;
+  onNavigateTerms?: () => void;
+}
+
+export const PrivacyPage: React.FC<PrivacyPageProps> = ({
+  onBackToHome,
+  onNavigateTerms,
+}) => {
+  return (
+    <section
+      aria-labelledby="privacy-heading"
+      className="py-10 sm:py-16"
+    >
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onBackToHome();
+            }}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#06B6D4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--ink-primary)',
+            }}
+          >
+            <ArrowLeft className="w-4 h-4 text-[#06B6D4]" aria-hidden="true" />
+            <span>Terug naar Qrispon overzicht</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#0066FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--ink-primary)',
+            }}
+          >
+            <Printer className="w-4 h-4 text-[#0066FF]" aria-hidden="true" />
+            <span>Afdrukken / opslaan als PDF</span>
+          </button>
+        </div>
+
+        <header
+          className="rounded-2xl border p-6 sm:p-8 shadow-sm space-y-3"
+          style={{
+            backgroundColor: 'var(--bg-card)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0066FF]">
+            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+            <span>AVG (GDPR) &amp; SOC 2 · Versie 1.1 · Laatst bijgewerkt: 22 december 2026</span>
+          </div>
+          <h1
+            id="privacy-heading"
+            className="font-display text-2xl sm:text-3xl font-bold tracking-tight"
+            style={{ color: 'var(--ink-primary)' }}
+          >
+            Privacyverklaring — {SITE_CONFIG.brandName} &amp; gekoppelde tools
+          </h1>
+          <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+            Deze privacyverklaring is van toepassing op de centrale tool-hub ({SITE_CONFIG.domains.nl} /{' '}
+            {SITE_CONFIG.domains.com}) én alle daaraan gekoppelde webapplicaties, waaronder{' '}
+            <a
+              href="https://schouwdossier.nl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#0066FF] underline"
+            >
+              SchouwDossier.nl
+            </a>
+            , voor zowel particulieren als zakelijke gebruikers.
+          </p>
+        </header>
+
+        <div
+          className="rounded-2xl border p-6 sm:p-8 shadow-sm space-y-8 text-sm leading-relaxed"
+          style={{
+            backgroundColor: 'var(--bg-card)',
+            borderColor: 'var(--border-subtle)',
+            color: 'var(--ink-secondary)',
+          }}
+        >
+          <article className="space-y-2.5">
+            <h2 className="font-display text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
+              1. Verwerkingsverantwoordelijke (AVG art. 13)
+            </h2>
+            <p>
+              <strong>{SITE_CONFIG.brandName}</strong>, ingeschreven bij de Kamer van Koophandel
+              onder nummer {SITE_CONFIG.contact.kvkNumber} ({SITE_CONFIG.contact.country}), is
+              verwerkingsverantwoordelijke voor het gebruik van de websites en betaalde
+              cloudfunctionaliteit. Vragen of AVG-verzoeken kunnen worden gericht aan{' '}
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="font-semibold text-[#0066FF] underline"
+              >
+                {SITE_CONFIG.contact.email}
+              </a>
+              .
+            </p>
+          </article>
+
+          <article className="space-y-2.5">
+            <h2 className="font-display text-lg font-bold flex items-center gap-2" style={{ color: 'var(--ink-primary)' }}>
+              <Lock className="w-4 h-4 text-[#0066FF]" aria-hidden="true" />
+              2. Gratis / lokaal gebruik: geen cloudopslag
+            </h2>
+            <p>
+              Wij ontwerpen onze tools volgens <em>Privacy by Design</em> en dataminimalisatie:
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5">
+              <li>
+                <strong>Centrale tool-hub ({SITE_CONFIG.domains.nl}):</strong> invoer in
+                demonstraties of formulieren blijft in jouw eigen browser. Optionele
+                bezoekersstatistieken (Google Analytics 4 met IP-anonimisering) worden uitsluitend
+                geladen na expliciete cookie-toestemming.
+              </li>
+              <li>
+                <strong>Gratis modus in apps zoals SchouwDossier.nl:</strong> bij gebruik van het
+                gratis basispakket (€ 0) blijven alle ingevulde gegevens, kamernotities, foto’s en
+                handtekeningen uitsluitend lokaal op het eigen apparaat (<code>IndexedDB</code> /{' '}
+                <code>localStorage</code>). Er worden geen inspectiedossiers naar een server
+                verstuurd of in de cloud opgeslagen.
+              </li>
+              <li>
+                <strong>Geen advertentie-trackers &amp; geen BSN:</strong> wij plaatsen geen
+                advertentieprofielen of cross-site trackers en vragen nooit om een BSN of
+                identiteitsbewijs.
+              </li>
+            </ul>
+          </article>
+
+          <article className="space-y-2.5">
+            <h2 className="font-display text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
+              3. Betaalde clouddiensten, doeleinden &amp; foto-privacy (EXIF/GPS)
+            </h2>
+            <p>
+              Wanneer je kiest voor een betaald pakket, losse inspectie of zakelijk abonnement (zoals
+              bij <strong>SchouwDossier.nl</strong>), verwerken wij uitsluitend wat nodig is voor:
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5">
+              <li>
+                <strong>Accounttoegang zonder wachtwoord:</strong> e-mailadres voor aanmelding via
+                een eenmalige 6-cijferige code (Magic Link/OTP) en toegang tot jouw dossiers.
+              </li>
+              <li>
+                <strong>Dossier- &amp; bewijsvastlegging (BW 7:224):</strong> objectadres, partij-
+                en inspectiegegevens, meterstanden, herstelafspraken, handtekeningen en cryptografische{' '}
+                <strong>SHA-256 verzegeling</strong> (grondslag: <em>uitvoering overeenkomst</em> en{' '}
+                <em>gerechtvaardigd bewijsbelang</em>).
+              </li>
+              <li>
+                <strong>Automatische EXIF- &amp; GPS-verwijdering:</strong> geüploade of
+                gecamera’de foto’s worden client-side opnieuw gecodeerd voordat ze worden opgeslagen,
+                zodat ingebedde GPS-locaties en cameragegevens automatisch worden gewist.
+              </li>
+              <li>
+                <strong>Betaling &amp; facturatie:</strong> betalingen lopen via{' '}
+                <strong>Stripe</strong> (iDEAL | Wero, SEPA Incasso of Creditcard met uitbetaling
+                naar onze zakelijke Bunq-rekening); wij slaan zelf geen betaalkaart- of
+                bankgegevens op. Eventuele jaarlijkse CPI-prijsindexaties op abonnementen zijn
+                geregeld in artikel 3.6 van onze Algemene Voorwaarden.
+              </li>
+            </ul>
+          </article>
+
+          <article className="space-y-3">
+            <h2 className="font-display text-lg font-bold flex items-center gap-2" style={{ color: 'var(--ink-primary)' }}>
+              <Database className="w-4 h-4 text-[#0066FF]" aria-hidden="true" />
+              4. EU-opslaglocatie, subverwerkers &amp; bewaartermijnen
+            </h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr className="border-b" style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}>
+                    <th className="py-2 pr-3">Subverwerker / Bron</th>
+                    <th className="py-2 pr-3">Doel</th>
+                    <th className="py-2">Locatie &amp; waarborg</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <tr>
+                    <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>Supabase (Auth, DB &amp; Storage)</td>
+                    <td className="py-2 pr-3">Alleen betaalde EU-cloudkluis &amp; e-mailcode login</td>
+                    <td className="py-2">EU (Frankfurt, <code>eu-central-1</code>), Postgres RLS &amp; encryptie</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>Stripe</td>
+                    <td className="py-2 pr-3">iDEAL | Wero, SEPA &amp; kaartbetalingen</td>
+                    <td className="py-2">PCI-DSS Level 1 · Verwerkersovereenkomst (DPA)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>Netlify</td>
+                    <td className="py-2 pr-3">Hosting &amp; beveiligde API-proxy</td>
+                    <td className="py-2">TLS/HTTPS · Strikte CSP &amp; HSTS beveiligingsheaders</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>PDOK &amp; RVO EP-online</td>
+                    <td className="py-2 pr-3">Openbare adres-, kadaster- &amp; energielabeldata</td>
+                    <td className="py-2">Alleen postcode/huisnummer (geen persoonsnaam)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>Bewaartermijnen:</strong> Betaalde clouddossiers worden bewaard volgens het
+              gekozen pakket (standaard <strong>12 maanden</strong>, of optioneel <strong>3 jaar</strong>{' '}
+              respectievelijk <strong>7 jaar</strong> zakelijk archief) en na afloop automatisch
+              gewist uit database en foto-opslag. Factuur- en transactiegegevens vallen onder de
+              wettelijke Nederlandse fiscale bewaarplicht van <strong>7 jaar</strong>.
+            </p>
+          </article>
+
+          <article className="space-y-2.5">
+            <h2 className="font-display text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
+              5. Beveiliging &amp; jouw AVG-rechten (Art. 15–20 AVG)
+            </h2>
+            <p>
+              Wij passen strikte toegangscontrole op databaseniveau (Row-Level Security),
+              versleutelde verbindingen (TLS/HSTS), onveranderlijke auditlogs voor betaalde
+              cloudacties en directe zelfbediening toe. Je hebt te allen tijde recht op:
+            </p>
+            <ul className="list-disc pl-5 space-y-1">
+              <li>
+                <strong>Inzage en dataportabiliteit:</strong> in SchouwDossier.nl exporteer je jouw
+                volledige dossier-, profiel- en auditgegevens direct als JSON/PDF.
+              </li>
+              <li>
+                <strong>Correctie &amp; verwijdering (AVG art. 17):</strong> via de app wis je met
+                één actie lokale browsergegevens óf je volledige cloudaccount inclusief opgeslagen
+                foto’s en dossiers.
+              </li>
+              <li>
+                <strong>Klachtrecht:</strong> je hebt het recht een klacht in te dienen bij de
+                Nederlandse toezichthouder, de{' '}
+                <a
+                  href="https://www.autoriteitpersoonsgegevens.nl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#0066FF] underline"
+                >
+                  Autoriteit Persoonsgegevens
+                </a>
+                .
+              </li>
+            </ul>
+            <p className="pt-2">
+              Zie ook onze{' '}
+              <a
+                href="/algemene-voorwaarden"
+                onClick={(e) => {
+                  if (onNavigateTerms) {
+                    e.preventDefault();
+                    onNavigateTerms();
+                  }
+                }}
+                className="font-semibold text-[#0066FF] underline"
+              >
+                Algemene Voorwaarden
+              </a>{' '}
+              (inclusief bepalingen over tarieven en jaarlijkse CBS CPI-indexering).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+};
