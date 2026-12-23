@@ -14,22 +14,22 @@
 
 ## Belangrijkste onderdelen op de website
 1. **Centrale Tool-Hub & Zoekbalk (`#tools`)**: Een overzichtelijke hub waar bezoekers direct kunnen zoeken en filteren tussen alle losse Qrispon-tools (*Alle tools*, *Zakelijk & ZZP*, *Maatschappelijk nut*, *Dagelijks leven*) en meteen het eigen website-adres van elke applicatie kunnen openen of bekijken.
-2. **Dummy-voorbeelden (illustratieve losse tool-websites)**:
-   - *BatterijCheck NL* (`batterijcheck.nl` — Dagelijks leven, thuisbatterij & terugleverkosten calculator)
-   - *GPK Navigatie* (`gpknavigatie.nl` — Maatschappelijk nut, parkeer- en navigatiehulp voor gehandicaptenparkeerkaart)
-   - *2dehands Auto Koopadvies* (`autokoopcheck.nl` — Dagelijks leven, beslis- en onderhandelingshulp voor occasions)
-   - *Netcongestie Hulp* (`netcongestiehulp.nl` — Zakelijk & ZZP, inzicht in aansluitcapaciteit en piekbelasting)
-   - *Nederlandse Woninginspectie* (`woninginspectieapp.nl` — Zakelijk & ZZP, mobile-first bouwkundige opnames)
-   - *EVLaadcheck* (`evlaadcheck.nl` — Dagelijks leven, 1-fase/3-fase/DC laadsnelheid en accustatus)
-   - *GACS Inventarisatie Tool* (`gacstool.nl` — Zakelijk & ZZP, interactieve GACS-portefeuilledossiers)
-   - *Nabestaanden App* (`nabestaanden.nl` — Maatschappelijk nut, stapsgewijze regelzaken na een overlijden)
+2. **Live product & Pilot-concepten op eigen domeinen**:
+   - *SchouwDossier.nl* (`schouwdossier.nl` — Live product · Zakelijk & Particulier, mobile-first woninginspectie & opleverrapport)
+   - *BatterijCheck NL* (`batterijcheck.nl` — Pilot / Op aanvraag · Dagelijks leven, thuisbatterij & terugleverkosten calculator)
+   - *GPK Navigatie* (`gpknavigatie.nl` — Pilot / Op aanvraag · Maatschappelijk nut, parkeer- en navigatiehulp voor gehandicaptenparkeerkaart)
+   - *2dehands Auto Koopadvies* (`autokoopcheck.nl` — Pilot / Op aanvraag · Dagelijks leven, beslis- en onderhandelingshulp voor occasions)
+   - *Netcongestie Hulp* (`netcongestiehulp.nl` — Pilot / Op aanvraag · Zakelijk & ZZP, inzicht in aansluitcapaciteit en piekbelasting)
+   - *EVLaadcheck* (`evlaadcheck.nl` — Pilot / Op aanvraag · Dagelijks leven, 1-fase/3-fase/DC laadsnelheid en accustatus)
+   - *GACS Inventarisatie Tool* (`gacstool.nl` — Pilot / Op aanvraag · Zakelijk & ZZP, interactieve GACS-portefeuilledossiers)
+   - *Nabestaanden App* (`nabestaanden.nl` — Pilot / Op aanvraag · Maatschappelijk nut, stapsgewijze regelzaken na een overlijden)
 3. **Missie & Kernwaarden (`#missie`)**:
    - Eén taak per website — Geen alles-in-één doolhof
-   - Privacy & NL/EU-waarborg (0 trackers actief, AVG / WCAG AA)
+   - Privacy & NL/EU-waarborg (100% cookieloos, 0 ad-trackers, AVG / WCAG AA)
    - Maatschappelijk nut, Zakelijk & Heldere betrouwbaarheid (Particulier & Zakelijk)
 4. **Privacy, AVG & Toegankelijkheid**:
    - Duidelijke scheiding tussen het gratis basisdeel en eventuele eenmalige aankopen of abonnementen.
-   - Consent Mode v2 standaard op `denied`; GA4 wordt uitsluitend geladen na expliciete opt-in.
+   - 100% cookieloos zonder advertentie-trackers of blokkerende cookiebanners.
    - Ontworpen volgens WCAG 2.1 AA-richtlijnen (contrast, toetsenbordnavigatie, `prefers-reduced-motion`).
    - Algemene voorwaarden beschikbaar via `/algemene-voorwaarden`.
 

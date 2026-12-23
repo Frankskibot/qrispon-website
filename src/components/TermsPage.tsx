@@ -17,35 +17,35 @@ export const TermsPage: React.FC<TermsPageProps> = ({
       className="py-10 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onBackToHome();
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#06B6D4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
             style={{
               backgroundColor: 'var(--bg-card)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--ink-primary)',
             }}
           >
-            <ArrowLeft className="w-4 h-4 text-[#06B6D4]" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 text-[var(--accent-teal)]" aria-hidden="true" />
             <span>Terug naar Qrispon overzicht</span>
           </a>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#0066FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
             style={{
               backgroundColor: 'var(--bg-card)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--ink-primary)',
             }}
           >
-            <Printer className="w-4 h-4 text-[#0066FF]" aria-hidden="true" />
+            <Printer className="w-4 h-4 text-[var(--accent-cobalt)]" aria-hidden="true" />
             <span>Afdrukken / opslaan als PDF</span>
           </button>
         </div>
@@ -57,7 +57,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0066FF]">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent-cobalt)' }}>
             <Scale className="w-4 h-4" aria-hidden="true" />
             <span>Juridische voorwaarden · Versie 1.1 · Laatst bijgewerkt: 22 december 2026</span>
           </div>
@@ -76,7 +76,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               href="https://schouwdossier.nl/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#0066FF] underline"
+              className="font-semibold text-[var(--accent-cobalt)] underline"
             >
               SchouwDossier.nl
             </a>
@@ -103,7 +103,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               {SITE_CONFIG.contact.country}), bereikbaar via{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
-                className="font-semibold text-[#0066FF] underline"
+                className="font-semibold text-[var(--accent-cobalt)] underline"
               >
                 {SITE_CONFIG.contact.email}
               </a>{' '}
@@ -154,7 +154,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               digitale reken- en ondersteuningshulpmiddelen ter oriëntatie en ondersteuning van
               dagelijkse administratie, maatschappelijke regelzaken en zakelijke werkprocessen.
               Getoonde scenario’s, checklists, indicaties, berekeningsvoorbeelden of
-              dummy-voorbeelden dienen uitsluitend ter illustratie en zijn nimmer bindend.
+              pilot-concepten dienen uitsluitend ter illustratie en zijn nimmer bindend.
             </p>
             <p>
               <strong>2.2 Geen gecertificeerd, juridisch, fiscaal of technisch advies:</strong>{' '}
@@ -375,7 +375,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                   href="https://wetten.overheid.nl/BWBR0005289"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#0066FF] underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent-cobalt)] underline"
                 >
                   <span>Burgerlijk Wetboek Boek 6</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -385,7 +385,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                   href="https://wetten.overheid.nl/BWBR0046592"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#0066FF] underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent-cobalt)] underline"
                 >
                   <span>Implementatiewet digitale inhoud</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -395,7 +395,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                   href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#0066FF] underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent-cobalt)] underline"
                 >
                   <span>Richtlijn (EU) 2019/770</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -405,7 +405,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                   href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#0066FF] underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent-cobalt)] underline"
                 >
                   <span>Richtlijn (EU) 2024/2853</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -415,7 +415,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                   href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#0066FF] underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent-cobalt)] underline"
                 >
                   <span>art. 82 AVG</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -478,7 +478,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               na ontdekking schriftelijk en gemotiveerd te melden via{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
-                className="font-semibold text-[#0066FF] underline"
+                className="font-semibold text-[var(--accent-cobalt)] underline"
               >
                 {SITE_CONFIG.contact.email}
               </a>{' '}
@@ -521,7 +521,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                     onNavigatePrivacy();
                   }
                 }}
-                className="font-semibold text-[#0066FF] underline"
+                className="font-semibold text-[var(--accent-cobalt)] underline"
               >
                 Privacyverklaring
               </a>{' '}
@@ -556,7 +556,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               worden gericht aan{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
-                className="font-semibold text-[#0066FF] underline"
+                className="font-semibold text-[var(--accent-cobalt)] underline"
               >
                 {SITE_CONFIG.contact.email}
               </a>

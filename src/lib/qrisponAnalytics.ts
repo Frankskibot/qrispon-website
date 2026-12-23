@@ -2,9 +2,9 @@ const SUPABASE_RPC_URL =
   'https://ahrqyhtzygdgpbhatude.supabase.co/rest/v1/rpc/record_qrispon_visit';
 const SUPABASE_PUBLISHABLE_KEY =
   'sb_publishable_xnd4ysjB1orOUVDtOb6_7A_RSxP-GKR';
-const SESSION_KEY = 'qrispon_tab_sid';
 
 let initialized = false;
+let inMemoryPageToken: string | null = null;
 
 function resolveSiteKey(): string {
   if (typeof window === 'undefined') return 'qrk_qrispon_nl_01';
@@ -12,19 +12,19 @@ function resolveSiteKey(): string {
   return host.endsWith('.com') ? 'qrk_qrispon_com_02' : 'qrk_qrispon_nl_01';
 }
 
-function getTabSessionToken(): string {
-  try {
-    const existing = window.sessionStorage.getItem(SESSION_KEY);
-    if (existing && existing.length >= 8) return existing;
-    const created =
-      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID().replace(/-/g, '')
-        : `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
-    window.sessionStorage.setItem(SESSION_KEY, created);
-    return created;
-  } catch {
-    return `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+/**
+ * Pure in-memory token per page load (0-storage: never reads or writes
+ * localStorage, sessionStorage, or cookies).
+ */
+function getInMemoryPageToken(): string {
+  if (inMemoryPageToken && inMemoryPageToken.length >= 8) {
+    return inMemoryPageToken;
   }
+  inMemoryPageToken =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID().replace(/-/g, '')
+      : `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+  return inMemoryPageToken;
 }
 
 function detectDeviceClass(): 'Desktop' | 'Mobiel' | 'Tablet' {
@@ -52,15 +52,14 @@ function sendVisitEvent(eventName = 'pageview', durationSec = 0): void {
     referrer = 'Direct';
   }
 
-  const params = new URLSearchParams(window.location.search);
   const payload = {
     p_site_key: resolveSiteKey(),
-    p_session_token: getTabSessionToken(),
+    p_session_token: getInMemoryPageToken(),
     p_path: (window.location.pathname || '/').slice(0, 300),
     p_title: (document.title || '').slice(0, 160),
     p_referrer: referrer,
-    p_utm_source: (params.get('utm_source') || '').slice(0, 80),
-    p_utm_campaign: (params.get('utm_campaign') || '').slice(0, 100),
+    p_utm_source: '',
+    p_utm_campaign: '',
     p_device: detectDeviceClass(),
     p_region: 'Nederland',
     p_event_name: eventName.slice(0, 64),

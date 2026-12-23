@@ -7,51 +7,51 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'wat-is-qrispon',
-    question: 'Hoe werkt de centrale Qrispon tool-hub?',
+    question: 'Hoe werkt de Qrispon Product Studio & Tool-Hub?',
     answer:
-      'Qrispon.nl is het centrale overzichtspunt van waaruit je alle losse Qrispon-tools kunt vinden en openen. Elke tool draait op een eigen, lichte website (zoals batterijcheck.nl, gacstool.nl of nabestaanden.nl) voor één specifieke taak, zonder zwaar alles-in-één portaal.',
+      'Qrispon.nl bundelt gerichte, lichte webapplicaties die elk op hun eigen domein één duidelijke taak oplossen — zoals SchouwDossier.nl voor woninginspecties. Voor organisaties en B2B2C-partners ontwikkelen we deze oplossingen ook als schaalbare jaarlicentie of op maat ingericht domein.',
   },
   {
     id: 'voor-wie-is-qrispon',
-    question: 'Voor wie zijn de tools van Qrispon bedoeld?',
+    question: 'Voor wie zijn de oplossingen van Qrispon bedoeld?',
     answer:
-      'Qrispon-tools zijn bedoeld voor zowel particulieren (zoals BatterijCheck NL, EVLaadcheck, 2dehands Auto Koopadvies, GPK Navigatie en de Nabestaanden App) als zakelijke gebruikers (zoals Nederlandse Woninginspectie, GACS Inventarisatie Tool en Netcongestie Hulp voor zzp’ers, inspecteurs, installateurs en adviseurs).',
+      'Voor zowel zakelijke gebruikers en B2B2C-partners (vastgoedbeheerders, inspecteurs, installateurs, gemeenten en branchepartners voor o.a. SchouwDossier.nl, GACS en Netcongestie) als particulieren voor dagelijkse regelzaken en maatschappelijk nut (zoals GPK Navigatie, Nabestaanden App, BatterijCheck NL en EVLaadcheck).',
   },
   {
     id: 'hoe-gaat-qrispon-om-met-privacy',
-    question: 'Hoe gaat Qrispon om met privacy en persoonsgegevens (AVG)?',
+    question: 'Waarom is Privacy by Design een concurrentievoordeel?',
     answer:
-      'Privacy by Design is ons uitgangspunt. Elke tool vraagt alleen wat strikt noodzakelijk is voor die ene taak. Op deze hub worden geen tracking-cookies geplaatst zonder jouw uitdrukkelijke toestemming vooraf, en we verkopen nooit gegevens aan derden.',
+      'In tegenstelling tot Amerikaanse SaaS-pakketten en advertentie-gedreven tools is Qrispon gebouwd op EU-datarezidentie (Ierland, eu-west-1), dataminimalisatie en 100% cookieloze websites zonder Google Analytics of advertentietrackers. Daardoor is geen blokkerende cookiebanner nodig en voldoet elke inzet aan AVG en Europese compliance-eisen.',
   },
   {
     id: 'toegang-en-model',
-    question: 'Hoe werken toegang, gratis gebruik en betaalde opties?',
+    question: 'Hoe werken gratis gebruik, losse aankopen en B2B-jaarcontracten?',
     answer:
-      'Elke Qrispon-tool is direct via een eigen webadres te openen zonder verplicht alles-in-één account. Waar van toepassing biedt een tool een gratis basisdeel (beperkt inzicht) en optioneel een transparante eenmalige aankoop of een flexibel abonnement voor uitgebreider of zakelijk gebruik.',
+      'Elke applicatie werkt zonder verplicht alles-in-één portaal. Consumenten starten gratis of met een transparante eenmalige aankoop (bijvoorbeeld via iDEAL | Wero). Zakelijke teams en B2B2C-partners nemen overzichtelijke jaarcontracten of portefeuillelicenties af.',
   },
   {
     id: 'hoe-idee-voorstellen',
-    question: 'Kan ik een nieuw tool-idee of maatschappelijk knelpunt aandragen?',
+    question: 'Hoe vraag ik een zakelijke pilot, partnerkoppeling of nieuwe micro-app aan?',
     answer:
-      'Zeker. Via het contactformulier onderaan deze pagina kun je een knelpunt uit het dagelijks leven, de maatschappelijke praktijk of je vakgebied beschrijven. Het formulier genereert lokaal een heldere samenvatting die je desgewenst direct per e-mail kunt versturen.',
+      'Via het Dual-Track aanvraagformulier onderaan deze pagina kiest u direct tussen "Zakelijk & B2B2C-partner" of "Tool-idee of vraag". Uw invoer blijft lokaal in de browser en genereert in één klik een compleet e-mailconcept dat u veilig via uw eigen mailprogramma verstuurt.',
   },
 ];
 
 export const QRISPON_SUMMARY_FACTS = [
   {
     label: 'Merk & Opzet',
-    value: 'Qrispon — Centrale tool-hub voor losse, doelgerichte apps op hun eigen lichte websites.',
+    value: 'Qrispon (KvK 42253807) — EU Privacy-by-Design Product Studio & centrale hub voor doelgerichte webapps.',
   },
   {
-    label: 'Doelgroep',
-    value: 'Zowel particulieren (dagelijks leven & maatschappelijk nut) als zakelijke gebruikers (zzp’ers, inspecteurs, installateurs en organisaties).',
+    label: 'Dual-Track Doelgroep',
+    value: 'Zakelijke jaarcontracten & B2B2C-partners (vastgoed, energie, overheid) én particulieren (dagelijks leven & maatschappelijk nut).',
   },
   {
-    label: 'Toegankelijkheid',
-    value: 'Ontworpen volgens WCAG 2.1 AA-richtlijnen met duidelijke Nederlandse taal en ruime bediening.',
+    label: 'Privacy & Standaarden',
+    value: '100% cookieloos, 0 externe font-CDNs, EU-opslag (eu-west-1), AVG / SOC 2-ready en WCAG 2.1 AA.',
   },
   {
     label: 'Domeinen',
-    value: 'www.qrispon.nl (centrale NL-hub) en www.qrispon.com (internationaal).',
+    value: 'www.qrispon.nl (NL-studio & hub), www.qrispon.com (internationaal) en live product schouwdossier.nl.',
   },
 ];

@@ -7,7 +7,7 @@ Qrispon (KvK: 42253807) is een centrale tool-hub voor lichte, betrouwbare web- e
 ## Kernprincipes
 - **Eenvoud voorop**: Alleen wat nodig is om de taak af te ronden.
 - **Particulier & Zakelijk**: Van mantelzorg-overdracht, buurtinitiatieven en nabestaandenzorg tot praktische vaktools voor zzp'ers en inspecteurs.
-- **Privacy by Design**: Geen advertentie-trackers, AVG-conform en opt-in analytics.
+- **Privacy by Design**: 100% cookieloos, geen advertentie-trackers, AVG-conform en EU-datarezidentie.
 - **Direct bereikbaar**: Beschikbaar via de browser op Windows, Android en iOS.
 
 ## English Summary

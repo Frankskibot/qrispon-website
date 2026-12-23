@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Compass,
-  Cookie,
   Globe,
   Layers,
   Moon,
@@ -20,7 +19,7 @@ export interface CommandItem {
   group: 'Tools' | 'Categorieën' | 'Navigatie' | 'Voorkeuren & Juridisch';
   label: string;
   hint: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
   onSelect: () => void;
 }
 
@@ -31,7 +30,6 @@ export interface CommandPaletteProps {
   onToggleTheme: () => void;
   onSelectTool: (tool: QrisponTool) => void;
   onSelectDomainFilter: (domain: 'Alle' | UseCaseDomain) => void;
-  onOpenCookieSettings: () => void;
   onOpenPrivacyModal: () => void;
 }
 
@@ -42,7 +40,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onToggleTheme,
   onSelectTool,
   onSelectDomainFilter,
-  onOpenCookieSettings,
   onOpenPrivacyModal,
 }) => {
   const [query, setQuery] = useState('');
@@ -54,7 +51,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       id: `tool-${tool.id}`,
       group: 'Tools',
       label: tool.title,
-      hint: tool.hostLabel,
+      hint: `${tool.statusLabel} · ${tool.hostLabel}`,
       icon: Globe,
       onSelect: () => {
         onClose();
@@ -71,8 +68,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     ).map((domain) => ({
       id: `cat-${domain}`,
       group: 'Categorieën',
-      label: domain === 'Alle' ? 'Toon alle Qrispon-tools' : `Filter: ${domain}`,
-      hint: 'Tool-overzicht',
+      label: domain === 'Alle' ? 'Toon alle Qrispon-oplossingen' : `Filter: ${domain}`,
+      hint: 'Portfolio & Tools',
       icon: Layers,
       onSelect: () => {
         onClose();
@@ -112,20 +109,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         },
       },
       {
-        id: 'pref-cookies',
-        group: 'Voorkeuren & Juridisch',
-        label: 'Cookie-instellingen aanpassen',
-        hint: 'AVG & Telecommunicatiewet',
-        icon: Cookie,
-        onSelect: () => {
-          onClose();
-          onOpenCookieSettings();
-        },
-      },
-      {
         id: 'pref-privacy',
         group: 'Voorkeuren & Juridisch',
-        label: 'Privacyverklaring bekijken',
+        label: 'Privacyverklaring & Cookieloos overzicht bekijken',
         hint: 'AVG art. 13/14',
         icon: ShieldCheck,
         onSelect: () => {
@@ -142,7 +128,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     onSelectTool,
     onSelectDomainFilter,
     onToggleTheme,
-    onOpenCookieSettings,
     onOpenPrivacyModal,
   ]);
 
@@ -219,7 +204,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <div
           className="h-1 w-full"
           style={{
-            background: 'linear-gradient(90deg, #06B6D4 0%, #0066FF 50%, #10B981 100%)',
+            background: 'linear-gradient(90deg, #0E7490 0%, #0052CC 50%, #047857 100%)',
           }}
           aria-hidden="true"
         />
@@ -228,7 +213,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           className="flex items-center gap-3 px-4 py-3 border-b"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          <Search className="w-4 h-4 shrink-0 text-[#06B6D4]" aria-hidden="true" />
+          <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />
           <label htmlFor="command-palette-search" className="sr-only">
             Zoek tool, categorie of instelling
           </label>
@@ -243,14 +228,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               setActiveIndex(0);
             }}
             placeholder="Zoek een Qrispon-tool, categorie of instelling..."
-            className="min-h-[40px] flex-1 bg-transparent text-sm focus:outline-none"
+            className="min-h-[44px] flex-1 bg-transparent text-sm focus:outline-none"
             style={{ color: 'var(--ink-primary)' }}
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Sluit opdrachtenvenster"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border hover:border-[#06B6D4]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border hover:border-[var(--accent-cobalt)]"
             style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -276,13 +261,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   onClick={item.onSelect}
                   className="min-h-[46px] w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors"
                   style={{
-                    backgroundColor: isSelected ? 'rgba(0, 102, 255, 0.1)' : 'transparent',
+                    backgroundColor: isSelected ? 'var(--accent-cobalt-soft)' : 'transparent',
                     color: 'var(--ink-primary)',
                   }}
                 >
                   <span className="flex items-center gap-3 min-w-0">
                     <Icon
-                      className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#0066FF]' : 'text-[#06B6D4]'}`}
+                      className="w-4 h-4 shrink-0"
+                      style={{ color: isSelected ? 'var(--accent-cobalt)' : 'var(--accent-teal)' }}
                     />
                     <span className="truncate text-sm font-medium">{item.label}</span>
                   </span>
@@ -290,7 +276,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     <span className="text-[11px] font-medium" style={{ color: 'var(--ink-muted)' }}>
                       {item.hint}
                     </span>
-                    {isSelected && <ArrowRight className="w-3.5 h-3.5 text-[#0066FF]" aria-hidden="true" />}
+                    {isSelected && (
+                      <ArrowRight className="w-3.5 h-3.5" style={{ color: 'var(--accent-cobalt)' }} aria-hidden="true" />
+                    )}
                   </span>
                 </button>
               );
@@ -301,13 +289,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <div
           className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-t text-[11px]"
           style={{
-            backgroundColor: 'var(--bg-page)',
+            backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-subtle)',
             color: 'var(--ink-muted)',
           }}
         >
           <span>↑↓ navigeer · Enter open · Esc sluit</span>
-          <span className="font-mono">Qrispon Tool-Hub</span>
+          <span className="font-mono">Qrispon Studio &amp; Hub</span>
         </div>
       </div>
     </div>

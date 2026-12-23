@@ -12,14 +12,12 @@ export type LegalModalType =
 export interface LegalModalsProps {
   activeModal: LegalModalType;
   onClose: () => void;
-  onOpenCookieSettings: () => void;
   onNavigatePrivacy?: () => void;
 }
 
 export const LegalModals: React.FC<LegalModalsProps> = ({
   activeModal,
   onClose,
-  onOpenCookieSettings,
   onNavigatePrivacy,
 }) => {
   useEffect(() => {
@@ -35,7 +33,7 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
 
   const titles: Record<Exclude<LegalModalType, null>, string> = {
     privacy: 'Privacyverklaring (AVG)',
-    cookies: 'Cookieverklaring',
+    cookies: '100% Cookieloos & 0-Storage Telemetrie',
     colofon: 'Colofon & Bedrijfsgegevens',
     toegankelijkheid: 'Toegankelijkheidsverklaring',
   };
@@ -57,10 +55,13 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
           borderColor: 'var(--border-subtle)',
         }}
       >
-        <div className="flex items-start justify-between gap-4 pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div
+          className="flex items-start justify-between gap-4 pb-3 border-b"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
           <h2
             id="legal-modal-title"
-            className="text-xl font-bold"
+            className="font-display text-xl font-bold"
             style={{ color: 'var(--ink-primary)' }}
           >
             {titles[activeModal]}
@@ -69,7 +70,7 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Sluit venster"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border hover:border-[#06B6D4]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border hover:border-[var(--accent-cobalt)]"
             style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -83,7 +84,11 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                 <strong>Verwerkingsverantwoordelijke (AVG art. 13):</strong> {SITE_CONFIG.brandName}{' '}
                 (KvK-nummer {SITE_CONFIG.contact.kvkNumber}, {SITE_CONFIG.contact.website}),
                 bereikbaar via{' '}
-                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="text-[#0066FF] underline">
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="font-semibold underline"
+                  style={{ color: 'var(--accent-cobalt)' }}
+                >
                   {SITE_CONFIG.contact.email}
                 </a>
                 .
@@ -93,36 +98,40 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                   Welke gegevens verwerken wij?
                 </h3>
                 <p>
-                  Deze tool-hub werkt volgens <em>Privacy by Design</em>. Bij gratis/lokale
-                  functies (zoals gratis kennismaken in SchouwDossier.nl) blijven alle gegevens en
-                  foto’s lokaal in jouw browser zonder cloudopslag. Bij betaalde cloudkluis-pakketten
-                  van SchouwDossier.nl worden dossiers versleuteld opgeslagen in de EU (Ierland, eu-west-1)
-                  met automatische EXIF-/GPS-verwijdering en directe export/verwijdering.
+                  Deze website en onze studio-architectuur werken volgens <em>Privacy by Design</em>.
+                  {SITE_CONFIG.domains.nl} is <strong>100% cookieloos</strong>: er worden géén
+                  trackingcookies geplaatst, géén Google Analytics of advertentiepixels geladen, en
+                  voor bezoekmeting wordt géén <code>localStorage</code> of <code>sessionStorage</code>{' '}
+                  gebruikt. We hanteren uitsluitend een lichte, 0-storage first-party paginameting
+                  naar onze eigen EU-database (Supabase, Ierland <code>eu-west-1</code>,{' '}
+                  <code>credentials: &apos;omit&apos;</code>) met een tijdelijk in-memory token per
+                  paginalading — zonder IP-opslag, zonder cookies en zonder URL-queryparameters.
                 </p>
               </div>
               <div>
                 <h3 className="font-bold mb-1" style={{ color: 'var(--ink-primary)' }}>
-                  Grondslag &amp; bewaartermijnen
+                  Lokale tools, betaalde cloudkluis &amp; bewaartermijnen
                 </h3>
                 <p>
-                  Noodzakelijke browseropslag wordt gebruikt voor functionele werking. Eventuele
-                  statistieken op qrispon.nl (GA4) laden pas na expliciete toestemming. Betaalde
-                  clouddossiers kennen een bewaartermijn van 12 maanden (of 3 / 7 jaar zakelijk
-                  archief) en worden daarna automatisch gewist.
+                  Bij gratis lokale tools blijven alle gegevens uitsluitend op uw eigen apparaat.
+                  Bij betaalde cloudkluis-pakketten (zoals SchouwDossier.nl) vindt opslag
+                  versleuteld plaats binnen de EU (Ierland, <code>eu-west-1</code>) met vaste
+                  bewaartermijnen (12 maanden, of 3 / 7 jaar zakelijk archief).
                 </p>
               </div>
               <div>
                 <h3 className="font-bold mb-1" style={{ color: 'var(--ink-primary)' }}>
-                  Jouw rechten &amp; volledige verklaring
+                  Uw rechten &amp; volledige verklaring
                 </h3>
                 <p>
-                  Je hebt recht op inzage, dataportabiliteit, correctie en directe verwijdering,
+                  U heeft recht op inzage, dataportabiliteit, correctie en directe verwijdering,
                   evenals klachtrecht bij de{' '}
                   <a
                     href="https://www.autoriteitpersoonsgegevens.nl"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0066FF] underline"
+                    className="font-semibold underline"
+                    style={{ color: 'var(--accent-cobalt)' }}
                   >
                     Autoriteit Persoonsgegevens
                   </a>
@@ -138,7 +147,7 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                         onNavigatePrivacy();
                       }
                     }}
-                    className="inline-flex min-h-[44px] items-center rounded-xl bg-[#0066FF] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#0052CC]"
+                    className="inline-flex min-h-[44px] items-center rounded-xl bg-[#0052CC] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#003D99]"
                   >
                     Open volledige privacyverklaring (/privacyverklaring)
                   </a>
@@ -150,33 +159,30 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
           {activeModal === 'cookies' && (
             <>
               <p>
-                Conform artikel 11.7a van de Nederlandse Telecommunicatiewet en de AVG gebruikt
-                Qrispon alleen functionele opslag zonder toestemming vooraf.
+                Conform artikel 11.7a van de Nederlandse Telecommunicatiewet en de AVG is deze
+                website <strong>100% cookieloos</strong>. Er worden geen analytische of
+                marketingcookies geplaatst en voor bezoekstatistieken wordt géén gegevensopslag op uw
+                apparaat (<code>localStorage</code> of <code>sessionStorage</code>) gebruikt —
+                daarom is er ook geen cookiebanner nodig.
               </p>
               <ul className="list-disc pl-5 space-y-2">
                 <li>
-                  <strong>Noodzakelijke opslag:</strong> bewaart je licht/donker-thema (
-                  <code>{SITE_CONFIG.storageKeys.theme}</code>) en je cookiekeuze (
-                  <code>{SITE_CONFIG.storageKeys.consent}</code>) lokaal in <code>localStorage</code>.
+                  <strong>Strikt functionele weergave-voorkeur:</strong> bewaart uitsluitend uw
+                  gekozen licht/donker-thema (<code>{SITE_CONFIG.storageKeys.theme}</code>) lokaal
+                  in <code>localStorage</code>.
                 </li>
                 <li>
-                  <strong>Analytische cookies (optioneel, standaard UIT):</strong> worden pas actief
-                  nadat je op &ldquo;Alles accepteren&rdquo; klikt of Analytics inschakelt via
-                  voorkeuren.
+                  <strong>0-storage first-party EU-paginameting:</strong> een lichtgewicht
+                  in-memory meting per paginalading naar onze eigen EU-database (Supabase, Ierland{' '}
+                  <code>eu-west-1</code>, <code>credentials: &apos;omit&apos;</code>), zonder
+                  cookies, zonder opslag op uw apparaat, zonder IP-opslag en zonder
+                  URL-queryparameters.
+                </li>
+                <li>
+                  <strong>0 externe font-CDN&apos;s:</strong> alle lettertypes zijn lokaal gebundeld
+                  zodat er geen IP-adressen naar derde partijen lekken.
                 </li>
               </ul>
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenCookieSettings();
-                  }}
-                  className="min-h-[44px] rounded-xl bg-[#0066FF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
-                >
-                  Cookievoorkeuren wijzigen
-                </button>
-              </div>
             </>
           )}
 
@@ -196,7 +202,11 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
               </p>
               <p>
                 <strong>E-mail:</strong>{' '}
-                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="text-[#0066FF] underline">
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="font-semibold underline"
+                  style={{ color: 'var(--accent-cobalt)' }}
+                >
                   {SITE_CONFIG.contact.email}
                 </a>
               </p>
@@ -206,7 +216,7 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
               <p
                 className="rounded-xl border p-3 text-xs"
                 style={{
-                  backgroundColor: 'var(--bg-page)',
+                  backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--border-subtle)',
                 }}
               >
@@ -225,12 +235,16 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>Minimaal 44×44 px tik- en klikdoelen voor knoppen en navigatie.</li>
                 <li>Respecteert systeemvoorkeur voor verminderde beweging (<code>prefers-reduced-motion</code>).</li>
-                <li>Hoog contrast in zowel lichte als donkere weergave.</li>
+                <li>Minimaal 4,5:1 kleurcontrast voor alle tekst in zowel lichte als donkere weergave.</li>
                 <li>Semantische HTML-structuur met duidelijke focus-indicatoren.</li>
               </ul>
               <p>
-                Ervaar je toch een drempel? Laat het ons weten via{' '}
-                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="text-[#0066FF] underline">
+                Ervaart u toch een drempel? Laat het ons weten via{' '}
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="font-semibold underline"
+                  style={{ color: 'var(--accent-cobalt)' }}
+                >
                   {SITE_CONFIG.contact.email}
                 </a>
                 .
@@ -243,9 +257,9 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] rounded-xl border px-5 py-2 text-sm font-semibold hover:border-[#06B6D4]"
+            className="min-h-[44px] rounded-xl border px-5 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)]"
             style={{
-              backgroundColor: 'var(--bg-page)',
+              backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--ink-primary)',
             }}

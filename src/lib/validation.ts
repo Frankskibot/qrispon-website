@@ -1,14 +1,27 @@
 import { z } from 'zod';
 
 /**
- * Strip ASCII control characters (except standard spaces/newlines where allowed)
- * to keep user-supplied strings clean and predictable.
+ * Strip ASCII C0/C1 control characters (except standard spaces/newlines where allowed)
+ * and Unicode bidirectional override characters to keep user-supplied strings clean and safe.
  */
 export function sanitizePlainText(value: string, allowNewlines = false): string {
   let result = '';
   for (let i = 0; i < value.length; i += 1) {
     const code = value.charCodeAt(i);
     if (code === 0 || code === 127) {
+      continue;
+    }
+    // Strip C1 control characters (U+0080..U+009F)
+    if (code >= 0x0080 && code <= 0x009f) {
+      continue;
+    }
+    // Strip Unicode bidi overrides & directional marks (U+061C, U+200E..U+200F, U+202A..U+202E, U+2066..U+2069)
+    if (
+      code === 0x061c ||
+      (code >= 0x200e && code <= 0x200f) ||
+      (code >= 0x202a && code <= 0x202e) ||
+      (code >= 0x2066 && code <= 0x2069)
+    ) {
       continue;
     }
     if (code < 32) {
@@ -27,17 +40,23 @@ export const searchQuerySchema = z
   .transform((val) => sanitizePlainText(val, false))
   .pipe(z.string().max(80, 'Zoekterm is maximaal 80 tekens.'));
 
+export const contactTracks = [
+  'Zakelijk & B2B2C-partner',
+  'Tool-idee of vraag',
+] as const;
+
 export const contactCategories = [
+  'B2B-pilot of jaarcontract',
+  'B2B2C-distributiepartner',
   'Idee voor een micro-app',
   'Maatschappelijke samenwerking',
-  'Algemene vraag',
-  'Toegankelijkheid of feedback',
+  'Algemene vraag of toegankelijkheid',
 ] as const;
 
 export const microAppDomains = [
-  'Dagelijks leven',
-  'Maatschappelijk nut',
   'Zakelijk & ZZP',
+  'Maatschappelijk nut',
+  'Dagelijks leven',
   'Beide / Meerdere',
 ] as const;
 
@@ -48,6 +67,7 @@ export const microAppPlatforms = [
 ] as const;
 
 export const contactFormSchema = z.object({
+  track: z.enum(contactTracks),
   naam: z
     .string()
     .transform((val) => sanitizePlainText(val, false))
@@ -74,12 +94,9 @@ export const contactFormSchema = z.object({
     .pipe(
       z
         .string()
-        .min(10, 'Beschrijf je vraag of idee in minimaal 10 tekens.')
+        .min(10, 'Beschrijf uw vraag, pilot of idee in minimaal 10 tekens.')
         .max(1000, 'Bericht mag maximaal 1000 tekens bevatten.'),
     ),
-  lokaalAkkoord: z.boolean().refine((val) => val === true, {
-    message: 'Bevestig dat je begrijpt dat dit formulier lokaal blijft en niet naar een server wordt gestuurd.',
-  }),
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;

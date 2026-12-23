@@ -5,7 +5,6 @@ import type { LegalModalType } from './LegalModals';
 
 export interface FooterProps {
   onOpenLegalModal: (type: Exclude<LegalModalType, null>) => void;
-  onOpenCookieSettings: () => void;
   onNavigateTerms: () => void;
   onNavigatePrivacy?: () => void;
   onNavigateHomeHref?: (href: string) => void;
@@ -13,7 +12,6 @@ export interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenLegalModal,
-  onOpenCookieSettings,
   onNavigateTerms,
   onNavigatePrivacy,
   onNavigateHomeHref,
@@ -22,14 +20,17 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer
-      className="border-t py-12 safe-area-pad"
+      className="no-print border-t py-12 safe-area-pad"
       style={{
         backgroundColor: 'var(--bg-card)',
         borderColor: 'var(--border-subtle)',
       }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div
+          className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
           <div className="md:col-span-5 space-y-3">
             <QrisponLogo size="md" />
             <p className="text-sm leading-relaxed max-w-sm" style={{ color: 'var(--ink-secondary)' }}>
@@ -49,8 +50,13 @@ export const Footer: React.FC<FooterProps> = ({
                 <li key={item.id}>
                   <a
                     href={item.href}
-                    onClick={() => onNavigateHomeHref?.(item.href)}
-                    className="inline-flex min-h-[44px] items-center text-sm hover:text-[#0066FF]"
+                    onClick={(e) => {
+                      if (onNavigateHomeHref) {
+                        e.preventDefault();
+                        onNavigateHomeHref(item.href);
+                      }
+                    }}
+                    className="inline-flex min-h-[44px] items-center text-sm hover:text-[var(--accent-cobalt)]"
                     style={{ color: 'var(--ink-secondary)' }}
                   >
                     {item.label}
@@ -76,7 +82,7 @@ export const Footer: React.FC<FooterProps> = ({
                       onOpenLegalModal('privacy');
                     }
                   }}
-                  className="inline-flex min-h-[44px] items-center text-sm hover:text-[#0066FF] text-left"
+                  className="inline-flex min-h-[44px] items-center text-sm hover:text-[var(--accent-cobalt)] text-left"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
                   Privacyverklaring (AVG)
@@ -86,26 +92,17 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegalModal('cookies')}
-                  className="inline-flex min-h-[44px] items-center text-sm hover:text-[#0066FF] text-left"
+                  className="inline-flex min-h-[44px] items-center text-sm hover:text-[var(--accent-cobalt)] text-left"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
-                  Cookieverklaring
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenCookieSettings}
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0066FF] hover:underline text-left"
-                >
-                  Cookie-instellingen aanpassen
+                  100% Cookieloos &amp; Lokale Opslag
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => onOpenLegalModal('colofon')}
-                  className="inline-flex min-h-[44px] items-center text-sm hover:text-[#0066FF] text-left"
+                  className="inline-flex min-h-[44px] items-center text-sm hover:text-[var(--accent-cobalt)] text-left"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
                   Colofon &amp; Bedrijfsgegevens
@@ -115,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegalModal('toegankelijkheid')}
-                  className="inline-flex min-h-[44px] items-center text-sm hover:text-[#0066FF] text-left"
+                  className="inline-flex min-h-[44px] items-center text-sm hover:text-[var(--accent-cobalt)] text-left"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
                   Toegankelijkheidsverklaring (WCAG 2.1 AA)
@@ -128,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({
                     e.preventDefault();
                     onNavigateTerms();
                   }}
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold hover:text-[#0066FF] text-left"
+                  className="inline-flex min-h-[44px] items-center text-sm font-semibold hover:text-[var(--accent-cobalt)] text-left"
                   style={{ color: 'var(--ink-primary)' }}
                 >
                   Algemene voorwaarden
@@ -138,9 +135,12 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs" style={{ color: 'var(--ink-muted)' }}>
+        <div
+          className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs"
+          style={{ color: 'var(--ink-muted)' }}
+        >
           <p>© {year} {SITE_CONFIG.brandName} · KvK {SITE_CONFIG.contact.kvkNumber}. {SITE_CONFIG.shortTagline}.</p>
-          <p>Geen trackers zonder toestemming · Particulier &amp; Zakelijk</p>
+          <p>100% cookieloos · 0 advertentietrackers · EU Privacy by Design</p>
         </div>
       </div>
     </footer>

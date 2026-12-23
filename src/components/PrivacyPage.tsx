@@ -17,35 +17,35 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
       className="py-10 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onBackToHome();
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#06B6D4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
             style={{
               backgroundColor: 'var(--bg-card)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--ink-primary)',
             }}
           >
-            <ArrowLeft className="w-4 h-4 text-[#06B6D4]" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 text-[var(--accent-teal)]" aria-hidden="true" />
             <span>Terug naar Qrispon overzicht</span>
           </a>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#0066FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
             style={{
               backgroundColor: 'var(--bg-card)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--ink-primary)',
             }}
           >
-            <Printer className="w-4 h-4 text-[#0066FF]" aria-hidden="true" />
+            <Printer className="w-4 h-4 text-[var(--accent-cobalt)]" aria-hidden="true" />
             <span>Afdrukken / opslaan als PDF</span>
           </button>
         </div>
@@ -57,7 +57,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0066FF]">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent-cobalt)' }}>
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             <span>AVG (GDPR) &amp; SOC 2 · Versie 1.1 · Laatst bijgewerkt: 22 december 2026</span>
           </div>
@@ -75,7 +75,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
               href="https://schouwdossier.nl/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#0066FF] underline"
+              className="font-semibold text-[var(--accent-cobalt)] underline"
             >
               SchouwDossier.nl
             </a>
@@ -102,7 +102,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
               cloudfunctionaliteit. Vragen of AVG-verzoeken kunnen worden gericht aan{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
-                className="font-semibold text-[#0066FF] underline"
+                className="font-semibold text-[var(--accent-cobalt)] underline"
               >
                 {SITE_CONFIG.contact.email}
               </a>
@@ -112,18 +112,22 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
 
           <article className="space-y-2.5">
             <h2 className="font-display text-lg font-bold flex items-center gap-2" style={{ color: 'var(--ink-primary)' }}>
-              <Lock className="w-4 h-4 text-[#0066FF]" aria-hidden="true" />
-              2. Gratis / lokaal gebruik: geen cloudopslag
+              <Lock className="w-4 h-4 text-[var(--accent-cobalt)]" aria-hidden="true" />
+              2. Gratis / lokaal gebruik: geen cloudopslag &amp; 100% cookieloos
             </h2>
             <p>
               Wij ontwerpen onze tools volgens <em>Privacy by Design</em> en dataminimalisatie:
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong>Centrale tool-hub ({SITE_CONFIG.domains.nl}):</strong> invoer in
-                demonstraties of formulieren blijft in jouw eigen browser. Optionele
-                bezoekersstatistieken (Google Analytics 4 met IP-anonimisering) worden uitsluitend
-                geladen na expliciete cookie-toestemming.
+                <strong style={{ color: 'var(--ink-primary)' }}>Centrale studio &amp; hub ({SITE_CONFIG.domains.nl}):</strong>{' '}
+                100% cookieloos, zonder Google Analytics, advertentiepixels of analytics-opslag in{' '}
+                <code>localStorage</code> of <code>sessionStorage</code>. Wij meten uitsluitend een
+                lichte 0-storage first-party paginameting naar onze eigen EU-database (Supabase,
+                Ierland <code>eu-west-1</code>, <code>credentials: &apos;omit&apos;</code>) via een
+                tijdelijk in-memory token per paginalading — zonder IP-opslag, zonder cookies en
+                zonder URL-queryparameters. Invoer in het contact- of pilotformulier blijft
+                uitsluitend lokaal in uw browser.
               </li>
               <li>
                 <strong>Gratis modus in apps zoals SchouwDossier.nl:</strong> bij gebruik van het
@@ -176,7 +180,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
 
           <article className="space-y-3">
             <h2 className="font-display text-lg font-bold flex items-center gap-2" style={{ color: 'var(--ink-primary)' }}>
-              <Database className="w-4 h-4 text-[#0066FF]" aria-hidden="true" />
+              <Database className="w-4 h-4 text-[var(--accent-cobalt)]" aria-hidden="true" />
               4. EU-opslaglocatie, subverwerkers &amp; bewaartermijnen
             </h2>
             <div className="overflow-x-auto">
@@ -247,7 +251,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                   href="https://www.autoriteitpersoonsgegevens.nl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#0066FF] underline"
+                  className="font-semibold text-[var(--accent-cobalt)] underline"
                 >
                   Autoriteit Persoonsgegevens
                 </a>
@@ -264,7 +268,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                     onNavigateTerms();
                   }
                 }}
-                className="font-semibold text-[#0066FF] underline"
+                className="font-semibold text-[var(--accent-cobalt)] underline"
               >
                 Algemene Voorwaarden
               </a>{' '}

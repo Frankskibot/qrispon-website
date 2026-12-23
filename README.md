@@ -1,19 +1,19 @@
-# Qrispon Website
+# Qrispon Studio & Tool-Hub (Alternatief)
 
-> **Eenvoudige apps, direct doelgericht** — Heldere software voor elke dag en maatschappelijk nut.
+> **Privacy-by-Design Product Studio & Tool-Hub** — Gerichte software zonder ruis, voor zakelijke schaal, B2B2C-partners en dagelijks gebruik.
 
-Dit is de officiële centrale tool-hub en Progressive Web App (PWA) van **Qrispon** (`https://www.qrispon.nl/` & `https://www.qrispon.com/`), waar losse web- en mobiele applicaties op hun eigen websites direct vindbaar en bereikbaar zijn.
+Dit project is het alternatieve ontwerp voor de centrale studio- en tool-hub van **Qrispon** (`https://www.qrispon.nl/` & `https://www.qrispon.com/`, KvK `42253807`).
 
 ## Kenmerken
-- **Licht & Privacy-vriendelijk**: Gebouwd met React 19, TypeScript (strict), Vite en Tailwind CSS v4. Geen advertentie-trackers, self-hosted lettertypen (`@fontsource`), en GA4 Consent Mode v2 standaard op `denied`.
-- **Offline-first PWA**: Volledig installeerbaar op Windows, Android en iOS dankzij `vite-plugin-pwa` (Workbox `generateSW`), een Web App Manifest en lokale browseropslag.
-- **Centrale Tool-Hub & Snelle Zoekfunctie (`⌘K`)**: Direct zoeken en filteren op *Maatschappelijk nut*, *Dagelijks leven* en *Mobiel & PWA*, met per tool een eigen website-adres.
-- **SEO & GEO geoptimaliseerd**: Inclusief `robots.txt` (o.a. Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot), `sitemap.xml` met `hreflang`, `llms.txt`, `llms-full.txt` en JSON-LD (`Organization`, `WebSite`, `SoftwareApplication`, `FAQPage`).
+- **Dual-Track Positionering**: Gelijkwaardige ingang voor zowel zakelijke jaarcontracten & B2B2C-partners (o.a. `SchouwDossier.nl`, GACS, Netcongestie) als dagelijkse en maatschappelijke tools.
+- **100% Cookieloos & EU Privacy by Design**: Gebouwd met React 19, TypeScript (strict), Vite en Tailwind CSS v4. Geen Google Analytics, geen advertentietrackers, geen blokkerende cookiebanner, self-hosted lettertypen (`@fontsource`), en een lichte 0-storage first-party EU-paginameting (Supabase Ierland `eu-west-1`, `credentials: 'omit'`, zonder cookies, IP-opslag of URL-queryparameters).
+- **Editorial Light & Instrument Dark**: WCAG 2.1 AA contrast (`>= 4,5:1`) in zowel het lichte standaardthema als de donkere modus.
+- **Offline-first PWA**: Installeerbaar op Windows, Android en iOS via `vite-plugin-pwa` (Workbox `generateSW`), inclusief Web App Manifest en online/offline statusbadge.
+- **SEO & GEO geoptimaliseerd**: Inclusief `robots.txt`, `sitemap.xml` met `hreflang`, `llms.txt`, `llms-full.txt` en JSON-LD (`Organization`, `WebSite`, `SoftwareApplication`, `FAQPage`).
 
-## Lokaal ontwikkelen (Windows PowerShell)
+## Lokaal ontwikkelen (Windows PowerShell 5.1)
 
 ```powershell
-$env:PATH = "C:\Program Files\nodejs;" + $env:PATH
 npm.cmd install
 npm.cmd run dev
 ```
@@ -28,15 +28,4 @@ npm.cmd run dev
 - `npm.cmd run seo:check` — Valideert SEO-, GEO-, PWA- en headerbestanden
 
 ## Cloud verificatie via Google Colab (€0 Free CPU Tier)
-Je kunt alle controles (`lint`, `typecheck`, `test`, `security:audit`, `build`, `seo:check`) ook kosteloos uitvoeren in Google Colab op de gratis CPU-tier:
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Frankskibot/qrispon-website/blob/main/colab/cloud_runner.ipynb)
-
-1. Open [colab/cloud_runner.ipynb](https://colab.research.google.com/github/Frankskibot/qrispon-website/blob/main/colab/cloud_runner.ipynb) direct in Google Colab (of upload het `.ipynb`-bestand handmatig).
-2. Kies **Runtime -> Runtime type wijzigen -> CPU** (gratis tier, €0).
-3. Laat `REPO_URL` op `https://github.com/Frankskibot/qrispon-website.git` staan (of upload een ZIP) en voer de cellen uit.
-
-## Documentatie
-- [Kostenverklaring (€0)](docs/KOSTENVERKLARING.md)
-- [GA4 & Consent Mode v2 Setup](docs/GA4_SETUP_NL_COM.md)
-- [Beveiligingsauditrapport](docs/SECURITY_AUDIT_RAPPORT.md)
+Alle controles (`lint`, `typecheck`, `test`, `security:audit`, `build`, `seo:check`) kunnen ook kosteloos worden uitgevoerd via [colab/cloud_runner.ipynb](colab/cloud_runner.ipynb) op Google Colab's gratis CPU-tier (€ 0, geen PII of secrets).

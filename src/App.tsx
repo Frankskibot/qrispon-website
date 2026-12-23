@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactSection, type MicroAppRequestSignal } from './components/ContactSection';
-import { CookieBanner } from './components/CookieBanner';
 import { FaqGeoSection } from './components/FaqGeoSection';
 import { Footer } from './components/Footer';
 import { Header, type ThemeMode } from './components/Header';
@@ -11,6 +10,7 @@ import { MissionValues } from './components/MissionValues';
 import { PrivacyPage } from './components/PrivacyPage';
 import { TermsPage } from './components/TermsPage';
 import { UseCasesSection } from './components/UseCasesSection';
+import { WhatWeDoSection } from './components/WhatWeDoSection';
 import { SITE_CONFIG } from './config/site';
 import {
   USE_CASES,
@@ -18,8 +18,6 @@ import {
   type UseCaseDomain,
   type UseCasePlatform,
 } from './data/useCases';
-import { initAnalyticsIfConsented } from './lib/analytics';
-import { hasExplicitConsentChoice } from './lib/consent';
 import { sanitizePlainText } from './lib/validation';
 
 function readInitialTheme(): ThemeMode {
@@ -31,9 +29,6 @@ function readInitialTheme(): ThemeMode {
     }
   } catch {
     // Ignore storage access errors
-  }
-  if (typeof window.matchMedia === 'function') {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   return 'light';
 }
@@ -61,24 +56,18 @@ export const App: React.FC = () => {
   const [domainFilter, setDomainFilter] = useState<'Alle' | UseCaseDomain>('Alle');
   const [platformFilter, setPlatformFilter] = useState<'Alle' | UseCasePlatform>('Alle');
   const [selectedTool, setSelectedTool] = useState<QrisponTool | null>(null);
-  const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(
-    () => !hasExplicitConsentChoice(),
-  );
   const [activeLegalModal, setActiveLegalModal] = useState<LegalModalType>(null);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
   const [microAppRequestSignal, setMicroAppRequestSignal] =
     useState<MicroAppRequestSignal | null>(null);
-
-  useEffect(() => {
-    initAnalyticsIfConsented();
-  }, []);
+  const pendingHashRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-theme', theme);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute('content', theme === 'dark' ? '#0B192C' : '#F8FAFC');
+        metaTheme.setAttribute('content', theme === 'dark' ? '#07111F' : '#F8FAFC');
       }
     }
     try {
@@ -110,6 +99,11 @@ export const App: React.FC = () => {
     if (typeof window !== 'undefined') {
       const targetUrl = hash ? `${nextPath}${hash}` : nextPath;
       window.history.pushState({}, '', targetUrl);
+      if (hash) {
+        pendingHashRef.current = hash;
+      } else {
+        pendingHashRef.current = null;
+      }
       setPathname(nextPath);
       if (!hash && typeof window.scrollTo === 'function') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -120,6 +114,17 @@ export const App: React.FC = () => {
   const normalizedPath = pathname.replace(/\/+$/, '');
   const isTermsPage = normalizedPath === '/algemene-voorwaarden';
   const isPrivacyPage = normalizedPath === '/privacyverklaring';
+
+  useEffect(() => {
+    if (isTermsPage || isPrivacyPage || !pendingHashRef.current) return;
+    const targetId = pendingHashRef.current.replace(/^#/, '');
+    pendingHashRef.current = null;
+    if (!targetId) return;
+    const target = document.getElementById(targetId);
+    if (target && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [isTermsPage, isPrivacyPage, pathname]);
 
   const filteredTools = useMemo(() => {
     const cleanQuery = sanitizePlainText(searchQuery, false).slice(0, 80).toLowerCase();
@@ -136,6 +141,11 @@ export const App: React.FC = () => {
     });
   }, [domainFilter, platformFilter, searchQuery]);
 
+  const liveCount = useMemo(
+    () => USE_CASES.filter((tool) => tool.isLive).length,
+    [],
+  );
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
@@ -151,20 +161,32 @@ export const App: React.FC = () => {
     setSearchQuery('');
   };
 
+  const scrollToSection = (id: string) => {
+    const target = document.getElementById(id);
+    if (target && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleRequestB2BPilot = (suggestedTopic?: string) => {
+    setMicroAppRequestSignal({
+      id: Date.now(),
+      track: 'Zakelijk & B2B2C-partner',
+      topic: suggestedTopic,
+    });
+    scrollToSection('contact');
+  };
+
   const handleRequestMicroApp = (suggestedTopic?: string) => {
     setMicroAppRequestSignal({
       id: Date.now(),
+      track: 'Tool-idee of vraag',
       topic: suggestedTopic,
     });
-    const contactEl = document.getElementById('contact');
-    if (contactEl && typeof contactEl.scrollIntoView === 'function') {
-      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToSection('contact');
   };
-  const handleNavItemClick = (itemId: string) => {
-    if (isTermsPage || isPrivacyPage) {
-      navigateTo('/');
-    }
+
+  const handleNavItemClick = (itemId: string, href: string) => {
     if (itemId === 'tools') {
       setDomainFilter('Alle');
       setPlatformFilter('Alle');
@@ -178,6 +200,16 @@ export const App: React.FC = () => {
       setDomainFilter('Dagelijks leven');
       setPlatformFilter('Alle');
     }
+
+    if (isTermsPage || isPrivacyPage) {
+      navigateTo('/', href);
+      return;
+    }
+
+    const targetId = href.replace(/^#/, '');
+    if (targetId) {
+      scrollToSection(targetId);
+    }
   };
 
   return (
@@ -187,7 +219,7 @@ export const App: React.FC = () => {
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[#0066FF] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[#0052CC] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
       >
         Ga naar hoofdinhoud
       </a>
@@ -218,15 +250,14 @@ export const App: React.FC = () => {
               onSearchChange={setSearchQuery}
               matchingCount={filteredTools.length}
               totalCount={USE_CASES.length}
+              liveCount={liveCount}
               activeDomain={domainFilter}
               activePlatform={platformFilter}
               onSelectCategory={handleSelectHeroCategory}
               onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-              onRequestMicroApp={() => handleRequestMicroApp()}
+              onRequestB2BPilot={() => handleRequestB2BPilot()}
+              onExploreTools={() => scrollToSection('tools')}
             />
-            <MissionValues />
-            <FaqGeoSection />
-            <ContactSection requestSignal={microAppRequestSignal} />
             <UseCasesSection
               tools={filteredTools}
               domainFilter={domainFilter}
@@ -238,34 +269,34 @@ export const App: React.FC = () => {
               onResetFilters={handleResetFilters}
               selectedTool={selectedTool}
               onSelectTool={setSelectedTool}
+              onRequestB2BPilot={handleRequestB2BPilot}
               onRequestMicroApp={handleRequestMicroApp}
             />
+            <WhatWeDoSection onRequestB2BPilot={handleRequestB2BPilot} />
+            <MissionValues />
+            <FaqGeoSection />
+            <ContactSection requestSignal={microAppRequestSignal} />
           </>
         )}
       </main>
 
       <Footer
         onOpenLegalModal={(modal) => setActiveLegalModal(modal)}
-        onOpenCookieSettings={() => setCookieBannerOpen(true)}
         onNavigateTerms={() => navigateTo('/algemene-voorwaarden')}
         onNavigatePrivacy={() => navigateTo('/privacyverklaring')}
         onNavigateHomeHref={(href) => {
           if (isTermsPage || isPrivacyPage) {
             navigateTo('/', href);
+          } else {
+            const targetId = href.replace(/^#/, '');
+            if (targetId) scrollToSection(targetId);
           }
         }}
-      />
-
-      <CookieBanner
-        isOpen={cookieBannerOpen}
-        onClose={() => setCookieBannerOpen(false)}
-        onOpenCookiePolicy={() => setActiveLegalModal('cookies')}
       />
 
       <LegalModals
         activeModal={activeLegalModal}
         onClose={() => setActiveLegalModal(null)}
-        onOpenCookieSettings={() => setCookieBannerOpen(true)}
         onNavigatePrivacy={() => navigateTo('/privacyverklaring')}
       />
 
@@ -279,7 +310,6 @@ export const App: React.FC = () => {
           setDomainFilter(domain);
           setPlatformFilter('Alle');
         }}
-        onOpenCookieSettings={() => setCookieBannerOpen(true)}
         onOpenPrivacyModal={() => setActiveLegalModal('privacy')}
       />
     </div>

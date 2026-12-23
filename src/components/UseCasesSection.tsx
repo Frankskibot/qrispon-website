@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
   Activity,
   ArrowRight,
@@ -9,7 +9,6 @@ import {
   Globe,
   HeartHandshake,
   Home,
-  Info,
   MapPin,
   PlusCircle,
   Search,
@@ -24,6 +23,7 @@ import {
   type UseCasePlatform,
 } from '../data/useCases';
 import { isSafeHttpsUrl } from '../lib/validation';
+import { useReveal } from '../hooks/useReveal';
 import { useTilt3D } from '../hooks/useTilt3D';
 
 export interface UseCasesSectionProps {
@@ -37,6 +37,7 @@ export interface UseCasesSectionProps {
   onResetFilters: () => void;
   selectedTool: QrisponTool | null;
   onSelectTool: (tool: QrisponTool | null) => void;
+  onRequestB2BPilot: (suggestedTopic?: string) => void;
   onRequestMicroApp: (suggestedTopic?: string) => void;
 }
 
@@ -64,35 +65,41 @@ const TOOL_ICON_MAP: Record<ToolIconName, React.ComponentType<{ className?: stri
   'heart-handshake': HeartHandshake,
 };
 
-const DOMAIN_ACCENT_MAP: Record<UseCaseDomain, { hex: string; badgeClass: string }> = {
+const DOMAIN_STYLE_MAP: Record<
+  UseCaseDomain,
+  { colorVar: string; softVar: string; borderVar: string }
+> = {
   'Maatschappelijk nut': {
-    hex: '#10B981',
-    badgeClass: 'bg-[#10B981]/15 text-[#10B981]',
+    colorVar: 'var(--accent-emerald)',
+    softVar: 'var(--accent-emerald-soft)',
+    borderVar: 'var(--accent-emerald-border)',
   },
   'Dagelijks leven': {
-    hex: '#0066FF',
-    badgeClass: 'bg-[#0066FF]/12 text-[#0066FF]',
+    colorVar: 'var(--accent-cobalt)',
+    softVar: 'var(--accent-cobalt-soft)',
+    borderVar: 'var(--accent-cobalt-border)',
   },
   'Zakelijk & ZZP': {
-    hex: '#06B6D4',
-    badgeClass: 'bg-[#06B6D4]/15 text-[#06B6D4]',
+    colorVar: 'var(--accent-teal)',
+    softVar: 'var(--accent-teal-soft)',
+    borderVar: 'var(--accent-teal-border)',
   },
 };
 
 interface ToolCardProps {
   tool: QrisponTool;
+  featured: boolean;
   onOpenDetail: (tool: QrisponTool) => void;
 }
 
-const ToolCard: React.FC<ToolCardProps> = ({ tool, onOpenDetail }) => {
+const ToolCard: React.FC<ToolCardProps> = ({ tool, featured, onOpenDetail }) => {
   const { ref, style, handlers } = useTilt3D<HTMLDivElement>({
-    maxDeg: 4,
+    maxDeg: 3.5,
     perspective: 960,
-    hoverScale: 1.01,
+    hoverScale: 1.008,
   });
 
-  const domainStyle = DOMAIN_ACCENT_MAP[tool.domain];
-  const accentColor = domainStyle.hex;
+  const domainStyle = DOMAIN_STYLE_MAP[tool.domain];
   const Icon = TOOL_ICON_MAP[tool.iconName];
   const canOpenDirectly = tool.isLive && isSafeHttpsUrl(tool.toolUrl);
 
@@ -103,22 +110,42 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onOpenDetail }) => {
       style={{
         ...style,
         backgroundColor: 'var(--bg-card)',
-        borderColor: 'var(--border-subtle)',
+        borderColor: tool.isLive ? 'var(--accent-emerald-border)' : 'var(--border-subtle)',
+        boxShadow: 'var(--shadow-card)',
       }}
-      className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border p-5 sm:p-6 shadow-sm transition-colors hover:border-[#06B6D4] card-3d"
+      className={`${
+        featured ? 'md:col-span-2' : ''
+      } specular-sheen group relative overflow-hidden flex flex-col justify-between rounded-2xl border p-5 sm:p-6 transition-colors hover:border-[var(--accent-cobalt)] card-3d`}
     >
       <div>
         <div className="flex items-start justify-between gap-3 mb-4">
-          <span
-            className="inline-flex h-12 w-12 items-center justify-center rounded-xl shrink-0"
-            style={{ backgroundColor: `${accentColor}1A`, color: accentColor }}
-          >
-            <Icon className="w-6 h-6" aria-hidden="true" />
-          </span>
+          <div className="flex items-center gap-3">
+            <span
+              className="inline-flex h-12 w-12 items-center justify-center rounded-xl shrink-0"
+              style={{ backgroundColor: domainStyle.softVar, color: domainStyle.colorVar }}
+            >
+              <Icon className="w-6 h-6" aria-hidden="true" />
+            </span>
+
+            {tool.isLive && (
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold"
+                style={{
+                  backgroundColor: 'var(--accent-emerald-soft)',
+                  borderColor: 'var(--accent-emerald-border)',
+                  color: 'var(--accent-emerald)',
+                }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+                <span>{tool.statusLabel}</span>
+              </span>
+            )}
+          </div>
 
           <div className="flex flex-wrap items-center justify-end gap-1.5">
             <span
-              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${domainStyle.badgeClass}`}
+              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+              style={{ backgroundColor: domainStyle.softVar, color: domainStyle.colorVar }}
             >
               {tool.domain}
             </span>
@@ -130,9 +157,9 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onOpenDetail }) => {
               }}
             >
               {tool.platform === 'Web' ? (
-                <Globe className="w-3 h-3 text-[#06B6D4]" aria-hidden="true" />
+                <Globe className="w-3 h-3" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />
               ) : (
-                <Smartphone className="w-3 h-3 text-[#06B6D4]" aria-hidden="true" />
+                <Smartphone className="w-3 h-3" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />
               )}
               <span>{tool.platform}</span>
             </span>
@@ -140,7 +167,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onOpenDetail }) => {
         </div>
 
         <h3
-          className="font-display text-lg font-bold tracking-tight"
+          className="font-display text-lg sm:text-xl font-bold tracking-tight"
           style={{ color: 'var(--ink-primary)' }}
         >
           {tool.title}
@@ -149,52 +176,76 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onOpenDetail }) => {
           {tool.shortSummary}
         </p>
 
-        {/* Own website domain badge */}
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <span
-            className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium"
+            className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold"
             style={{
-              backgroundColor: 'var(--bg-page)',
+              backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--ink-primary)',
             }}
           >
-            <Globe className="w-3 h-3 text-[#06B6D4]" aria-hidden="true" />
+            <Globe className="w-3 h-3" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />
             <span>{tool.hostLabel}</span>
           </span>
-          <span
-            className="text-[11px] font-semibold text-[#06B6D4]"
-          >
-            {tool.statusLabel}
+          {!tool.isLive && (
+            <span
+              className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+              style={{
+                backgroundColor: 'var(--accent-teal-soft)',
+                borderColor: 'var(--accent-teal-border)',
+                color: 'var(--accent-teal)',
+              }}
+            >
+              {tool.statusLabel}
+            </span>
+          )}
+          <span className="text-[11px] font-medium" style={{ color: 'var(--ink-muted)' }}>
+            {tool.commercialModel}
           </span>
         </div>
       </div>
 
       <div
-        className="mt-5 pt-4 border-t flex items-center justify-between gap-2"
+        className="mt-5 pt-4 border-t flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
         {canOpenDirectly ? (
-          <a
-            href={tool.toolUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0052CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
-          >
-            <span>Open tool</span>
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          </a>
+          <>
+            <a
+              href={tool.toolUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-4 py-2 text-sm font-semibold text-white hover:bg-[#003D99] transition-colors"
+            >
+              <span>Open {tool.hostLabel}</span>
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              onClick={() => onOpenDetail(tool)}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)]"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--ink-primary)',
+              }}
+            >
+              Specificaties
+            </button>
+          </>
         ) : (
           <button
             type="button"
             onClick={() => onOpenDetail(tool)}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold text-[#0066FF] hover:border-[#0066FF] hover:bg-[#0066FF]/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)] transition-colors"
             style={{
-              backgroundColor: 'var(--bg-page)',
+              backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
+              color: 'var(--accent-cobalt)',
             }}
           >
-            <span>Bekijk tool &amp; adres</span>
+            <span>Bekijk opzet &amp; pilotmogelijkheden</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         )}
@@ -214,9 +265,10 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
   onResetFilters,
   selectedTool,
   onSelectTool,
+  onRequestB2BPilot,
   onRequestMicroApp,
 }) => {
-  const [localCloseFallback, setLocalCloseFallback] = useState(false);
+  const { ref: sectionRef, revealClass } = useReveal<HTMLDivElement>();
 
   useEffect(() => {
     if (!selectedTool) return;
@@ -229,63 +281,42 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedTool, onSelectTool]);
 
-  void localCloseFallback;
-  void setLocalCloseFallback;
-
   return (
     <section
       id="tools"
       aria-labelledby="tools-heading"
-      className="py-14 sm:py-20 border-t"
+      className="py-12 sm:py-16 border-t"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#06B6D4] mb-2">
-            Qrispon Tool-Overzicht · Dummy-voorbeelden
-          </p>
-          <h2
-            id="tools-heading"
-            className="font-display text-2xl sm:text-3xl font-bold tracking-tight"
-            style={{ color: 'var(--ink-primary)' }}
-          >
-            Losse, doelgerichte tools op hun eigen website
-          </h2>
-          <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-            Elke applicatie krijgt een eigen domein en doet precies één ding goed. De onderstaande
-            kaarten zijn <strong>dummy-voorbeelden</strong> om te laten zien wat Qrispon kan
-            ontwikkelen.
-          </p>
-        </div>
-
-        {/* Dummy-voorbeelden disclaimer + Micro-app request CTA */}
-        <div
-          role="note"
-          aria-label="Toelichting dummy-voorbeelden en verzoek indienen"
-          className="rounded-2xl border p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-          style={{
-            backgroundColor: 'var(--bg-card)',
-            borderColor: 'rgba(6, 182, 212, 0.45)',
-          }}
-        >
-          <div className="flex items-start gap-3">
-            <Info className="w-5 h-5 text-[#06B6D4] shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-              <strong className="font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                Let op: dit zijn dummy-voorbeelden.
-              </strong>{' '}
-              De getoonde tools en eigen <span className="font-mono">.nl</span>-domeinen (zoals{' '}
-              <span className="font-mono">nabestaanden.nl</span>) zijn illustratief en nog niet live. Heeft u een concreet idee voor uw eigen situatie of
-              organisatie?
-            </div>
+      <div ref={sectionRef} className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${revealClass}`}>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div className="max-w-2xl">
+            <p
+              className="text-xs font-bold uppercase tracking-wider mb-2"
+              style={{ color: 'var(--accent-teal)' }}
+            >
+              Portfolio &amp; Oplossingen
+            </p>
+            <h2
+              id="tools-heading"
+              className="font-display text-2xl sm:text-3xl font-bold tracking-tight"
+              style={{ color: 'var(--ink-primary)' }}
+            >
+              Live producten en inzetbare eigen-domein pilots
+            </h2>
+            <p className="mt-2.5 text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+              Elke applicatie draait los op een eigen domein met heldere focus. Live producten
+              opent u direct; pilot-concepten zijn klaar voor zakelijke uitrol of maatwerk.
+            </p>
           </div>
+
           <button
             type="button"
-            onClick={() => onRequestMicroApp()}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#0052CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+            onClick={() => onRequestB2BPilot()}
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#003D99] transition-colors"
           >
             <PlusCircle className="w-4 h-4" aria-hidden="true" />
-            <span>Micro-app aanvragen</span>
+            <span>Pilot of eigen micro-app aanvragen</span>
           </button>
         </div>
 
@@ -297,13 +328,12 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             borderColor: 'var(--border-subtle)',
           }}
         >
-          {/* Row 1: Domain filter */}
           <div className="space-y-2">
             <p
               className="text-[11px] font-semibold uppercase tracking-wider"
-              style={{ color: 'var(--ink-secondary)' }}
+              style={{ color: 'var(--ink-muted)' }}
             >
-              Domein
+              Doelgroep &amp; Domein
             </p>
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2" role="group" aria-label="Filter op domein">
               {DOMAIN_FILTERS.map((domain) => {
@@ -314,14 +344,14 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                     type="button"
                     aria-pressed={active}
                     onClick={() => onDomainFilterChange(domain)}
-                    className={`min-h-[44px] whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
-                      active ? 'bg-[#0066FF] text-white border-[#0066FF]' : 'hover:border-[#06B6D4]'
+                    className={`min-h-[44px] whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                      active ? 'bg-[#0052CC] text-white border-[#0052CC]' : 'hover:border-[var(--accent-cobalt)]'
                     }`}
                     style={
                       active
                         ? undefined
                         : {
-                            backgroundColor: 'var(--bg-page)',
+                            backgroundColor: 'var(--bg-surface)',
                             borderColor: 'var(--border-subtle)',
                             color: 'var(--ink-primary)',
                           }
@@ -334,7 +364,6 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             </div>
           </div>
 
-          {/* Row 2: Platform filter & Search input */}
           <div
             className="border-t pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
             style={{ borderColor: 'var(--border-subtle)' }}
@@ -342,7 +371,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             <div className="space-y-2">
               <p
                 className="text-[11px] font-semibold uppercase tracking-wider"
-                style={{ color: 'var(--ink-secondary)' }}
+                style={{ color: 'var(--ink-muted)' }}
               >
                 Platform
               </p>
@@ -355,14 +384,14 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => onPlatformFilterChange(platform)}
-                      className={`min-h-[44px] whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
-                        active ? 'bg-[#06B6D4] text-[#0B192C] border-[#06B6D4]' : 'hover:border-[#06B6D4]'
+                      className={`min-h-[44px] whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                        active ? 'bg-[#0E7490] text-white border-[#0E7490]' : 'hover:border-[var(--accent-cobalt)]'
                       }`}
                       style={
                         active
                           ? undefined
                           : {
-                              backgroundColor: 'var(--bg-page)',
+                              backgroundColor: 'var(--bg-surface)',
                               borderColor: 'var(--border-subtle)',
                               color: 'var(--ink-primary)',
                             }
@@ -375,14 +404,13 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
               </div>
             </div>
 
-            {/* Synced Search input */}
             <div className="w-full sm:w-72 md:w-80 relative">
               <label htmlFor="usecase-search" className="sr-only">
                 Zoek in tools
               </label>
               <Search
                 className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--ink-secondary)' }}
+                style={{ color: 'var(--ink-muted)' }}
                 aria-hidden="true"
               />
               <input
@@ -391,10 +419,10 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                 maxLength={80}
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Zoek tool..."
-                className="min-h-[44px] w-full rounded-xl border pl-9 pr-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#06B6D4]"
+                placeholder="Zoek tool of domein..."
+                className="min-h-[44px] w-full rounded-xl border pl-9 pr-3 py-2 text-sm"
                 style={{
-                  backgroundColor: 'var(--bg-page)',
+                  backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--ink-primary)',
                 }}
@@ -403,7 +431,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
           </div>
         </div>
 
-        {/* Cards grid */}
+        {/* Portfolio Bento Grid */}
         {tools.length === 0 ? (
           <div
             className="rounded-2xl border p-8 text-center space-y-4"
@@ -413,71 +441,79 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             }}
           >
             <p className="text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
-              Geen tools gevonden voor deze zoek- of filtercombinatie.
+              Geen oplossingen gevonden voor deze zoek- of filtercombinatie.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={onResetFilters}
-                className="min-h-[44px] rounded-xl bg-[#0066FF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
+                className="min-h-[44px] rounded-xl bg-[#0052CC] px-4 py-2 text-sm font-semibold text-white hover:bg-[#003D99]"
               >
                 Filters herstellen
               </button>
-              <a
-                href="#contact"
-                className="inline-flex min-h-[44px] items-center rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#06B6D4]"
+              <button
+                type="button"
+                onClick={() => onRequestMicroApp()}
+                className="inline-flex min-h-[44px] items-center rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)]"
                 style={{
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--ink-primary)',
                 }}
               >
-                Tool-idee aanvragen
-              </a>
+                Eigen tool-idee voorstellen
+              </button>
             </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tools.map((tool) => (
+            {tools.map((tool, index) => (
               <ToolCard
                 key={tool.id}
                 tool={tool}
+                featured={tool.isLive && index === 0 && tools.length > 2}
                 onOpenDetail={onSelectTool}
               />
             ))}
 
-            {/* Dedicated CTA card for requesting a custom micro-app */}
+            {/* Dedicated CTA Bento Card */}
             <article
-              className="flex flex-col justify-between rounded-2xl border-2 border-dashed p-5 sm:p-6 transition-colors hover:border-[#0066FF]"
+              className="flex flex-col justify-between rounded-2xl border-2 border-dashed p-5 sm:p-6 transition-colors hover:border-[var(--accent-cobalt)]"
               style={{
                 backgroundColor: 'var(--bg-card)',
-                borderColor: 'rgba(6, 182, 212, 0.5)',
+                borderColor: 'var(--accent-teal-border)',
               }}
             >
               <div>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#06B6D4]/15 text-[#06B6D4] mb-4">
+                <span
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-xl mb-4"
+                  style={{ backgroundColor: 'var(--accent-teal-soft)', color: 'var(--accent-teal)' }}
+                >
                   <PlusCircle className="w-6 h-6" aria-hidden="true" />
                 </span>
-                <span className="inline-block rounded-full bg-[#0066FF]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#0066FF] mb-2">
-                  Eigen verzoek
+                <span
+                  className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold mb-2"
+                  style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
+                >
+                  Maatwerk &amp; B2B2C
                 </span>
                 <h3
                   className="font-display text-lg font-bold tracking-tight"
                   style={{ color: 'var(--ink-primary)' }}
                 >
-                  Mist u een micro-app?
+                  Eigen app of partner-uitrol?
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                  Dien een verzoek in voor een eenvoudige web- of mobiele tool voor dagelijks
-                  gebruik of maatschappelijk nut.
+                  Lanceer een eigen Privacy-by-Design micro-app of B2B2C-portaal op een apart
+                  domein zonder advertentietrackers.
                 </p>
               </div>
-              <div className="mt-5 pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="mt-5 pt-4 border-t flex flex-col gap-2" style={{ borderColor: 'var(--border-subtle)' }}>
                 <button
                   type="button"
-                  onClick={() => onRequestMicroApp()}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-2 text-sm font-semibold text-[#0B192C] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                  onClick={() => onRequestB2BPilot()}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#047857] px-4 py-2 text-sm font-semibold text-white hover:opacity-95 transition-opacity"
                 >
-                  <span>Verzoek indienen</span>
+                  <span>B2B / Partner-pilot bespreken</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
@@ -486,7 +522,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
         )}
       </div>
 
-      {/* Accessible Tool Detail Modal */}
+      {/* Accessible Detail Modal */}
       {selectedTool && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]"
@@ -506,7 +542,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold text-[#06B6D4]">
+                <span className="text-xs font-semibold" style={{ color: 'var(--accent-teal)' }}>
                   {selectedTool.domain} · {selectedTool.platform} · {selectedTool.statusLabel}
                 </span>
                 <h3
@@ -521,37 +557,46 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                 type="button"
                 onClick={() => onSelectTool(null)}
                 aria-label="Sluit detailvenster"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border hover:border-[#06B6D4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border hover:border-[var(--accent-cobalt)]"
                 style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Own website address block */}
             <div
               className="rounded-xl border p-3.5 flex items-center justify-between gap-3"
               style={{
-                backgroundColor: 'var(--bg-page)',
+                backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-subtle)',
               }}
             >
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
-                  Voorbeeldadres (dummy)
+                <span
+                  className="block text-[11px] font-bold uppercase tracking-wider"
+                  style={{ color: 'var(--ink-muted)' }}
+                >
+                  Eigen webadres
                 </span>
                 <span className="block font-mono text-sm font-semibold truncate" style={{ color: 'var(--ink-primary)' }}>
                   {selectedTool.hostLabel}
                 </span>
               </div>
-              <span className="rounded-full bg-[#06B6D4]/15 px-2.5 py-1 text-xs font-semibold text-[#06B6D4] shrink-0">
+              <span
+                className="rounded-full px-2.5 py-1 text-xs font-semibold shrink-0"
+                style={
+                  selectedTool.isLive
+                    ? { backgroundColor: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' }
+                    : { backgroundColor: 'var(--accent-teal-soft)', color: 'var(--accent-teal)' }
+                }
+              >
                 {selectedTool.statusLabel}
               </span>
             </div>
 
             <div className="space-y-3">
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--ink-secondary)' }}>
+                <h4 className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--ink-muted)' }}>
                   Het knelpunt
                 </h4>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-primary)' }}>
@@ -560,8 +605,8 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
               </div>
 
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: 'var(--ink-secondary)' }}>
-                  Zo werkt deze losse tool
+                <h4 className="text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: 'var(--ink-muted)' }}>
+                  Zo werkt deze losse applicatie
                 </h4>
                 <ul className="space-y-1.5 text-sm" style={{ color: 'var(--ink-secondary)' }}>
                   {selectedTool.howItWorks.map((step) => (
@@ -576,7 +621,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
               <div
                 className="rounded-xl border p-3 text-xs font-medium"
                 style={{
-                  backgroundColor: 'var(--bg-page)',
+                  backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--ink-secondary)',
                 }}
@@ -591,7 +636,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                   href={selectedTool.toolUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2 text-sm font-semibold text-white hover:bg-[#003D99]"
                 >
                   <span>Open {selectedTool.hostLabel}</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -602,18 +647,18 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                   onClick={() => {
                     const topic = selectedTool.title;
                     onSelectTool(null);
-                    onRequestMicroApp(`Verzoek op basis van dummy-voorbeeld "${topic}": `);
+                    onRequestB2BPilot(`Pilot-aanvraag voor "${topic}": `);
                   }}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0052CC]"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2 text-sm font-semibold text-white hover:bg-[#003D99]"
                 >
-                  <span>Vraag soortgelijke micro-app aan</span>
+                  <span>Pilot of inzet aanvragen</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => onSelectTool(null)}
-                className="min-h-[44px] rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[#06B6D4]"
+                className="min-h-[44px] rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)]"
                 style={{
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--ink-primary)',

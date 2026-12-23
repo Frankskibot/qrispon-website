@@ -6,11 +6,11 @@ export interface NavItem {
 
 export const SITE_CONFIG = {
   brandName: 'Qrispon',
-  shortTagline: 'Eenvoudige apps, direct doelgericht',
+  shortTagline: 'Privacy-by-Design Product Studio & Tool-Hub',
   tagline:
-    'Eenvoudige apps, direct doelgericht — Heldere software voor elke dag en maatschappelijk nut',
+    'Privacy-by-Design software voor zakelijke schaal, B2B2C-partners en dagelijks gebruik',
   description:
-    'Qrispon is de centrale tool-hub voor lichte, doelgerichte web- en mobiele applicaties op hun eigen websites. Voor dagelijkse regelzaken en maatschappelijk nut.',
+    'Qrispon ontwikkelt lichte, EU-conforme webapps en zakelijke platforms op eigen domeinen. 100% cookieloos, Privacy by Design en direct inzetbaar.',
   domains: {
     nl: 'https://www.qrispon.nl',
     com: 'https://www.qrispon.com',
@@ -26,15 +26,15 @@ export const SITE_CONFIG = {
   },
   storageKeys: {
     theme: 'qrispon_theme',
-    consent: 'qrispon_cookie_consent_v1',
   },
   navItems: [
-    { id: 'tools', label: 'Alle tools', href: '#tools' },
-    { id: 'zakelijk', label: 'Zakelijk & ZZP', href: '#tools' },
+    { id: 'tools', label: 'Portfolio & Tools', href: '#tools' },
+    { id: 'wat-doen-wij', label: 'Wat doen wij', href: '#wat-doen-wij' },
+    { id: 'zakelijk', label: 'Zakelijk & Partners', href: '#tools' },
     { id: 'maatschappelijk', label: 'Maatschappelijk nut', href: '#tools' },
     { id: 'dagelijks', label: 'Dagelijks leven', href: '#tools' },
-    { id: 'missie', label: 'Over Qrispon', href: '#missie' },
+    { id: 'missie', label: 'Studio & Privacy', href: '#missie' },
     { id: 'faq', label: 'Veelgestelde vragen', href: '#faq' },
-    { id: 'contact', label: 'Contact', href: '#contact' },
+    { id: 'contact', label: 'Pilot of Contact', href: '#contact' },
   ] satisfies readonly NavItem[],
 } as const;
