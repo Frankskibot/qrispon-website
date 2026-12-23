@@ -219,7 +219,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, featured, onOpenDetail }) => 
               className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-4 py-2 text-sm font-semibold text-white hover:bg-[#003D99] transition-colors"
             >
               <span>Open {tool.hostLabel}</span>
-              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -238,7 +238,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, featured, onOpenDetail }) => 
           <button
             type="button"
             onClick={() => onOpenDetail(tool)}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)] transition-colors"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2 text-center text-sm font-semibold leading-snug hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)] transition-colors"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
@@ -246,7 +246,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, featured, onOpenDetail }) => 
             }}
           >
             <span>Bekijk opzet &amp; pilotmogelijkheden</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -335,7 +335,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             >
               Doelgroep &amp; Domein
             </p>
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2" role="group" aria-label="Filter op domein">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter op domein">
               {DOMAIN_FILTERS.map((domain) => {
                 const active = domainFilter === domain;
                 return (
@@ -344,7 +344,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                     type="button"
                     aria-pressed={active}
                     onClick={() => onDomainFilterChange(domain)}
-                    className={`min-h-[44px] whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                    className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                       active ? 'bg-[#0052CC] text-white border-[#0052CC]' : 'hover:border-[var(--accent-cobalt)]'
                     }`}
                     style={
@@ -375,7 +375,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
               >
                 Platform
               </p>
-              <div className="grid grid-cols-3 sm:inline-flex gap-2" role="group" aria-label="Filter op platform">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Filter op platform">
                 {PLATFORM_FILTERS.map((platform) => {
                   const active = platformFilter === platform;
                   return (
@@ -384,7 +384,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => onPlatformFilterChange(platform)}
-                      className={`min-h-[44px] whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                      className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                         active ? 'bg-[#0E7490] text-white border-[#0E7490]' : 'hover:border-[var(--accent-cobalt)]'
                       }`}
                       style={

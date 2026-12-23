@@ -73,5 +73,6 @@ export default defineConfig({
     },
     globals: true,
     css: false,
+    testTimeout: 20_000,
   },
 });

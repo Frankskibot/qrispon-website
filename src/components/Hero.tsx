@@ -278,7 +278,7 @@ export const Hero: React.FC<HeroProps> = ({
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Asymmetric Dual-Track Split Hero */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Column: Value Proposition, Dual-Track CTAs & Master Search */}
           <div className="lg:col-span-7 space-y-5">
             <div
@@ -418,7 +418,7 @@ export const Hero: React.FC<HeroProps> = ({
                 borderColor: 'var(--border-strong)',
                 boxShadow: 'var(--shadow-card)',
               }}
-              className="specular-sheen rounded-2xl border p-5 sm:p-6 min-h-[372px] flex flex-col justify-between card-3d"
+              className="specular-sheen rounded-2xl border p-4 sm:p-5 min-h-[372px] flex flex-col justify-between card-3d"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -444,7 +444,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <div
                   role="tablist"
                   aria-label="Studio Engine voorbeelden"
-                  className="grid grid-cols-3 gap-1.5 rounded-xl p-1 border mb-4"
+                  className="flex flex-wrap gap-1 rounded-xl p-1 border mb-4"
                   style={{
                     backgroundColor: 'var(--bg-surface)',
                     borderColor: 'var(--border-subtle)',
@@ -461,7 +461,7 @@ export const Hero: React.FC<HeroProps> = ({
                         aria-controls={`studio-panel-${tab.id}`}
                         id={`studio-tab-${tab.id}`}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`min-h-[44px] rounded-lg px-2 py-1.5 text-[11px] sm:text-xs font-semibold transition-colors ${
+                        className={`flex-auto inline-flex min-h-[44px] max-w-full items-center justify-center rounded-lg px-2.5 py-2 text-center text-xs font-semibold leading-tight whitespace-nowrap transition-colors ${
                           selected ? 'bg-[#0052CC] text-white shadow-xs' : 'hover:opacity-80'
                         }`}
                         style={
@@ -520,7 +520,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
 
               <div
-                className="mt-4 pt-3.5 border-t flex items-center justify-between gap-3"
+                className="mt-4 pt-3.5 border-t flex flex-wrap items-center justify-between gap-3"
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
                 <div className="min-w-0">
@@ -528,7 +528,7 @@ export const Hero: React.FC<HeroProps> = ({
                     {currentTab.metricLabel}
                   </span>
                   <span
-                    className="block text-xs font-bold tabular-nums truncate"
+                    className="block text-xs font-bold tabular-nums leading-snug"
                     style={{ color: 'var(--ink-primary)' }}
                   >
                     {currentTab.metricValue}

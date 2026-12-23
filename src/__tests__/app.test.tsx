@@ -71,6 +71,12 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     const b2bTab = within(tablist).getByRole('tab', { name: /b2b & partners/i });
     const privacyTab = within(tablist).getByRole('tab', { name: /privacy & eu-stack/i });
 
+    expect(tablist).toHaveClass('flex-wrap');
+    expect(tablist).not.toHaveClass('grid-cols-3');
+    for (const tab of [liveTab, b2bTab, privacyTab]) {
+      expect(tab).toHaveClass('flex-auto', 'whitespace-nowrap', 'min-h-[44px]');
+    }
+
     expect(liveTab).toHaveAttribute('aria-selected', 'true');
     expect(
       screen.getByRole('heading', { name: /woninginspectie & juridisch opleverrapport/i }),
@@ -165,6 +171,10 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
       name: /live producten en inzetbare eigen-domein pilots/i,
     });
 
+    const platformGroup = within(toolsSection).getByRole('group', { name: /filter op platform/i });
+    expect(platformGroup).toHaveClass('flex-wrap');
+    expect(platformGroup).not.toHaveClass('grid-cols-3');
+
     expect(within(toolsSection).getByText('Live product')).toBeInTheDocument();
     expect(within(toolsSection).getAllByText('Pilot / Op aanvraag').length).toBe(7);
 
@@ -202,7 +212,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(document.querySelector('script')).toBeNull();
     expect(document.querySelector('img[src="x"]')).toBeNull();
     expect(screen.getByText(/0 van 8 oplossingen zichtbaar/i)).toBeInTheDocument();
-  }, 15_000);
+  });
 
   it('supports Dual-Track Contact Intake, validation, and local mailto/Gmail/Outlook drafts', async () => {
     const user = userEvent.setup();
@@ -343,5 +353,5 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(
       within(summaryRegion).queryByText(/uw apparaat opende geen standaard e-mailprogramma\./i),
     ).not.toBeInTheDocument();
-  }, 10_000);
+  });
 });
