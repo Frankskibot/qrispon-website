@@ -49,6 +49,75 @@ function readInitialPathname(): string {
   return window.location.pathname || '/';
 }
 
+interface RouteSeoMeta {
+  routePath: '/' | '/algemene-voorwaarden' | '/privacyverklaring';
+  title: string;
+  description: string;
+}
+
+function getRouteSeoMeta(normalizedPath: string): RouteSeoMeta {
+  if (normalizedPath === '/algemene-voorwaarden') {
+    return {
+      routePath: '/algemene-voorwaarden',
+      title: 'Algemene Voorwaarden — Qrispon',
+      description:
+        'Algemene voorwaarden van Qrispon (KvK 42253807, BTW-id NL005618957B22) voor zakelijke jaarcontracten, B2B2C-partners en particuliere tools op eigen domeinen.',
+    };
+  }
+  if (normalizedPath === '/privacyverklaring') {
+    return {
+      routePath: '/privacyverklaring',
+      title: 'Privacyverklaring (AVG & SOC 2) — Qrispon',
+      description:
+        'Privacyverklaring van Qrispon (KvK 42253807): 100% cookieloos, 0-storage EU-telemetrie in Ierland (eu-west-1), dataminimalisatie en directe AVG-rechten.',
+    };
+  }
+  return {
+    routePath: '/',
+    title: 'Qrispon — Privacy-by-Design Product Studio & Tool-Hub',
+    description:
+      'Qrispon ontwikkelt lichte, EU-conforme webapps en zakelijke platforms op eigen domeinen. 100% cookieloos, Privacy by Design en direct inzetbaar voor bedrijven, partners en particulieren.',
+  };
+}
+
+function upsertMetaTag(
+  attributeName: 'name' | 'property',
+  attributeValue: string,
+  content: string,
+): void {
+  if (typeof document === 'undefined' || !document.head) return;
+  let el = document.head.querySelector<HTMLMetaElement>(
+    `meta[${attributeName}="${attributeValue}"]`,
+  );
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attributeName, attributeValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function upsertLinkTag(
+  rel: string,
+  href: string,
+  hreflang?: string,
+): void {
+  if (typeof document === 'undefined' || !document.head) return;
+  const selector = hreflang
+    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+    : `link[rel="${rel}"]:not([hreflang])`;
+  let el = document.head.querySelector<HTMLLinkElement>(selector);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    if (hreflang) {
+      el.setAttribute('hreflang', hreflang);
+    }
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
 export const App: React.FC = () => {
   const [pathname, setPathname] = useState<string>(readInitialPathname);
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
@@ -114,6 +183,31 @@ export const App: React.FC = () => {
   const normalizedPath = pathname.replace(/\/+$/, '');
   const isTermsPage = normalizedPath === '/algemene-voorwaarden';
   const isPrivacyPage = normalizedPath === '/privacyverklaring';
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const seo = getRouteSeoMeta(normalizedPath);
+    const hostname =
+      typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+    const selfOrigin =
+      hostname === 'www.qrispon.com' || hostname === 'qrispon.com'
+        ? SITE_CONFIG.domains.com
+        : SITE_CONFIG.domains.nl;
+    const canonicalUrl = `${selfOrigin}${seo.routePath}`;
+    const nlUrl = `${SITE_CONFIG.domains.nl}${seo.routePath}`;
+    const comUrl = `${SITE_CONFIG.domains.com}${seo.routePath}`;
+
+    document.title = seo.title;
+    upsertMetaTag('name', 'description', seo.description);
+    upsertMetaTag('property', 'og:url', canonicalUrl);
+    upsertMetaTag('property', 'og:title', seo.title);
+    upsertMetaTag('property', 'og:description', seo.description);
+    upsertMetaTag('name', 'twitter:title', seo.title);
+    upsertMetaTag('name', 'twitter:description', seo.description);
+    upsertLinkTag('canonical', canonicalUrl);
+    upsertLinkTag('alternate', nlUrl, 'nl-NL');
+    upsertLinkTag('alternate', comUrl, 'x-default');
+  }, [normalizedPath]);
 
   useEffect(() => {
     if (isTermsPage || isPrivacyPage || !pendingHashRef.current) return;

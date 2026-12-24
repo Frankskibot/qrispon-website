@@ -1,9 +1,16 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
 const errors = [];
 const passes = [];
+
+const EXPECTED_INDEXNOW_KEY = crypto
+  .createHash('sha256')
+  .update('qrispon-indexnow-v1:qrispon-nl')
+  .digest('hex')
+  .slice(0, 32);
 
 function readText(relPath) {
   const full = path.join(root, relPath);
@@ -53,6 +60,21 @@ function checkFileNonEmpty(relPath) {
   }
 }
 
+function collectSourceFiles(dirPath) {
+  const results = [];
+  if (!fs.existsSync(dirPath)) return results;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const full = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === '__tests__' || entry.name === 'node_modules') continue;
+      results.push(...collectSourceFiles(full));
+    } else if (/\.(ts|tsx|css)$/i.test(entry.name) && !/\.test\./i.test(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
 function extractFaqQuestionsFromSource() {
   const faqSrc = readText('src/data/faq.ts');
   if (!faqSrc) return [];
@@ -66,8 +88,8 @@ checkContains('index.html', indexHtml, '<html lang="nl">', 'lang="nl"');
 checkContains('index.html', indexHtml, '<title>', '<title>');
 checkContains('index.html', indexHtml, 'name="description"', 'meta description');
 checkContains('index.html', indexHtml, 'rel="canonical" href="https://www.qrispon.nl/"', 'canonical URL');
-checkContains('index.html', indexHtml, 'hreflang="nl-NL"', 'hreflang nl-NL');
-checkContains('index.html', indexHtml, 'hreflang="x-default"', 'hreflang x-default');
+checkContains('index.html', indexHtml, 'hreflang="nl-NL" href="https://www.qrispon.nl/"', 'hreflang nl-NL -> .nl');
+checkContains('index.html', indexHtml, 'hreflang="x-default" href="https://www.qrispon.com/"', 'reciproke hreflang x-default -> .com');
 checkNotContains('index.html', indexHtml, 'hreflang="en"', 'tegenstrijdige hreflang="en"', true);
 checkContains('index.html', indexHtml, 'property="og:title"', 'Open Graph title');
 checkContains('index.html', indexHtml, 'Privacy-by-Design', 'bijgewerkte og:title (Privacy-by-Design)');
@@ -84,6 +106,43 @@ checkContains('index.html', indexHtml, 'NL005618957B22', 'BTW-id NL005618957B22'
 checkContains('index.html', indexHtml, '<noscript>', '<noscript> GEO-kernblok');
 checkContains('index.html', indexHtml, 'Wat doen wij: Privacy by Design bij Qrispon', '<noscript> Wat doen wij sectie');
 checkContains('index.html', indexHtml, '/privacyverklaring', '<noscript> link naar /privacyverklaring');
+
+// Privacy by Design: 0 externe font-CDN's, 0 ad-trackers, 0 cookies
+for (const [forbidden, label] of [
+  ['fonts.googleapis.com', 'externe Google Fonts CSS CDN'],
+  ['fonts.gstatic.com', 'externe Google Fonts static CDN'],
+  ['use.typekit.net', 'externe Typekit font CDN'],
+  ['fonts.bunny.net', 'externe Bunny Fonts CDN'],
+  ['googletagmanager', 'Google Tag Manager'],
+  ['google-analytics', 'Google Analytics'],
+  ['gtag(', 'gtag script'],
+  ['fbevents', 'Meta Pixel'],
+  ['hotjar', 'Hotjar tracker'],
+  ['clarity.ms', 'Microsoft Clarity tracker'],
+  ['document.cookie', 'cookie-toegang in index.html'],
+]) {
+  checkNotContains('index.html', indexHtml, forbidden, label, true);
+}
+
+for (const srcFile of collectSourceFiles(path.join(root, 'src'))) {
+  const rel = path.relative(root, srcFile);
+  const srcText = fs.readFileSync(srcFile, 'utf8');
+  for (const [forbidden, label] of [
+    ['fonts.googleapis.com', 'externe Google Fonts CSS CDN'],
+    ['fonts.gstatic.com', 'externe Google Fonts static CDN'],
+    ['use.typekit.net', 'externe Typekit font CDN'],
+    ['googletagmanager', 'Google Tag Manager'],
+    ['google-analytics', 'Google Analytics'],
+  ]) {
+    if (srcText.toLowerCase().includes(forbidden.toLowerCase())) {
+      errors.push(`${rel}: verboden Privacy-by-Design referentie (${label})`);
+    }
+  }
+  if (/document\.cookie\s*=/.test(srcText)) {
+    errors.push(`${rel}: verboden cookie-schrijfactie (document.cookie =)`);
+  }
+}
+passes.push('src/: 0 externe font-CDN\'s, 0 ad-trackers, 0 cookies');
 
 // Sync check: alle 5 FAQ-vragen uit src/data/faq.ts in JSON-LD FAQPage
 const faqQuestions = extractFaqQuestionsFromSource();
@@ -147,6 +206,7 @@ for (const bot of [
   'anthropic-ai',
   'GrokBot',
   'xAI-Bot',
+  'Xbot',
   'PerplexityBot',
 ]) {
   checkContains('public/robots.txt', robots, bot, `bot ${bot}`);
@@ -158,19 +218,29 @@ checkContains(
   'Sitemap verwijzing',
 );
 
-// 3. sitemap.xml
+// 3. sitemap.xml (reciproke hreflang: nl-NL -> .nl, x-default -> .com)
 const sitemap = readText('public/sitemap.xml');
 checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/', 'NL locatie');
 checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/algemene-voorwaarden', 'NL algemene-voorwaarden');
 checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/privacyverklaring', 'NL privacyverklaring');
-checkContains('public/sitemap.xml', sitemap, 'hreflang="nl-NL"', 'hreflang nl-NL');
-checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default"', 'hreflang x-default');
+checkContains('public/sitemap.xml', sitemap, 'hreflang="nl-NL" href="https://www.qrispon.nl/"', 'sitemap hreflang nl-NL -> .nl');
+checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.com/"', 'sitemap reciproke hreflang x-default -> .com');
+checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.com/algemene-voorwaarden"', 'sitemap reciproke hreflang algemene-voorwaarden');
+checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.com/privacyverklaring"', 'sitemap reciproke hreflang privacyverklaring');
 checkContains('public/sitemap.xml', sitemap, 'xhtml:link', 'xhtml:link hreflang');
 checkNotContains('public/sitemap.xml', sitemap, 'hreflang="en"', 'tegenstrijdige hreflang="en"', true);
 
-// 3b. _redirects
+// 3b. _redirects & IndexNow key file
 const redirects = readText('public/_redirects');
 checkContains('public/_redirects', redirects, '/* /index.html 200', 'SPA fallback voor /algemene-voorwaarden en /privacyverklaring');
+
+const indexNowRel = `public/${EXPECTED_INDEXNOW_KEY}.txt`;
+const indexNowContent = readText(indexNowRel);
+if (indexNowContent && indexNowContent.trim() === EXPECTED_INDEXNOW_KEY && /^[0-9a-f]{32}$/.test(indexNowContent.trim())) {
+  passes.push(`${indexNowRel}: geldig 32-hex IndexNow-sleutelbestand`);
+} else if (indexNowContent) {
+  errors.push(`${indexNowRel}: inhoud wijkt af van verwachte IndexNow-sleutel (${EXPECTED_INDEXNOW_KEY})`);
+}
 
 // 4. llms.txt & llms-full.txt
 checkFileNonEmpty('public/llms.txt');
@@ -198,8 +268,11 @@ checkContains('public/_headers', headers, 'Content-Security-Policy:', 'CSP heade
 checkContains('public/_headers', headers, "frame-ancestors 'none'", "frame-ancestors 'none'");
 checkContains('public/_headers', headers, 'X-Content-Type-Options: nosniff', 'X-Content-Type-Options');
 checkContains('public/_headers', headers, 'Referrer-Policy:', 'Referrer-Policy');
+checkContains('public/_headers', headers, '/algemene-voorwaarden/index.html', 'no-cache regel algemene-voorwaarden');
+checkContains('public/_headers', headers, '/privacyverklaring/index.html', 'no-cache regel privacyverklaring');
 checkNotContains('public/_headers', headers, 'googletagmanager', 'googletagmanager', true);
 checkNotContains('public/_headers', headers, 'google-analytics', 'google-analytics', true);
+checkNotContains('public/_headers', headers, 'fonts.googleapis.com', 'fonts.googleapis.com', true);
 
 const htaccess = readText('public/.htaccess');
 checkNotContains('public/.htaccess', htaccess, 'googletagmanager', 'googletagmanager', true);
@@ -212,13 +285,21 @@ checkFileNonEmpty('public/pwa-512x512.png');
 checkFileNonEmpty('public/apple-touch-icon.png');
 checkFileNonEmpty('public/og-image.png');
 
-// 7. Dist PWA artifacts (if dist/ exists)
+// 7. Dist PWA & prerendered route artifacts (if dist/ exists)
 const distDir = path.join(root, 'dist');
 if (fs.existsSync(distDir)) {
+  if (fs.existsSync(path.join(distDir, 'seo-geo-check.mjs'))) {
+    errors.push('dist/seo-geo-check.mjs mag niet in dist/ aanwezig zijn.');
+  } else {
+    passes.push('dist/: geen seo-geo-check.mjs gelekt in build-uitvoer');
+  }
+
   checkFileNonEmpty('dist/index.html');
   checkFileNonEmpty('dist/manifest.webmanifest');
   checkFileNonEmpty('dist/sw.js');
   checkFileNonEmpty('dist/og-image.png');
+  checkFileNonEmpty(`dist/${EXPECTED_INDEXNOW_KEY}.txt`);
+
   const distIndex = readText('dist/index.html');
   const distLlms = readText('dist/llms.txt');
   const distLlmsFull = readText('dist/llms-full.txt');
@@ -226,10 +307,43 @@ if (fs.existsSync(distDir)) {
   checkContains('dist/index.html', distIndex, 'NL005618957B22', 'BTW-id NL005618957B22');
   checkContains('dist/index.html', distIndex, '"vatID": "NL005618957B22"', 'JSON-LD vatID');
   checkContains('dist/index.html', distIndex, '"taxID": "NL005618957B22"', 'JSON-LD taxID');
+  checkContains('dist/index.html', distIndex, 'hreflang="x-default" href="https://www.qrispon.com/"', 'dist/index.html reciproke x-default -> .com');
   checkContains('dist/llms.txt', distLlms, '42253807', 'KvK-nummer 42253807');
   checkContains('dist/llms.txt', distLlms, 'NL005618957B22', 'BTW-id NL005618957B22');
   checkContains('dist/llms-full.txt', distLlmsFull, '42253807', 'KvK-nummer 42253807');
   checkContains('dist/llms-full.txt', distLlmsFull, 'NL005618957B22', 'BTW-id NL005618957B22');
+
+  for (const [relHtml, expectedPath, expectedTitleNeedle] of [
+    ['dist/algemene-voorwaarden/index.html', '/algemene-voorwaarden', 'Algemene Voorwaarden'],
+    ['dist/privacyverklaring/index.html', '/privacyverklaring', 'Privacyverklaring'],
+  ]) {
+    const routeHtml = readText(relHtml);
+    checkContains(relHtml, routeHtml, `<title>${expectedTitleNeedle}`, `route-specifieke title (${expectedTitleNeedle})`);
+    checkContains(
+      relHtml,
+      routeHtml,
+      `<link rel="canonical" href="https://www.qrispon.nl${expectedPath}" />`,
+      `self-referencing canonical (${expectedPath})`,
+    );
+    checkContains(
+      relHtml,
+      routeHtml,
+      `property="og:url" content="https://www.qrispon.nl${expectedPath}"`,
+      `og:url (${expectedPath})`,
+    );
+    checkContains(
+      relHtml,
+      routeHtml,
+      `hreflang="nl-NL" href="https://www.qrispon.nl${expectedPath}"`,
+      `hreflang nl-NL (${expectedPath})`,
+    );
+    checkContains(
+      relHtml,
+      routeHtml,
+      `hreflang="x-default" href="https://www.qrispon.com${expectedPath}"`,
+      `reciproke hreflang x-default (${expectedPath})`,
+    );
+  }
 }
 
 console.log(`SEO/GEO check: ${passes.length} geslaagd, ${errors.length} fouten.`);

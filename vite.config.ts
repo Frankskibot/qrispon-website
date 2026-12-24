@@ -66,11 +66,7 @@ export default defineConfig({
       },
     },
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        execArgv: ['--no-experimental-webstorage'],
-      },
-    },
+    execArgv: ['--no-experimental-webstorage'],
     globals: true,
     css: false,
     testTimeout: 20_000,
