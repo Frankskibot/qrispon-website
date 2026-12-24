@@ -43,7 +43,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     ).not.toBeInTheDocument();
     expect(document.querySelector('script[src*="googletagmanager"]')).toBeNull();
 
-    expect(isSafeHttpsUrl('https://schouwdossier.nl')).toBe(true);
+    expect(isSafeHttpsUrl('https://opleverbewijs.nl')).toBe(true);
     expect(isSafeHttpsUrl('javascript:alert(1)')).toBe(false);
     expect(isSafeHttpsUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
     expect(isSafeHttpsUrl('http://nabestaanden.nl')).toBe(false);
@@ -67,7 +67,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(screen.getByText(/0 cookies · 0 ad-trackers/i)).toBeInTheDocument();
 
     const tablist = screen.getByRole('tablist', { name: /studio engine voorbeelden/i });
-    const liveTab = within(tablist).getByRole('tab', { name: /schouwdossier\.nl/i });
+    const liveTab = within(tablist).getByRole('tab', { name: /opleverbewijs/i });
     const b2bTab = within(tablist).getByRole('tab', { name: /b2b & partners/i });
     const privacyTab = within(tablist).getByRole('tab', { name: /privacy & eu-stack/i });
 
@@ -180,7 +180,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
 
     const categoryGroup = screen.getByRole('group', { name: /snelle toolcategorieën/i });
     await user.click(within(categoryGroup).getByRole('button', { name: /zakelijk & partners/i }));
-    expect(within(toolsSection).getByText('SchouwDossier.nl (Woninginspectie)')).toBeInTheDocument();
+    expect(within(toolsSection).getByText('Opleverbewijs (Woninginspectie)')).toBeInTheDocument();
     expect(within(toolsSection).getByText('GACS Inventarisatie Tool')).toBeInTheDocument();
     expect(within(toolsSection).getByText('Netcongestie Hulp')).toBeInTheDocument();
     expect(within(toolsSection).queryByText('Nabestaanden App')).not.toBeInTheDocument();
@@ -235,7 +235,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     await user.type(screen.getByLabelText(/naam \*/i), 'Sanne de Vries');
     await user.type(
       screen.getByLabelText(/beschrijving of pilot-vraag \*/i),
-      'Wij willen SchouwDossier inzetten voor 450 woningen met een B2B-jaarcontract.',
+      'Wij willen Opleverbewijs inzetten voor 450 woningen met een B2B-jaarcontract.',
     );
     await user.click(screen.getByRole('button', { name: /maak direct e-mailconcept/i }));
 
@@ -270,6 +270,22 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/0 trackers · cookieloos/i)).toBeInTheDocument();
 
+    // Footer shows KvK and BTW-id
+    const footer = screen.getByRole('contentinfo');
+    expect(within(footer).getAllByText(/42253807/).length).toBeGreaterThanOrEqual(2);
+    expect(within(footer).getAllByText(/NL005618957B22/).length).toBeGreaterThanOrEqual(2);
+
+    // Footer colofon legal modal shows KvK, BTW-id and factual note without placeholder
+    await user.click(within(footer).getByRole('button', { name: /colofon & bedrijfsgegevens/i }));
+    const colofonDialog = screen.getByRole('dialog', {
+      name: /colofon & bedrijfsgegevens/i,
+    });
+    expect(within(colofonDialog).getByText(/NL005618957B22/)).toBeInTheDocument();
+    expect(
+      within(colofonDialog).queryByText(/worden vóór commerciële betaalde dienstverlening toegevoegd/i),
+    ).not.toBeInTheDocument();
+    await user.click(within(colofonDialog).getByRole('button', { name: /sluit venster/i }));
+
     // Footer cookieless legal modal
     await user.click(screen.getByRole('button', { name: /100% cookieloos & lokale opslag/i }));
     const cookiesDialog = screen.getByRole('dialog', {
@@ -282,6 +298,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     await user.click(screen.getByRole('link', { name: /privacyverklaring \(avg\)/i }));
     expect(window.location.pathname).toBe('/privacyverklaring');
     expect(screen.getByRole('heading', { name: /privacyverklaring — qrispon/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/NL005618957B22/).length).toBeGreaterThanOrEqual(1);
     await user.click(screen.getByRole('button', { name: /open menu/i }));
     const menuFromPrivacy = screen.getByRole('navigation', { name: /hoofdnavigatie/i });
     await user.click(within(menuFromPrivacy).getByRole('link', { name: /studio & privacy/i }));
@@ -295,6 +312,10 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
       screen.getByRole('heading', { name: /algemene voorwaarden — qrispon/i }),
     ).toBeInTheDocument();
     expect(screen.getAllByText(/42253807/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/NL005618957B22/).length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.queryByText(/eventuele aanvullende wettelijke gegevens worden via het colofon gepubliceerd/i),
+    ).not.toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: /terug naar qrispon overzicht/i }));
 
     // CommandPalette

@@ -13,6 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
 import { useTilt3D } from '../hooks/useTilt3D';
 import type { UseCaseDomain, UseCasePlatform } from '../data/useCases';
 
@@ -54,8 +55,8 @@ interface StudioTabItem {
 const STUDIO_TABS: StudioTabItem[] = [
   {
     id: 'live',
-    label: 'SchouwDossier.nl',
-    badge: 'Live product · schouwdossier.nl',
+    label: 'Opleverbewijs',
+    badge: 'Live product · opleverbewijs.nl',
     title: 'Woninginspectie & juridisch opleverrapport (BW 7:224)',
     summary:
       'Direct inzetbaar op smartphone, tablet en desktop. Gratis lokaal kennismaken of als EU-cloudarchief voor verhuurders en vastgoedbeheerders.',
@@ -67,8 +68,8 @@ const STUDIO_TABS: StudioTabItem[] = [
     metricLabel: 'Cloudopslag',
     metricValue: 'EU Ierland (eu-west-1)',
     actionType: 'external',
-    actionLabel: 'Open schouwdossier.nl',
-    actionHref: 'https://schouwdossier.nl',
+    actionLabel: 'Open opleverbewijs.nl',
+    actionHref: 'https://opleverbewijs.nl',
   },
   {
     id: 'b2b',
@@ -135,7 +136,7 @@ const CATEGORY_CARDS: CategoryCardConfig[] = [
   {
     id: 'cat-zakelijk',
     title: 'Zakelijk & Partners',
-    subtitle: 'SchouwDossier, GACS & net',
+    subtitle: 'Opleverbewijs, GACS & net',
     accentVar: 'var(--accent-teal)',
     softVar: 'var(--accent-teal-soft)',
     borderVar: 'var(--accent-teal-border)',
@@ -290,7 +291,9 @@ export const Hero: React.FC<HeroProps> = ({
               }}
             >
               <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
-              <span>EU Privacy-by-Design Studio · 100% Cookieloos · KvK 42253807</span>
+              <span>
+                EU Privacy-by-Design Studio · 100% Cookieloos · KvK {SITE_CONFIG.contact.kvkNumber} · BTW {SITE_CONFIG.contact.vatNumber}
+              </span>
             </div>
 
             <h1
@@ -362,7 +365,7 @@ export const Hero: React.FC<HeroProps> = ({
                   maxLength={80}
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Zoek oplossing (bijv. SchouwDossier, GACS, netcongestie, nabestaanden)..."
+                  placeholder="Zoek oplossing (bijv. Opleverbewijs, GACS, netcongestie, nabestaanden)..."
                   className="min-h-[44px] flex-1 bg-transparent px-2 text-sm focus:outline-none"
                   style={{ color: 'var(--ink-primary)' }}
                 />

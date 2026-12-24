@@ -82,8 +82,8 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
             <>
               <p>
                 <strong>Verwerkingsverantwoordelijke (AVG art. 13):</strong> {SITE_CONFIG.brandName}{' '}
-                (KvK-nummer {SITE_CONFIG.contact.kvkNumber}, {SITE_CONFIG.contact.website}),
-                bereikbaar via{' '}
+                (KvK-nummer {SITE_CONFIG.contact.kvkNumber}, BTW-id {SITE_CONFIG.contact.vatNumber},{' '}
+                {SITE_CONFIG.contact.website}), bereikbaar via{' '}
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}`}
                   className="font-semibold underline"
@@ -114,7 +114,8 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                 </h3>
                 <p>
                   Bij gratis lokale tools blijven alle gegevens uitsluitend op uw eigen apparaat.
-                  Bij betaalde cloudkluis-pakketten (zoals SchouwDossier.nl) vindt opslag
+                  Bij betaalde cloudkluis-pakketten (zoals Opleverbewijs op{' '}
+                  <code>opleverbewijs.nl</code>) vindt opslag
                   versleuteld plaats binnen de EU (Ierland, <code>eu-west-1</code>) met vaste
                   bewaartermijnen (12 maanden, of 3 / 7 jaar zakelijk archief).
                 </p>
@@ -193,6 +194,9 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
               </p>
               <p>
                 <strong>KvK-nummer:</strong> {SITE_CONFIG.contact.kvkNumber}
+              </p>
+              <p>
+                <strong>BTW-id:</strong> {SITE_CONFIG.contact.vatNumber}
               </p>
               <p>
                 <strong>Omschrijving:</strong> {SITE_CONFIG.tagline}

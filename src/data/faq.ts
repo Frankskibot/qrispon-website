@@ -9,13 +9,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'wat-is-qrispon',
     question: 'Hoe werkt de Qrispon Product Studio & Tool-Hub?',
     answer:
-      'Qrispon.nl bundelt gerichte, lichte webapplicaties die elk op hun eigen domein één duidelijke taak oplossen — zoals SchouwDossier.nl voor woninginspecties. Voor organisaties en B2B2C-partners ontwikkelen we deze oplossingen ook als schaalbare jaarlicentie of op maat ingericht domein.',
+      'Qrispon.nl bundelt gerichte, lichte webapplicaties die elk op hun eigen domein één duidelijke taak oplossen — zoals Opleverbewijs (opleverbewijs.nl) voor woninginspecties. Voor organisaties en B2B2C-partners ontwikkelen we deze oplossingen ook als schaalbare jaarlicentie of op maat ingericht domein.',
   },
   {
     id: 'voor-wie-is-qrispon',
     question: 'Voor wie zijn de oplossingen van Qrispon bedoeld?',
     answer:
-      'Voor zowel zakelijke gebruikers en B2B2C-partners (vastgoedbeheerders, inspecteurs, installateurs, gemeenten en branchepartners voor o.a. SchouwDossier.nl, GACS en Netcongestie) als particulieren voor dagelijkse regelzaken en maatschappelijk nut (zoals GPK Navigatie, Nabestaanden App, BatterijCheck NL en EVLaadcheck).',
+      'Voor zowel zakelijke gebruikers en B2B2C-partners (vastgoedbeheerders, inspecteurs, installateurs, gemeenten en branchepartners voor o.a. Opleverbewijs, GACS en Netcongestie) als particulieren voor dagelijkse regelzaken en maatschappelijk nut (zoals GPK Navigatie, Nabestaanden App, BatterijCheck NL en EVLaadcheck).',
   },
   {
     id: 'hoe-gaat-qrispon-om-met-privacy',
@@ -40,7 +40,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const QRISPON_SUMMARY_FACTS = [
   {
     label: 'Merk & Opzet',
-    value: 'Qrispon (KvK 42253807) — EU Privacy-by-Design Product Studio & centrale hub voor doelgerichte webapps.',
+    value: 'Qrispon (KvK 42253807 · BTW-id NL005618957B22) — EU Privacy-by-Design Product Studio & centrale hub voor doelgerichte webapps.',
   },
   {
     label: 'Dual-Track Doelgroep',
@@ -52,6 +52,6 @@ export const QRISPON_SUMMARY_FACTS = [
   },
   {
     label: 'Domeinen',
-    value: 'www.qrispon.nl (NL-studio & hub), www.qrispon.com (internationaal) en live product schouwdossier.nl.',
+    value: 'www.qrispon.nl (NL-studio & hub), www.qrispon.com (internationaal) en live product opleverbewijs.nl (alias opleverbewijs.online).',
   },
 ];

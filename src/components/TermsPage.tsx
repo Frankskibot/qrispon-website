@@ -73,13 +73,14 @@ export const TermsPage: React.FC<TermsPageProps> = ({
             {SITE_CONFIG.domains.com}) en de daaraan gekoppelde afzonderlijke Qrispon-tools op hun
             eigen websites (waaronder{' '}
             <a
-              href="https://schouwdossier.nl/"
+              href="https://opleverbewijs.nl/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[var(--accent-cobalt)] underline"
             >
-              SchouwDossier.nl
-            </a>
+              Opleverbewijs
+            </a>{' '}
+            (via opleverbewijs.nl en opleverbewijs.online)
             ), voor zowel particuliere gebruikers (Consumenten) als zakelijke gebruikers (zzp’ers,
             inspecteurs, vastgoedbeheerders, installateurs, adviseurs en organisaties).
           </p>
@@ -99,8 +100,9 @@ export const TermsPage: React.FC<TermsPageProps> = ({
             </h2>
             <p>
               <strong>1.1 Ondernemer (Qrispon):</strong> {SITE_CONFIG.brandName}, ingeschreven bij
-              de Kamer van Koophandel onder nummer {SITE_CONFIG.contact.kvkNumber} (
-              {SITE_CONFIG.contact.country}), bereikbaar via{' '}
+              de Kamer van Koophandel onder nummer {SITE_CONFIG.contact.kvkNumber} en
+              BTW-identificatienummer {SITE_CONFIG.contact.vatNumber} ({SITE_CONFIG.contact.country}
+              ), bereikbaar via{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
                 className="font-semibold text-[var(--accent-cobalt)] underline"
@@ -109,9 +111,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               </a>{' '}
               en actief via {SITE_CONFIG.domains.nl}, {SITE_CONFIG.domains.com} en de daaraan
               gekoppelde afzonderlijke tool-websites, waaronder{' '}
-              <span className="font-mono text-xs">schouwdossier.nl</span> (gezamenlijk hierna:{' '}
-              <strong>Qrispon</strong>). Eventuele aanvullende wettelijke gegevens worden via het
-              Colofon gepubliceerd.
+              <span className="font-mono text-xs">opleverbewijs.nl</span> (en{' '}
+              <span className="font-mono text-xs">opleverbewijs.online</span>) (gezamenlijk hierna:{' '}
+              <strong>Qrispon</strong>). Aanvullende bedrijfsgegevens zijn tevens opgenomen in het
+              Colofon.
             </p>
             <p>
               <strong>1.2 Consument:</strong> iedere natuurlijke persoon die bij het gebruik van de
@@ -182,7 +185,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               EV-laadcapaciteit, NEN-normeringen of netcongestie-vraagstukken) door een daartoe
               bevoegde en gecertificeerde deskundige, voordat op basis daarvan beslissingen worden
               genomen, offertes worden uitgebracht, vergunningen of aansluitingen worden aangevraagd
-              of werkzaamheden worden uitgevoerd. Voor woninginspectietools (zoals SchouwDossier.nl)
+              of werkzaamheden worden uitgevoerd. Voor woninginspectietools (zoals Opleverbewijs)
               geldt dat de gebruiker zelf verantwoordelijk is voor de juiste feitelijke opname,
               toelichting en ondertekening door partijen.
             </p>
@@ -244,7 +247,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               </strong>{' '}
               Qrispon is gerechtigd om tarieven voor doorlopende abonnementen en aanvullende
               bewaartermijn- of archiefmodules (waaronder abonnementen en 3- of 7-jaars
-              archiefuitbreidingen binnen SchouwDossier.nl) éénmaal per kalenderjaar per{' '}
+              archiefuitbreidingen binnen Opleverbewijs) éénmaal per kalenderjaar per{' '}
               <strong>1 januari</strong> te indexeren op basis van de meest recente
               jaarmutatie van de{' '}
               <strong>CBS Consumentenprijsindex (CPI, reeks alle huishoudens)</strong> zoals
@@ -526,9 +529,9 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                 Privacyverklaring
               </a>{' '}
               van toepassing. Waar gratis basisfuncties en lokale tools uitsluitend client-side in de
-              browser werken (zoals gratis kennismakingsdossiers in SchouwDossier.nl), worden geen
+              browser werken (zoals gratis kennismakingsdossiers in Opleverbewijs), worden geen
               dossiers of persoonsgegevens naar servers verzonden. Bij betaalde cloudfunctionaliteit
-              (zoals het EU-cloudarchief van SchouwDossier.nl) vindt opslag plaats binnen de
+              (zoals het EU-cloudarchief van Opleverbewijs) vindt opslag plaats binnen de
               Europese Economische Ruimte (EU-regio Ierland, eu-west-1) met dataminimalisatie (waaronder
               automatische verwijdering van EXIF-/GPS-metadata uit foto’s), strikte toegangscontrole
               en vaste bewaartermijnen (12 maanden standaard, of 3 respectievelijk 7 jaar bij

@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({
               {SITE_CONFIG.tagline}
             </p>
             <p className="text-xs" style={{ color: 'var(--ink-muted)' }}>
-              {SITE_CONFIG.domains.nl} · {SITE_CONFIG.domains.com} · KvK {SITE_CONFIG.contact.kvkNumber}
+              {SITE_CONFIG.domains.nl} · {SITE_CONFIG.domains.com} · KvK {SITE_CONFIG.contact.kvkNumber} · BTW-id {SITE_CONFIG.contact.vatNumber}
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export const Footer: React.FC<FooterProps> = ({
           className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs"
           style={{ color: 'var(--ink-muted)' }}
         >
-          <p>© {year} {SITE_CONFIG.brandName} · KvK {SITE_CONFIG.contact.kvkNumber}. {SITE_CONFIG.shortTagline}.</p>
+          <p>© {year} {SITE_CONFIG.brandName} · KvK {SITE_CONFIG.contact.kvkNumber} · BTW-id {SITE_CONFIG.contact.vatNumber}. {SITE_CONFIG.shortTagline}.</p>
           <p>100% cookieloos · 0 advertentietrackers · EU Privacy by Design</p>
         </div>
       </div>

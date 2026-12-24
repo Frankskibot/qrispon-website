@@ -33,12 +33,12 @@ export type UseCaseItem = QrisponTool;
 export const USE_CASES: QrisponTool[] = [
   {
     id: 'nederlandse-woninginspectie',
-    title: 'SchouwDossier.nl (Woninginspectie)',
+    title: 'Opleverbewijs (Woninginspectie)',
     domain: 'Zakelijk & ZZP',
     platform: 'Mobiel & PWA',
     iconName: 'home',
-    toolUrl: 'https://schouwdossier.nl',
-    hostLabel: 'schouwdossier.nl',
+    toolUrl: 'https://opleverbewijs.nl',
+    hostLabel: 'opleverbewijs.nl',
     isLive: true,
     statusLabel: 'Live product',
     commercialModel: 'Gratis lokaal · € 4,95 los · B2B-jaarcontracten',

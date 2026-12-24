@@ -19,10 +19,11 @@ export const SITE_CONFIG = {
   contact: {
     email: 'contact@qrispon.nl',
     kvkNumber: '42253807',
+    vatNumber: 'NL005618957B22',
     website: 'https://www.qrispon.nl',
     country: 'Nederland',
     colofonNote:
-      'Qrispon is ingeschreven bij de Kamer van Koophandel onder nummer 42253807. Eventuele aanvullende wettelijke gegevens worden vóór commerciële betaalde dienstverlening toegevoegd.',
+      'Qrispon is een Nederlandse eenmanszaak geregistreerd bij de Kamer van Koophandel en de Nederlandse Belastingdienst.',
   },
   storageKeys: {
     theme: 'qrispon_theme',

@@ -79,6 +79,8 @@ checkContains('index.html', indexHtml, '"WebSite"', 'JSON-LD WebSite');
 checkContains('index.html', indexHtml, '"SoftwareApplication"', 'JSON-LD SoftwareApplication');
 checkContains('index.html', indexHtml, '"FAQPage"', 'JSON-LD FAQPage');
 checkContains('index.html', indexHtml, 'href="https://www.qrispon.nl/llms.txt"', 'LLMs context link');
+checkContains('index.html', indexHtml, '42253807', 'KvK-nummer 42253807');
+checkContains('index.html', indexHtml, 'NL005618957B22', 'BTW-id NL005618957B22');
 checkContains('index.html', indexHtml, '<noscript>', '<noscript> GEO-kernblok');
 checkContains('index.html', indexHtml, 'Wat doen wij: Privacy by Design bij Qrispon', '<noscript> Wat doen wij sectie');
 checkContains('index.html', indexHtml, '/privacyverklaring', '<noscript> link naar /privacyverklaring');
@@ -97,6 +99,12 @@ if (!jsonLdMatch) {
   try {
     const parsed = JSON.parse(jsonLdMatch[1]);
     const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [];
+    const orgNode = graph.find((node) => node['@type'] === 'Organization');
+    if (orgNode?.vatID === 'NL005618957B22' && orgNode?.taxID === 'NL005618957B22') {
+      passes.push('index.html JSON-LD Organization: vatID en taxID NL005618957B22 aanwezig');
+    } else {
+      errors.push('index.html JSON-LD Organization: vatID en/of taxID NL005618957B22 ontbreekt');
+    }
     const faqNode = graph.find((node) => node['@type'] === 'FAQPage');
     const faqEntities = Array.isArray(faqNode?.mainEntity) ? faqNode.mainEntity : [];
     if (faqEntities.length !== 5) {
@@ -175,6 +183,7 @@ for (const [fileLabel, content] of [
   ['public/llms-full.txt', llmsFullTxt],
 ]) {
   checkContains(fileLabel, content, '42253807', 'KvK-nummer 42253807');
+  checkContains(fileLabel, content, 'NL005618957B22', 'BTW-id NL005618957B22');
   checkContains(fileLabel, content, 'Privacy by Design', 'Privacy by Design propositie');
   checkContains(fileLabel, content, 'Wat doen wij', 'Wat doen wij sectie');
   checkContains(fileLabel, content, '/privacyverklaring', '/privacyverklaring link');
@@ -210,6 +219,17 @@ if (fs.existsSync(distDir)) {
   checkFileNonEmpty('dist/manifest.webmanifest');
   checkFileNonEmpty('dist/sw.js');
   checkFileNonEmpty('dist/og-image.png');
+  const distIndex = readText('dist/index.html');
+  const distLlms = readText('dist/llms.txt');
+  const distLlmsFull = readText('dist/llms-full.txt');
+  checkContains('dist/index.html', distIndex, '42253807', 'KvK-nummer 42253807');
+  checkContains('dist/index.html', distIndex, 'NL005618957B22', 'BTW-id NL005618957B22');
+  checkContains('dist/index.html', distIndex, '"vatID": "NL005618957B22"', 'JSON-LD vatID');
+  checkContains('dist/index.html', distIndex, '"taxID": "NL005618957B22"', 'JSON-LD taxID');
+  checkContains('dist/llms.txt', distLlms, '42253807', 'KvK-nummer 42253807');
+  checkContains('dist/llms.txt', distLlms, 'NL005618957B22', 'BTW-id NL005618957B22');
+  checkContains('dist/llms-full.txt', distLlmsFull, '42253807', 'KvK-nummer 42253807');
+  checkContains('dist/llms-full.txt', distLlmsFull, 'NL005618957B22', 'BTW-id NL005618957B22');
 }
 
 console.log(`SEO/GEO check: ${passes.length} geslaagd, ${errors.length} fouten.`);

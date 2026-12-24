@@ -72,13 +72,14 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             Deze privacyverklaring is van toepassing op de centrale tool-hub ({SITE_CONFIG.domains.nl} /{' '}
             {SITE_CONFIG.domains.com}) én alle daaraan gekoppelde webapplicaties, waaronder{' '}
             <a
-              href="https://schouwdossier.nl/"
+              href="https://opleverbewijs.nl/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[var(--accent-cobalt)] underline"
             >
-              SchouwDossier.nl
-            </a>
+              Opleverbewijs
+            </a>{' '}
+            (opleverbewijs.nl en opleverbewijs.online)
             , voor zowel particulieren als zakelijke gebruikers.
           </p>
         </header>
@@ -97,9 +98,10 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             </h2>
             <p>
               <strong>{SITE_CONFIG.brandName}</strong>, ingeschreven bij de Kamer van Koophandel
-              onder nummer {SITE_CONFIG.contact.kvkNumber} ({SITE_CONFIG.contact.country}), is
-              verwerkingsverantwoordelijke voor het gebruik van de websites en betaalde
-              cloudfunctionaliteit. Vragen of AVG-verzoeken kunnen worden gericht aan{' '}
+              onder nummer {SITE_CONFIG.contact.kvkNumber} en BTW-id {SITE_CONFIG.contact.vatNumber}{' '}
+              ({SITE_CONFIG.contact.country}), is verwerkingsverantwoordelijke voor het gebruik van
+              de websites en betaalde cloudfunctionaliteit. Vragen of AVG-verzoeken kunnen worden
+              gericht aan{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
                 className="font-semibold text-[var(--accent-cobalt)] underline"
@@ -130,7 +132,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 uitsluitend lokaal in uw browser.
               </li>
               <li>
-                <strong>Gratis modus in apps zoals SchouwDossier.nl:</strong> bij gebruik van het
+                <strong>Gratis modus in apps zoals Opleverbewijs:</strong> bij gebruik van het
                 gratis basispakket (€ 0) blijven alle ingevulde gegevens, kamernotities, foto’s en
                 handtekeningen uitsluitend lokaal op het eigen apparaat (<code>IndexedDB</code> /{' '}
                 <code>localStorage</code>). Er worden geen inspectiedossiers naar een server
@@ -150,7 +152,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             </h2>
             <p>
               Wanneer je kiest voor een betaald pakket, losse inspectie of zakelijk abonnement (zoals
-              bij <strong>SchouwDossier.nl</strong>), verwerken wij uitsluitend wat nodig is voor:
+              bij <strong>Opleverbewijs</strong>), verwerken wij uitsluitend wat nodig is voor:
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
@@ -236,7 +238,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             </p>
             <ul className="list-disc pl-5 space-y-1">
               <li>
-                <strong>Inzage en dataportabiliteit:</strong> in SchouwDossier.nl exporteer je jouw
+                <strong>Inzage en dataportabiliteit:</strong> in Opleverbewijs exporteer je jouw
                 volledige dossier-, profiel- en auditgegevens direct als JSON/PDF.
               </li>
               <li>
