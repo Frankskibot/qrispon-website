@@ -12,7 +12,6 @@ function getArgValue(prefix) {
 const outDir = path.resolve(root, getArgValue('--dir=') || 'dist');
 const selfOrigin = (getArgValue('--origin=') || 'https://www.qrispon.nl').replace(/\/+$/, '');
 const nlOrigin = 'https://www.qrispon.nl';
-const comOrigin = 'https://www.qrispon.com';
 
 const indexPath = path.join(outDir, 'index.html');
 if (!fs.existsSync(indexPath)) {
@@ -49,7 +48,6 @@ function applyHeadMeta(baseHtml, routeMeta) {
   const routeSuffix = routeMeta.routePath;
   const canonicalUrl = `${selfOrigin}${routeSuffix}`;
   const nlUrl = `${nlOrigin}${routeSuffix}`;
-  const comUrl = `${comOrigin}${routeSuffix}`;
 
   let html = baseHtml;
   html = replaceOrThrow(
@@ -79,7 +77,7 @@ function applyHeadMeta(baseHtml, routeMeta) {
   html = replaceOrThrow(
     html,
     /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/i,
-    `<link rel="alternate" hreflang="x-default" href="${escapeAttr(comUrl)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${escapeAttr(nlUrl)}" />`,
     'hreflang x-default',
   );
   html = replaceOrThrow(
@@ -202,6 +200,93 @@ for (const route of SUB_ROUTES) {
   fs.writeFileSync(path.join(routeDir, 'index.html'), html, 'utf8');
 }
 
+const notFoundHtml = `<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none';"
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <title>Pagina niet gevonden (404) — Qrispon</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: light; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #F8FAFC;
+        color: #0F172A;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.6;
+      }
+      main {
+        width: 100%;
+        max-width: 620px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      }
+      .badge {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #0052CC;
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      h1 { margin: 16px 0 8px; font-size: 28px; line-height: 1.2; }
+      p { margin: 0 0 20px; color: #475569; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .btn-primary { background: #0052CC; color: #FFFFFF; }
+      .btn-secondary { background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1; }
+      footer { border-top: 1px solid #E2E8F0; padding-top: 16px; font-size: 14px; color: #64748B; }
+      footer a { color: #0052CC; text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">Foutcode 404</span>
+      <h1>Pagina niet gevonden</h1>
+      <p>
+        De opgevraagde pagina op qrispon.nl bestaat niet of is verplaatst. Ga terug naar het overzicht van Qrispon.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Naar Qrispon overzicht</a>
+        <a class="btn btn-secondary" href="https://opleverbewijs.nl/">Bekijk Opleverbewijs</a>
+      </div>
+      <footer>
+        Qrispon · KvK 42253807 · BTW-id NL005618957B22 ·
+        <a href="/algemene-voorwaarden">Algemene voorwaarden</a> ·
+        <a href="/privacyverklaring">Privacyverklaring</a>
+      </footer>
+    </main>
+  </body>
+</html>
+`;
+
+fs.writeFileSync(path.join(outDir, '404.html'), notFoundHtml, 'utf8');
+
 console.log(
-  `Prerender gereed (${selfOrigin}): root + ${SUB_ROUTES.map((r) => `${r.dirName}/index.html`).join(', ')}`,
+  `Prerender gereed (${selfOrigin}): root + ${SUB_ROUTES.map((r) => `${r.dirName}/index.html`).join(', ')}, 404.html`,
 );

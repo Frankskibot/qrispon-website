@@ -52,5 +52,38 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+# DuckDuckGo (Search & DuckAssist)
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+# Apple (Safari / Spotlight / Apple Intelligence)
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Yandex (IndexNow partner)
+User-agent: Yandex
+Allow: /
+
+# You.com, Amazon & Mistral AI
+User-agent: YouBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
 Sitemap: https://www.qrispon.nl/sitemap.xml
 # LLMs context: https://www.qrispon.nl/llms.txt
+# Full LLMs context: https://www.qrispon.nl/llms-full.txt

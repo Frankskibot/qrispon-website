@@ -187,26 +187,18 @@ export const App: React.FC = () => {
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const seo = getRouteSeoMeta(normalizedPath);
-    const hostname =
-      typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
-    const selfOrigin =
-      hostname === 'www.qrispon.com' || hostname === 'qrispon.com'
-        ? SITE_CONFIG.domains.com
-        : SITE_CONFIG.domains.nl;
-    const canonicalUrl = `${selfOrigin}${seo.routePath}`;
     const nlUrl = `${SITE_CONFIG.domains.nl}${seo.routePath}`;
-    const comUrl = `${SITE_CONFIG.domains.com}${seo.routePath}`;
 
     document.title = seo.title;
     upsertMetaTag('name', 'description', seo.description);
-    upsertMetaTag('property', 'og:url', canonicalUrl);
+    upsertMetaTag('property', 'og:url', nlUrl);
     upsertMetaTag('property', 'og:title', seo.title);
     upsertMetaTag('property', 'og:description', seo.description);
     upsertMetaTag('name', 'twitter:title', seo.title);
     upsertMetaTag('name', 'twitter:description', seo.description);
-    upsertLinkTag('canonical', canonicalUrl);
+    upsertLinkTag('canonical', nlUrl);
     upsertLinkTag('alternate', nlUrl, 'nl-NL');
-    upsertLinkTag('alternate', comUrl, 'x-default');
+    upsertLinkTag('alternate', nlUrl, 'x-default');
   }, [normalizedPath]);
 
   useEffect(() => {

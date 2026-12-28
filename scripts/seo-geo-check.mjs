@@ -89,7 +89,8 @@ checkContains('index.html', indexHtml, '<title>', '<title>');
 checkContains('index.html', indexHtml, 'name="description"', 'meta description');
 checkContains('index.html', indexHtml, 'rel="canonical" href="https://www.qrispon.nl/"', 'canonical URL');
 checkContains('index.html', indexHtml, 'hreflang="nl-NL" href="https://www.qrispon.nl/"', 'hreflang nl-NL -> .nl');
-checkContains('index.html', indexHtml, 'hreflang="x-default" href="https://www.qrispon.com/"', 'reciproke hreflang x-default -> .com');
+checkContains('index.html', indexHtml, 'hreflang="x-default" href="https://www.qrispon.nl/"', 'hreflang x-default -> .nl');
+checkNotContains('index.html', indexHtml, 'hreflang="x-default" href="https://www.qrispon.com"', 'verouderde x-default -> .com', true);
 checkNotContains('index.html', indexHtml, 'hreflang="en"', 'tegenstrijdige hreflang="en"', true);
 checkContains('index.html', indexHtml, 'property="og:title"', 'Open Graph title');
 checkContains('index.html', indexHtml, 'Privacy-by-Design', 'bijgewerkte og:title (Privacy-by-Design)');
@@ -224,10 +225,11 @@ checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/', 'NL loca
 checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/algemene-voorwaarden', 'NL algemene-voorwaarden');
 checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/privacyverklaring', 'NL privacyverklaring');
 checkContains('public/sitemap.xml', sitemap, 'hreflang="nl-NL" href="https://www.qrispon.nl/"', 'sitemap hreflang nl-NL -> .nl');
-checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.com/"', 'sitemap reciproke hreflang x-default -> .com');
-checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.com/algemene-voorwaarden"', 'sitemap reciproke hreflang algemene-voorwaarden');
-checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.com/privacyverklaring"', 'sitemap reciproke hreflang privacyverklaring');
+checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.nl/"', 'sitemap hreflang x-default -> .nl');
+checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.nl/algemene-voorwaarden"', 'sitemap hreflang algemene-voorwaarden');
+checkContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.nl/privacyverklaring"', 'sitemap hreflang privacyverklaring');
 checkContains('public/sitemap.xml', sitemap, 'xhtml:link', 'xhtml:link hreflang');
+checkNotContains('public/sitemap.xml', sitemap, 'hreflang="x-default" href="https://www.qrispon.com', 'verouderde x-default -> .com', true);
 checkNotContains('public/sitemap.xml', sitemap, 'hreflang="en"', 'tegenstrijdige hreflang="en"', true);
 
 // 3b. _redirects & IndexNow key file
@@ -295,6 +297,7 @@ if (fs.existsSync(distDir)) {
   }
 
   checkFileNonEmpty('dist/index.html');
+  checkFileNonEmpty('dist/404.html');
   checkFileNonEmpty('dist/manifest.webmanifest');
   checkFileNonEmpty('dist/sw.js');
   checkFileNonEmpty('dist/og-image.png');
@@ -307,7 +310,8 @@ if (fs.existsSync(distDir)) {
   checkContains('dist/index.html', distIndex, 'NL005618957B22', 'BTW-id NL005618957B22');
   checkContains('dist/index.html', distIndex, '"vatID": "NL005618957B22"', 'JSON-LD vatID');
   checkContains('dist/index.html', distIndex, '"taxID": "NL005618957B22"', 'JSON-LD taxID');
-  checkContains('dist/index.html', distIndex, 'hreflang="x-default" href="https://www.qrispon.com/"', 'dist/index.html reciproke x-default -> .com');
+  checkContains('dist/index.html', distIndex, 'hreflang="x-default" href="https://www.qrispon.nl/"', 'dist/index.html x-default -> .nl');
+  checkNotContains('dist/index.html', distIndex, 'hreflang="x-default" href="https://www.qrispon.com', 'dist/index.html verouderde x-default -> .com', true);
   checkContains('dist/llms.txt', distLlms, '42253807', 'KvK-nummer 42253807');
   checkContains('dist/llms.txt', distLlms, 'NL005618957B22', 'BTW-id NL005618957B22');
   checkContains('dist/llms-full.txt', distLlmsFull, '42253807', 'KvK-nummer 42253807');
@@ -340,8 +344,8 @@ if (fs.existsSync(distDir)) {
     checkContains(
       relHtml,
       routeHtml,
-      `hreflang="x-default" href="https://www.qrispon.com${expectedPath}"`,
-      `reciproke hreflang x-default (${expectedPath})`,
+      `hreflang="x-default" href="https://www.qrispon.nl${expectedPath}"`,
+      `hreflang x-default -> .nl (${expectedPath})`,
     );
   }
 }

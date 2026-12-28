@@ -86,7 +86,9 @@ export function initQrisponAnalytics(): void {
   initialized = true;
 
   const startedAt = Date.now();
-  sendVisitEvent('pageview', 0);
+  window.setTimeout(() => {
+    sendVisitEvent('pageview', 0);
+  }, 0);
 
   let durationSent = false;
   document.addEventListener('visibilitychange', () => {
