@@ -3,6 +3,7 @@ import {
   Activity,
   ArrowRight,
   BatteryCharging,
+  Briefcase,
   Building2,
   Car,
   ExternalLink,
@@ -56,6 +57,7 @@ const PLATFORM_FILTERS: Array<'Alle' | UseCasePlatform> = [
 
 const TOOL_ICON_MAP: Record<ToolIconName, React.ComponentType<{ className?: string }>> = {
   'battery-charging': BatteryCharging,
+  briefcase: Briefcase,
   'map-pin': MapPin,
   car: Car,
   activity: Activity,
@@ -118,8 +120,8 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, featured, onOpenDetail }) => 
       } specular-sheen group relative overflow-hidden flex flex-col justify-between rounded-2xl border p-5 sm:p-6 transition-colors hover:border-[var(--accent-cobalt)] card-3d`}
     >
       <div>
-        <div className="flex items-start justify-between gap-3 mb-4">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-2.5 mb-4">
+          <div className="flex items-center gap-2.5 shrink-0">
             <span
               className="inline-flex h-12 w-12 items-center justify-center rounded-xl shrink-0"
               style={{ backgroundColor: domainStyle.softVar, color: domainStyle.colorVar }}
@@ -129,14 +131,14 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, featured, onOpenDetail }) => 
 
             {tool.isLive && (
               <span
-                className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-bold"
                 style={{
                   backgroundColor: 'var(--accent-emerald-soft)',
                   borderColor: 'var(--accent-emerald-border)',
                   color: 'var(--accent-emerald)',
                 }}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981] shrink-0" aria-hidden="true" />
                 <span>{tool.statusLabel}</span>
               </span>
             )}
@@ -144,22 +146,22 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, featured, onOpenDetail }) => 
 
           <div className="flex flex-wrap items-center justify-end gap-1.5">
             <span
-              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+              className="inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
               style={{ backgroundColor: domainStyle.softVar, color: domainStyle.colorVar }}
             >
               {tool.domain}
             </span>
             <span
-              className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-medium"
               style={{
                 borderColor: 'var(--border-subtle)',
                 color: 'var(--ink-secondary)',
               }}
             >
               {tool.platform === 'Web' ? (
-                <Globe className="w-3 h-3" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />
+                <Globe className="w-3 h-3 shrink-0" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />
               ) : (
-                <Smartphone className="w-3 h-3" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />
+                <Smartphone className="w-3 h-3 shrink-0" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />
               )}
               <span>{tool.platform}</span>
             </span>
@@ -207,7 +209,9 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, featured, onOpenDetail }) => 
       </div>
 
       <div
-        className="mt-5 pt-4 border-t flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+        className={`mt-5 pt-4 border-t flex flex-col ${
+          featured ? 'sm:flex-row sm:items-center' : ''
+        } items-stretch gap-2`}
         style={{ borderColor: 'var(--border-subtle)' }}
       >
         {canOpenDirectly ? (
@@ -216,15 +220,15 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, featured, onOpenDetail }) => 
               href={tool.toolUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-4 py-2 text-sm font-semibold text-white hover:bg-[#003D99] transition-colors"
+              className="inline-flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-4 py-2 text-center text-sm font-semibold text-white hover:bg-[#003D99] transition-colors"
             >
-              <span>Open {tool.hostLabel}</span>
+              <span className="truncate">Open {tool.hostLabel}</span>
               <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
             <button
               type="button"
               onClick={() => onOpenDetail(tool)}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)]"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border px-4 py-2 text-sm font-semibold hover:border-[var(--accent-cobalt)]"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-subtle)',
@@ -470,48 +474,55 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
               <ToolCard
                 key={tool.id}
                 tool={tool}
-                featured={tool.isLive && index === 0 && tools.length > 2}
+                featured={
+                  tool.isLive &&
+                  index === 0 &&
+                  tools.filter((t) => t.isLive).length === 1 &&
+                  tools.length > 2
+                }
                 onOpenDetail={onSelectTool}
               />
             ))}
 
             {/* Dedicated CTA Bento Card */}
             <article
-              className="flex flex-col justify-between rounded-2xl border-2 border-dashed p-5 sm:p-6 transition-colors hover:border-[var(--accent-cobalt)]"
+              className="lg:col-span-3 flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-6 rounded-2xl border-2 border-dashed p-5 sm:p-6 transition-colors hover:border-[var(--accent-cobalt)]"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--accent-teal-border)',
               }}
             >
-              <div>
+              <div className="flex flex-col lg:flex-row lg:items-center lg:gap-5 min-w-0">
                 <span
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-xl mb-4"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-xl mb-4 lg:mb-0 shrink-0"
                   style={{ backgroundColor: 'var(--accent-teal-soft)', color: 'var(--accent-teal)' }}
                 >
                   <PlusCircle className="w-6 h-6" aria-hidden="true" />
                 </span>
-                <span
-                  className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold mb-2"
-                  style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
-                >
-                  Maatwerk &amp; B2B2C
-                </span>
-                <h3
-                  className="font-display text-lg font-bold tracking-tight"
-                  style={{ color: 'var(--ink-primary)' }}
-                >
-                  Eigen app of partner-uitrol?
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                  Lanceer een eigen Privacy-by-Design micro-app of B2B2C-portaal op een apart
-                  domein zonder advertentietrackers.
-                </p>
+                <div className="min-w-0">
+                  <span
+                    className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold mb-2"
+                    style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
+                  >
+                    Maatwerk &amp; B2B2C
+                  </span>
+                  <h3
+                    className="font-display text-lg font-bold tracking-tight"
+                    style={{ color: 'var(--ink-primary)' }}
+                  >
+                    Eigen app of partner-uitrol?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                    Lanceer een eigen Privacy-by-Design micro-app of B2B2C-portaal op een apart
+                    domein zonder advertentietrackers.
+                  </p>
+                </div>
               </div>
-              <div className="mt-5 pt-4 border-t flex flex-col gap-2" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="mt-5 pt-4 border-t lg:mt-0 lg:pt-0 lg:border-t-0 lg:shrink-0 flex flex-col gap-2" style={{ borderColor: 'var(--border-subtle)' }}>
                 <button
                   type="button"
                   onClick={() => onRequestB2BPilot()}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#047857] px-4 py-2 text-sm font-semibold text-white hover:opacity-95 transition-opacity"
+                  className="inline-flex min-h-[44px] w-full lg:w-auto items-center justify-center gap-2 rounded-xl bg-[#047857] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition-opacity"
                 >
                   <span>B2B / Partner-pilot bespreken</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

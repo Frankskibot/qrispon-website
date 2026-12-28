@@ -34,8 +34,8 @@ jobs:
       - name: Build website
         run: npm run build
 
-      - name: Add SPA 404 fallback
-        run: cp dist/index.html dist/404.html
+      - name: Verify SEO/GEO and security checks
+        run: npm run seo:check
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

@@ -9,13 +9,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'wat-is-qrispon',
     question: 'Hoe werkt de Qrispon Product Studio & Tool-Hub?',
     answer:
-      'Qrispon.nl bundelt gerichte, lichte webapplicaties die elk op hun eigen domein één duidelijke taak oplossen — zoals Opleverbewijs (opleverbewijs.nl) voor woninginspecties. Voor organisaties en B2B2C-partners ontwikkelen we deze oplossingen ook als schaalbare jaarlicentie of op maat ingericht domein.',
+      'Qrispon.nl bundelt gerichte, lichte webapplicaties die elk op hun eigen domein één duidelijke taak oplossen — zoals Opleverbewijs (opleverbewijs.nl) voor woninginspecties en Sollicitatiedossier.nl (sollicitatiedossier.nl) voor 100% lokale sollicitatie-, UWV- en Tweede Spoor-dossiers. Voor organisaties en B2B2C-partners ontwikkelen we deze oplossingen ook als schaalbare jaarlicentie of op maat ingericht domein.',
   },
   {
     id: 'voor-wie-is-qrispon',
     question: 'Voor wie zijn de oplossingen van Qrispon bedoeld?',
     answer:
-      'Voor zowel zakelijke gebruikers en B2B2C-partners (vastgoedbeheerders, inspecteurs, installateurs, gemeenten en branchepartners voor o.a. Opleverbewijs, GACS en Netcongestie) als particulieren voor dagelijkse regelzaken en maatschappelijk nut (zoals GPK Navigatie, Nabestaanden App, BatterijCheck NL en EVLaadcheck).',
+      'Voor zowel zakelijke gebruikers en B2B2C-partners (vastgoedbeheerders, inspecteurs, installateurs, loopbaancoaches, gemeenten en branchepartners voor o.a. Opleverbewijs, Sollicitatiedossier.nl, GACS en Netcongestie) als particulieren voor dagelijkse regelzaken en maatschappelijk nut (zoals Sollicitatiedossier.nl, GPK Navigatie, Nabestaanden App, BatterijCheck NL en EVLaadcheck).',
   },
   {
     id: 'hoe-gaat-qrispon-om-met-privacy',
@@ -52,6 +52,6 @@ export const QRISPON_SUMMARY_FACTS = [
   },
   {
     label: 'Domeinen',
-    value: 'www.qrispon.nl (NL-studio & hub), www.qrispon.com (internationaal) en live product opleverbewijs.nl (alias opleverbewijs.online).',
+    value: 'www.qrispon.nl (NL-studio & hub; domeinalias www.qrispon.com) en live producten opleverbewijs.nl en sollicitatiedossier.nl.',
   },
 ];

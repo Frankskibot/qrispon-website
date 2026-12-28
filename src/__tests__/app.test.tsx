@@ -44,6 +44,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(document.querySelector('script[src*="googletagmanager"]')).toBeNull();
 
     expect(isSafeHttpsUrl('https://opleverbewijs.nl')).toBe(true);
+    expect(isSafeHttpsUrl('https://sollicitatiedossier.nl')).toBe(true);
     expect(isSafeHttpsUrl('javascript:alert(1)')).toBe(false);
     expect(isSafeHttpsUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
     expect(isSafeHttpsUrl('http://nabestaanden.nl')).toBe(false);
@@ -68,12 +69,13 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
 
     const tablist = screen.getByRole('tablist', { name: /studio engine voorbeelden/i });
     const liveTab = within(tablist).getByRole('tab', { name: /opleverbewijs/i });
+    const dossierTab = within(tablist).getByRole('tab', { name: /sollicitatiedossier/i });
     const b2bTab = within(tablist).getByRole('tab', { name: /b2b & partners/i });
     const privacyTab = within(tablist).getByRole('tab', { name: /privacy & eu-stack/i });
 
     expect(tablist).toHaveClass('flex-wrap');
     expect(tablist).not.toHaveClass('grid-cols-3');
-    for (const tab of [liveTab, b2bTab, privacyTab]) {
+    for (const tab of [liveTab, dossierTab, b2bTab, privacyTab]) {
       expect(tab).toHaveClass('flex-auto', 'whitespace-nowrap', 'min-h-[44px]');
     }
 
@@ -81,6 +83,17 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(
       screen.getByRole('heading', { name: /woninginspectie & juridisch opleverrapport/i }),
     ).toBeInTheDocument();
+
+    await user.click(dossierTab);
+    expect(dossierTab).toHaveAttribute('aria-selected', 'true');
+    expect(
+      screen.getByRole('heading', { name: /privacy-first sollicitatie-, uwv- & tweede spoor-dossier/i }),
+    ).toBeInTheDocument();
+    const heroSection = document.getElementById('hero')!;
+    const dossierLink = within(heroSection).getByRole('link', { name: /open sollicitatiedossier\.nl/i });
+    expect(dossierLink).toHaveAttribute('href', 'https://sollicitatiedossier.nl');
+    expect(dossierLink).toHaveAttribute('target', '_blank');
+    expect(dossierLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     await user.click(b2bTab);
     expect(b2bTab).toHaveAttribute('aria-selected', 'true');
@@ -175,7 +188,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(platformGroup).toHaveClass('flex-wrap');
     expect(platformGroup).not.toHaveClass('grid-cols-3');
 
-    expect(within(toolsSection).getByText('Live product')).toBeInTheDocument();
+    expect(within(toolsSection).getAllByText('Live product').length).toBe(2);
     expect(within(toolsSection).getAllByText('Pilot / Op aanvraag').length).toBe(7);
 
     const categoryGroup = screen.getByRole('group', { name: /snelle toolcategorieën/i });
@@ -191,12 +204,23 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(within(toolsSection).getByText('2dehands Auto Koopadvies')).toBeInTheDocument();
 
     await user.click(within(categoryGroup).getByRole('button', { name: /maatschappelijk nut/i }));
+    expect(within(toolsSection).getByText('Sollicitatiedossier.nl')).toBeInTheDocument();
     expect(within(toolsSection).getByText('GPK Navigatie')).toBeInTheDocument();
     expect(within(toolsSection).getByText('Nabestaanden App')).toBeInTheDocument();
 
+    const specButtons = within(toolsSection).getAllByRole('button', { name: /specificaties/i });
+    await user.click(specButtons[0]);
+    const liveDialog = screen.getByRole('dialog', { name: 'Sollicitatiedossier.nl' });
+    expect(within(liveDialog).getByText('sollicitatiedossier.nl')).toBeInTheDocument();
+    const modalLiveLink = within(liveDialog).getByRole('link', { name: /open sollicitatiedossier\.nl/i });
+    expect(modalLiveLink).toHaveAttribute('href', 'https://sollicitatiedossier.nl');
+    expect(modalLiveLink).toHaveAttribute('target', '_blank');
+    expect(modalLiveLink).toHaveAttribute('rel', 'noopener noreferrer');
+    await user.click(within(liveDialog).getByRole('button', { name: /sluit detailvenster/i }));
+
     await user.click(within(categoryGroup).getByRole('button', { name: /alle oplossingen/i }));
     await user.type(heroSearch, 'Nabestaanden');
-    expect(screen.getByText(/1 van 8 oplossingen zichtbaar · 1 live product/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 van 9 oplossingen zichtbaar · 2 live producten/i)).toBeInTheDocument();
 
     await user.click(
       within(toolsSection).getByRole('button', { name: /bekijk opzet & pilotmogelijkheden/i }),
@@ -211,7 +235,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     await user.type(heroSearch, xssPayload);
     expect(document.querySelector('script')).toBeNull();
     expect(document.querySelector('img[src="x"]')).toBeNull();
-    expect(screen.getByText(/0 van 8 oplossingen zichtbaar/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 van 9 oplossingen zichtbaar/i)).toBeInTheDocument();
   });
 
   it('supports Dual-Track Contact Intake, validation, and local mailto/Gmail/Outlook drafts', async () => {
@@ -299,6 +323,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(window.location.pathname).toBe('/privacyverklaring');
     expect(screen.getByRole('heading', { name: /privacyverklaring — qrispon/i })).toBeInTheDocument();
     expect(screen.getAllByText(/NL005618957B22/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Sollicitatiedossier\.nl/i).length).toBeGreaterThanOrEqual(1);
     await user.click(screen.getByRole('button', { name: /open menu/i }));
     const menuFromPrivacy = screen.getByRole('navigation', { name: /hoofdnavigatie/i });
     await user.click(within(menuFromPrivacy).getByRole('link', { name: /studio & privacy/i }));
@@ -313,6 +338,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText(/42253807/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/NL005618957B22/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Sollicitatiedossier\.nl/i).length).toBeGreaterThanOrEqual(1);
     expect(
       screen.queryByText(/eventuele aanvullende wettelijke gegevens worden via het colofon gepubliceerd/i),
     ).not.toBeInTheDocument();

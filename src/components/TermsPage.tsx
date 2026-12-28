@@ -59,7 +59,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
         >
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent-cobalt)' }}>
             <Scale className="w-4 h-4" aria-hidden="true" />
-            <span>Juridische voorwaarden · Versie 1.1 · Laatst bijgewerkt: 22 december 2026</span>
+            <span>Juridische voorwaarden · Versie 1.2 · Laatst bijgewerkt: 28 december 2026</span>
           </div>
           <h1
             id="terms-heading"
@@ -80,9 +80,16 @@ export const TermsPage: React.FC<TermsPageProps> = ({
             >
               Opleverbewijs
             </a>{' '}
-            (via opleverbewijs.nl en opleverbewijs.online)
-            ), voor zowel particuliere gebruikers (Consumenten) als zakelijke gebruikers (zzp’ers,
-            inspecteurs, vastgoedbeheerders, installateurs, adviseurs en organisaties).
+            (via opleverbewijs.nl en opleverbewijs.online) en{' '}
+            <a
+              href="https://sollicitatiedossier.nl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--accent-cobalt)] underline"
+            >
+              Sollicitatiedossier.nl
+            </a>{' '}
+            (sollicitatiedossier.nl)), voor zowel particuliere gebruikers (Consumenten) als zakelijke gebruikers (zzp’ers, inspecteurs, vastgoedbeheerders, installateurs, loopbaancoaches, adviseurs en organisaties).
           </p>
         </header>
 
@@ -112,7 +119,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               en actief via {SITE_CONFIG.domains.nl}, {SITE_CONFIG.domains.com} en de daaraan
               gekoppelde afzonderlijke tool-websites, waaronder{' '}
               <span className="font-mono text-xs">opleverbewijs.nl</span> (en{' '}
-              <span className="font-mono text-xs">opleverbewijs.online</span>) (gezamenlijk hierna:{' '}
+              <span className="font-mono text-xs">opleverbewijs.online</span>) en{' '}
+              <span className="font-mono text-xs">sollicitatiedossier.nl</span> (gezamenlijk hierna:{' '}
               <strong>Qrispon</strong>). Aanvullende bedrijfsgegevens zijn tevens opgenomen in het
               Colofon.
             </p>
@@ -182,12 +190,15 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               nameten en verifiëren van uitkomsten, berekeningen, wettelijke of technische normen en
               inspecties en dossiers (zoals onder meer woninginspecties en opleverrapporten onder
               BW 7:224 of de Wet goed verhuurderschap, EP-online/EPBD/GACS-beoordelingen,
-              EV-laadcapaciteit, NEN-normeringen of netcongestie-vraagstukken) door een daartoe
-              bevoegde en gecertificeerde deskundige, voordat op basis daarvan beslissingen worden
-              genomen, offertes worden uitgebracht, vergunningen of aansluitingen worden aangevraagd
-              of werkzaamheden worden uitgevoerd. Voor woninginspectietools (zoals Opleverbewijs)
-              geldt dat de gebruiker zelf verantwoordelijk is voor de juiste feitelijke opname,
-              toelichting en ondertekening door partijen.
+              EV-laadcapaciteit, NEN-normeringen, UWV-/Tweede Spoor-overzichten, 2026
+              bruto-netto-indicaties, BW Boek 7 contractcontroles of netcongestie-vraagstukken) door
+              een daartoe bevoegde en gecertificeerde deskundige, voordat op basis daarvan
+              beslissingen worden genomen, offertes worden uitgebracht, vergunningen of
+              aansluitingen worden aangevraagd of werkzaamheden worden uitgevoerd. Voor
+              woninginspectietools (zoals Opleverbewijs) geldt dat de gebruiker zelf
+              verantwoordelijk is voor de juiste feitelijke opname, toelichting en ondertekening
+              door partijen; voor sollicitatie- en coachtools (zoals Sollicitatiedossier.nl) geldt
+              dat geen medische of bijzondere persoonsgegevens (art. 9 AVG) worden opgeslagen.
             </p>
           </article>
 
@@ -247,7 +258,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               </strong>{' '}
               Qrispon is gerechtigd om tarieven voor doorlopende abonnementen en aanvullende
               bewaartermijn- of archiefmodules (waaronder abonnementen en 3- of 7-jaars
-              archiefuitbreidingen binnen Opleverbewijs) éénmaal per kalenderjaar per{' '}
+              archiefuitbreidingen binnen Opleverbewijs en Zakelijk / Coach-abonnementen binnen
+              Sollicitatiedossier.nl) éénmaal per kalenderjaar per{' '}
               <strong>1 januari</strong> te indexeren op basis van de meest recente
               jaarmutatie van de{' '}
               <strong>CBS Consumentenprijsindex (CPI, reeks alle huishoudens)</strong> zoals
@@ -529,8 +541,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                 Privacyverklaring
               </a>{' '}
               van toepassing. Waar gratis basisfuncties en lokale tools uitsluitend client-side in de
-              browser werken (zoals gratis kennismakingsdossiers in Opleverbewijs), worden geen
-              dossiers of persoonsgegevens naar servers verzonden. Bij betaalde cloudfunctionaliteit
+              browser werken (zoals gratis kennismakingsdossiers in Opleverbewijs en alle
+              sollicitatie- en coachdossiers binnen Sollicitatiedossier.nl, ondersteund door
+              zero-PII offline licentiesleutels), worden geen dossiers of persoonsgegevens naar
+              servers verzonden. Bij betaalde cloudfunctionaliteit
               (zoals het EU-cloudarchief van Opleverbewijs) vindt opslag plaats binnen de
               Europese Economische Ruimte (EU-regio Ierland, eu-west-1) met dataminimalisatie (waaronder
               automatische verwijdering van EXIF-/GPS-metadata uit foto’s), strikte toegangscontrole

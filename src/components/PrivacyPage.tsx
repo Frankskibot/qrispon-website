@@ -59,7 +59,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
         >
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent-cobalt)' }}>
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-            <span>AVG (GDPR) &amp; SOC 2 · Versie 1.2 · Laatst bijgewerkt: 28 december 2026</span>
+            <span>AVG (GDPR) &amp; SOC 2 · Versie 1.3 · Laatst bijgewerkt: 28 december 2026</span>
           </div>
           <h1
             id="privacy-heading"
@@ -79,8 +79,16 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             >
               Opleverbewijs
             </a>{' '}
-            (opleverbewijs.nl en opleverbewijs.online)
-            , voor zowel particulieren als zakelijke gebruikers.
+            (opleverbewijs.nl en opleverbewijs.online) en{' '}
+            <a
+              href="https://sollicitatiedossier.nl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--accent-cobalt)] underline"
+            >
+              Sollicitatiedossier.nl
+            </a>{' '}
+            (sollicitatiedossier.nl), voor zowel particulieren als zakelijke gebruikers.
           </p>
         </header>
 
@@ -139,9 +147,21 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 verstuurd of in de cloud opgeslagen.
               </li>
               <li>
-                <strong>Geen advertentie-trackers &amp; geen BSN:</strong> wij plaatsen geen
-                advertentieprofielen of cross-site trackers en vragen nooit om een BSN of
-                identiteitsbewijs.
+                <strong>100% lokaal gebruik in Sollicitatiedossier.nl:</strong> alle sollicitaties,
+                vacatureteksten, lokale cv-uittreksels, STAR-verhalen, bijlagen en coach-werkruimtes
+                blijven uitsluitend op uw eigen apparaat (<code>IndexedDB</code> /{' '}
+                <code>localStorage</code>), zonder account, zonder centrale database en zonder
+                trackingcookies. Opvolgherinneringen (&gt; 7 dagen) draaien volledig deterministisch
+                (0% cloud-AI). Optionele € 0 open-data verrijkingen —{' '}
+                <code>api.pdok.nl</code> (uitsluitend woonplaatsnaam),{' '}
+                <code>opendata.cbs.nl</code> (sectorcodes), en klik-only{' '}
+                <code>Wikipedia</code> of publieke ATS-vacaturelinks zonder sollicitant-PII — zijn
+                in de app met één schakelaar uit te zetten.
+              </li>
+              <li>
+                <strong>Geen advertentie-trackers, geen medische gegevens &amp; geen BSN:</strong>{' '}
+                wij plaatsen geen advertentieprofielen of cross-site trackers en vragen nooit om een
+                BSN, identiteitsbewijs of bijzondere/medische persoonsgegevens (Art. 9 AVG).
               </li>
             </ul>
           </article>
@@ -177,6 +197,18 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 bankgegevens op. Eventuele jaarlijkse CPI-prijsindexaties op abonnementen zijn
                 geregeld in artikel 3.6 van onze Algemene Voorwaarden.
               </li>
+              <li>
+                <strong>Offline licentiesleutels (Sollicitatiedossier.nl):</strong> kiest u
+                optioneel via Stripe voor <em>Persoonlijk</em> (€ 14 eenmalig incl. btw) of{' '}
+                <em>Zakelijk / Coach</em> (€ 19/mnd of € 190/jaar excl. btw), dan wordt uitsluitend
+                tijdens het ophalen van de licentie kortstondig één strikt noodzakelijke,
+                cryptografisch ondertekende <code>HttpOnly; SameSite=Lax; Secure</code>{' '}
+                sessie-bindingscookie (<code>sd_cs_bind</code>, max. 1 uur op{' '}
+                <code>/api/stripe/claim-license</code>, direct gewist via <code>Max-Age=0</code>)
+                gebruikt om een zero-PII ECDSA P-256 <code>SM1</code>-licentiesleutel uit te
+                geven. Delen tussen cliënt en coach gebeurt zonder centrale database via
+                AES-256-GCM versleutelde <code>.sdossier</code>-bestanden.
+              </li>
             </ul>
           </article>
 
@@ -211,9 +243,9 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                     <td className="py-2">TLS/HTTPS · Strikte CSP &amp; HSTS beveiligingsheaders</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>PDOK &amp; RVO EP-online</td>
-                    <td className="py-2 pr-3">Openbare adres-, kadaster- &amp; energielabeldata</td>
-                    <td className="py-2">Alleen postcode/huisnummer (geen persoonsnaam)</td>
+                    <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>PDOK, RVO EP-online, CBS StatLine &amp; klik-only Wikipedia / ATS-feeds</td>
+                    <td className="py-2 pr-3">Openbare adres-, kadaster-, energielabel-, arbeidsmarkt- &amp; vacaturedata</td>
+                    <td className="py-2">Alleen postcode/huisnummer (Opleverbewijs) of generieke plaatsnaam/SBI-code/publieke vacature-URL (Sollicitatiedossier.nl, met opt-out; 0% sollicitant-PII)</td>
                   </tr>
                 </tbody>
               </table>
@@ -238,13 +270,14 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             </p>
             <ul className="list-disc pl-5 space-y-1">
               <li>
-                <strong>Inzage en dataportabiliteit:</strong> in Opleverbewijs exporteer je jouw
-                volledige dossier-, profiel- en auditgegevens direct als JSON/PDF.
+                <strong>Inzage en dataportabiliteit:</strong> in Opleverbewijs en
+                Sollicitatiedossier.nl exporteert u uw volledige dossier-, profiel- en
+                auditgegevens direct als JSON/PDF (100% gratis AVG art. 20-export).
               </li>
               <li>
-                <strong>Correctie &amp; verwijdering (AVG art. 17):</strong> via de app wis je met
-                één actie lokale browsergegevens óf je volledige cloudaccount inclusief opgeslagen
-                foto’s en dossiers.
+                <strong>Correctie &amp; verwijdering (AVG art. 17):</strong> via de app wist u met
+                één actie (<em>Wis data</em>) lokale browsergegevens óf — bij betaalde cloudopslag
+                — uw volledige cloudaccount inclusief opgeslagen foto’s en dossiers.
               </li>
               <li>
                 <strong>Klachtrecht:</strong> je hebt het recht een klacht in te dienen bij de
@@ -287,7 +320,8 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
               <strong>Instagram</strong>, <strong>TikTok</strong>,{' '}
               <strong>YouTube</strong> en <strong>Snapchat</strong>. Op{' '}
               <code>www.qrispon.nl</code>, <code>www.qrispon.com</code> en onze
-              productapps zoals <code>opleverbewijs.nl</code> laden wij géén
+              productapps zoals <code>opleverbewijs.nl</code> en{' '}
+              <code>sollicitatiedossier.nl</code> laden wij géén
               socialmedia-pixels, tracking-scripts of ingesloten feeds. Pas als
               u zelf via een uitgaande link een extern platform bezoekt, geldt
               het privacybeleid van dat platform. Wij verwerken geen

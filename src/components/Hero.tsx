@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { useTilt3D } from '../hooks/useTilt3D';
+import { isSafeHttpsUrl } from '../lib/validation';
 import type { UseCaseDomain, UseCasePlatform } from '../data/useCases';
 
 export interface HeroCategorySelection {
@@ -36,7 +37,7 @@ export interface HeroProps {
   onExploreTools: () => void;
 }
 
-type StudioTabId = 'live' | 'b2b' | 'privacy';
+type StudioTabId = 'live' | 'sollicitatiedossier' | 'b2b' | 'privacy';
 
 interface StudioTabItem {
   id: StudioTabId;
@@ -70,6 +71,24 @@ const STUDIO_TABS: StudioTabItem[] = [
     actionType: 'external',
     actionLabel: 'Open opleverbewijs.nl',
     actionHref: 'https://opleverbewijs.nl',
+  },
+  {
+    id: 'sollicitatiedossier',
+    label: 'Sollicitatiedossier',
+    badge: 'Live product · sollicitatiedossier.nl',
+    title: 'Privacy-first sollicitatie-, UWV- & Tweede Spoor-dossier',
+    summary:
+      '100% lokale offline PWA in 6 talen (incl. AR-RTL) en WCAG 2.2 AA/AAA toegankelijkheid. Voor sollicitanten én loopbaancoaches — zonder account of centrale database.',
+    bullets: [
+      'UWV 4-weken teller, >7-dagen reminder (0% AI) & A4 Tweede Spoor PDF',
+      '2026 bruto-netto aanbodvergelijker, BW Boek 7 & opt-out PDOK/CBS-data',
+      'Gratis basis (€ 0), Persoonlijk (€ 14 eenmalig) of Coach (€ 19/mnd excl. btw)',
+    ],
+    metricLabel: 'Opslag & Privacy',
+    metricValue: '100% lokaal · 0% cloud-AI',
+    actionType: 'external',
+    actionLabel: 'Open sollicitatiedossier.nl',
+    actionHref: 'https://sollicitatiedossier.nl',
   },
   {
     id: 'b2b',
@@ -148,7 +167,7 @@ const CATEGORY_CARDS: CategoryCardConfig[] = [
   {
     id: 'cat-maatschappelijk',
     title: 'Maatschappelijk nut',
-    subtitle: 'GPK Navigatie & Nabestaanden',
+    subtitle: 'Sollicitatiedossier, GPK & Nabestaanden',
     accentVar: 'var(--accent-emerald)',
     softVar: 'var(--accent-emerald-soft)',
     borderVar: 'var(--accent-emerald-border)',
@@ -365,7 +384,7 @@ export const Hero: React.FC<HeroProps> = ({
                   maxLength={80}
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Zoek oplossing (bijv. Opleverbewijs, GACS, netcongestie, nabestaanden)..."
+                  placeholder="Zoek oplossing (bijv. Opleverbewijs, Sollicitatiedossier, GACS, netcongestie)..."
                   className="min-h-[44px] flex-1 bg-transparent px-2 text-sm focus:outline-none"
                   style={{ color: 'var(--ink-primary)' }}
                 />
@@ -404,8 +423,8 @@ export const Hero: React.FC<HeroProps> = ({
                 className="mt-2 text-xs font-medium tabular-nums"
                 style={{ color: 'var(--ink-muted)' }}
               >
-                {matchingCount} van {totalCount} oplossingen zichtbaar · {liveCount} live product
-                direct te openen
+                {matchingCount} van {totalCount} oplossingen zichtbaar · {liveCount}{' '}
+                {liveCount === 1 ? 'live product' : 'live producten'} direct te openen
               </p>
             </div>
           </div>
@@ -538,7 +557,9 @@ export const Hero: React.FC<HeroProps> = ({
                   </span>
                 </div>
 
-                {currentTab.actionType === 'external' && currentTab.actionHref ? (
+                {currentTab.actionType === 'external' &&
+                currentTab.actionHref &&
+                isSafeHttpsUrl(currentTab.actionHref) ? (
                   <a
                     href={currentTab.actionHref}
                     target="_blank"

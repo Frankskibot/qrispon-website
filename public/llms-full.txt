@@ -4,7 +4,7 @@
 **Qrispon** (*"Qrispon — Privacy-by-Design Product Studio & Tool-Hub"*, KvK-nummer: **42253807**, BTW-id: **NL005618957B22**) is een Nederlandse productstudio en centrale tool-hub die lichte, EU-conforme webapplicaties ontwikkelt op eigen domeinen. De studio bedient zowel zakelijke organisaties en B2B2C-distributiepartners (via hoog-ticket B2B-jaarcontracten en eigen-domein uitrol) als particulieren (dagelijks gebruik en maatschappelijk nut). In plaats van zware portals vol menu's, cookie-walls en advertentietrackers levert Qrispon gerichte software zonder ruis.
 
 ## English Summary
-**Qrispon** (KvK: **42253807**, VAT ID: **NL005618957B22**, Netherlands) is an EU Privacy-by-Design Product Studio & Tool-Hub building lightweight, compliant web applications on dedicated domains for both organizations (B2B annual contracts, B2B2C partner rollouts) and consumers. Flagship live product **Opleverbewijs** (`https://opleverbewijs.nl/`) digitizes Dutch residential property inspections (BW 7:224) with offline-first PWA support, PDOK/EP-online lookups, EXIF/GPS stripping, and SHA-256 sealing. Qrispon websites are 100% cookie-free, use self-hosted fonts, run zero third-party ad trackers, and operate EU-only telemetry and cloud infrastructure in Ireland (`eu-west-1`).
+**Qrispon** (KvK: **42253807**, VAT ID: **NL005618957B22**, Netherlands) is an EU Privacy-by-Design Product Studio & Tool-Hub building lightweight, compliant web applications on dedicated domains for both organizations (B2B annual contracts, B2B2C partner rollouts) and consumers. Flagship live products **Opleverbewijs** (`https://opleverbewijs.nl/`) — digitizing Dutch residential property inspections (BW 7:224) with offline-first PWA support, PDOK/EP-online lookups, EXIF/GPS stripping, and SHA-256 sealing — and **Sollicitatiedossier.nl** (`https://sollicitatiedossier.nl/`) — a 100% local, 6-language (including Arabic RTL) job search, UWV 4-week tracking, 2026 salary comparison, and Poortwachter Tweede Spoor PWA with zero cloud-AI or tracking — lead the portfolio. Qrispon websites are 100% cookie-free, use self-hosted fonts, run zero third-party ad trackers, and operate EU-only telemetry and cloud infrastructure in Ireland (`eu-west-1`).
 
 ## Domeinen & Juridische Pagina's
 - **Nederlands (primair / canonical)**: https://www.qrispon.nl/ (`nl-NL`, domeinalias: `www.qrispon.com`)
@@ -33,35 +33,40 @@ Wij geloven dat krachtige software niet ten koste hoeft te gaan van de privacy v
 - Eventuele anonieme bezoekmeting verloopt via een lichte first-party 0-storage beacon (`credentials: 'omit'`) naar Qrispon's eigen EU-database in **Ierland (`eu-west-1`)** met een kortstondig in-memory token per paginalading — zonder IP-opslag, zonder cookies en zonder URL-queryparameters.
 - Zelf-gehoste lettertypes (`@fontsource`) voorkomen IP-lekkage naar externe font-CDN's; strikte CSP-headers blokkeren externe trackingbronnen.
 
-## Portfolio: Live product & Pilot-concepten op eigen domeinen
+## Portfolio: Live producten & Pilot-concepten op eigen domeinen
 
-### Live product
+### Live producten (2)
 1. **Opleverbewijs (Woninginspectie)** (`https://opleverbewijs.nl/`)
    - Doelgroep: Zakelijk & ZZP (vastgoedbeheerders, verhuurders, inspecteurs) en particulieren.
    - Commercieel model: Gratis lokaal (€ 0) · € 4,95 losse inspectie (iDEAL | Wero) · B2B-jaarcontracten.
    - Functies: Begin-, voor- en eindinspecties onder BW 7:224 & Wet goed verhuurderschap, automatische PDOK kadaster- en RVO EP-online energielabel-lookup, offline-first PWA, foto-annotatie, automatische EXIF-/GPS-stripping, SHA-256 verzegeling en A4 PDF-opleverrapport.
    - Privacy: Gratis modus blijft 100% lokaal op het apparaat; betaald archief draait EU-only in Ierland (`eu-west-1`).
+2. **Sollicitatiedossier.nl** (`https://sollicitatiedossier.nl/`)
+   - Doelgroep: Maatschappelijk nut · Sollicitanten (B2C) en loopbaancoaches / Tweede Spoor-begeleiders (B2B/ZZP).
+   - Commercieel model: Gratis Basis (€ 0, tot 10 actieve sollicitaties) · Persoonlijk (€ 14 eenmalig incl. btw) · Zakelijk / Coach (€ 19/mnd of € 190/jaar excl. btw, tot 50 lokale cliëntmappen & Coach-Cockpit).
+   - Functies: 6 talen incl. Marokkaans Arabisch (RTL), WCAG 2.2 AA/AAA & lokale Web Speech voorleesstem (`Alt+A`), UWV 4-weken/vaste periode ritmeteller + 6 extra activiteitstypes + 6-maands Passend Werk, deterministische `> 7`-dagen opvolgreminder (0% AI) met 1-klik `mailto:` & `.ics`, 2026 Box 1 bruto-netto aanbodvergelijker (`€ 0,25/km`, `€ 2,45/dag`) + BW Boek 7 contractcheck, lokale ESCO CV-match & STAR-verhalenbank, A4 UWV & Tweede Spoor Poortwachter PDF (zonder Art. 9 medische gegevens), opt-out € 0 PDOK/CBS/klik-only Wikipedia & ATS-feeds, gratis JSON-export (AVG Art. 20) en AES-256-GCM versleutelde `.sdossier`-overdracht.
+   - Privacy: 100% lokale opslag (IndexedDB v2 / localStorage), geen account, geen centrale serverdatabase, geen trackingcookies en 0% cloud-AI; optionele Stripe-licenties gebruiken een kortstondige strikt noodzakelijke `sd_cs_bind`-cookie bij het claimen om een zero-PII ECDSA P-256 `SM1`-licentiesleutel uit te geven.
 
 ### Pilot / Op aanvraag (7 concepten voor B2B, B2B2C-partners & consumenten)
-2. **GACS Inventarisatie Tool** (`https://gacstool.nl/`) — *Zakelijk & ZZP · Mobiel & PWA*
+3. **GACS Inventarisatie Tool** (`https://gacstool.nl/`) — *Zakelijk & ZZP · Mobiel & PWA*
    - Interactieve GACS- en EPBD-inventarisatieapp voor gebouwenbeheerders, installateurs en adviseurs met portefeuilledossiers, foto's, energielabeldata en geannoteerde plattegronden.
    - Commercieel model: B2B-jaarcontract · Partner-uitrol.
-3. **Netcongestie Hulp** (`https://netcongestiehulp.nl/`) — *Zakelijk & ZZP · Web*
+4. **Netcongestie Hulp** (`https://netcongestiehulp.nl/`) — *Zakelijk & ZZP · Web*
    - Inzicht in netcongestie, gecontracteerd vermogen, kwartierpieken en haalbare vervolgstappen (energiebeheer, fasering, batterijopslag) per aansluiting.
    - Commercieel model: B2B multi-EAN licentie · Energieadviseurs.
-4. **GPK Navigatie** (`https://gpknavigatie.nl/`) — *Maatschappelijk nut · Mobiel & PWA*
+5. **GPK Navigatie** (`https://gpknavigatie.nl/`) — *Maatschappelijk nut · Mobiel & PWA*
    - Real-time parkeer- en navigatiehulp, gemeentelijke voorwaarden en kentekenregistratie tegen scanauto's voor houders van een Gehandicaptenparkeerkaart (GPK).
    - Commercieel model: Gemeenten & B2B2C · Gratis basisdeel.
-5. **Nabestaanden App** (`https://nabestaanden.nl/`) — *Maatschappelijk nut · Web*
+6. **Nabestaanden App** (`https://nabestaanden.nl/`) — *Maatschappelijk nut · Web*
    - Rustige, stapsgewijze begeleiding in helder Nederlands bij praktische regelzaken na een overlijden, ingedeeld per tijdfase en zonder accountdwang.
    - Commercieel model: B2B2C-uitvaartpartners · Rustige B2C.
-6. **BatterijCheck NL** (`https://batterijcheck.nl/`) — *Dagelijks leven · Web*
+7. **BatterijCheck NL** (`https://batterijcheck.nl/`) — *Dagelijks leven · Web*
    - Thuisbatterij & Terugleverkosten Calculator voor huishoudens met zonnepanelen — onafhankelijk en zonder verkooptrechter of leadverkoop.
    - Commercieel model: Consumententool · B2B2C energiepartners.
-7. **EVLaadcheck** (`https://evlaadcheck.nl/`) — *Dagelijks leven · Web*
+8. **EVLaadcheck** (`https://evlaadcheck.nl/`) — *Dagelijks leven · Web*
    - Occasion EV batterij- en laadsnelheidcheck (1-fase vs. 3-fase AC en DC-snelladen) plus SoH-beoordelingschecklist bij bezichtiging.
    - Commercieel model: Consumententool · Lease & occasion-partners.
-8. **2dehands Auto Koopadvies** (`https://autokoopcheck.nl/`) — *Dagelijks leven · Web*
+9. **2dehands Auto Koopadvies** (`https://autokoopcheck.nl/`) — *Dagelijks leven · Web*
    - Model-specifieke beslis- en onderhandelingshulp voor particulieren bij aankoop van een tweedehands auto.
    - Commercieel model: Gratis basisdeel · Eenmalige unlock.
 

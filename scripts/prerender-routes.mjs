@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -125,7 +126,7 @@ function applyHeadMeta(baseHtml, routeMeta) {
 
 const rootHtmlRaw = fs.readFileSync(indexPath, 'utf8');
 
-// Zorg dat root index.html altijd zelfverwijzende canonical + reciproke hreflang (nl-NL -> .nl, x-default -> .com) heeft
+// Zorg dat root index.html altijd zelfverwijzende canonical + reciproke hreflang (nl-NL + x-default -> .nl) heeft
 const normalizedRootHtml = applyHeadMeta(rootHtmlRaw, {
   routePath: '/',
   title: 'Qrispon — Privacy-by-Design Product Studio & Tool-Hub',
@@ -147,7 +148,8 @@ const SUB_ROUTES = [
           <h1>Algemene Voorwaarden — Qrispon</h1>
           <p>
             Van toepassing op het gebruik van Qrispon (${selfOrigin}/, KvK 42253807, BTW-id NL005618957B22) en de
-            daaraan gekoppelde eigen-domein applicaties, waaronder Opleverbewijs (opleverbewijs.nl).
+            daaraan gekoppelde eigen-domein applicaties, waaronder Opleverbewijs (opleverbewijs.nl) en
+            Sollicitatiedossier.nl (sollicitatiedossier.nl).
           </p>
           <ul>
             <li><strong>Artikel 1 — Identiteit:</strong> Qrispon, KvK 42253807, BTW-id NL005618957B22, contact@qrispon.nl.</li>
@@ -179,7 +181,7 @@ const SUB_ROUTES = [
           </p>
           <ul>
             <li><strong>0-storage paginameting:</strong> Zonder cookies, IP-opslag of browseropslag.</li>
-            <li><strong>Gratis lokaal gebruik:</strong> Dossiers blijven op uw eigen toestel (IndexedDB / localStorage).</li>
+            <li><strong>Gratis lokaal gebruik:</strong> Dossiers blijven op uw eigen toestel (IndexedDB / localStorage), inclusief Sollicitatiedossier.nl (sollicitatiedossier.nl) zonder account of cloud-AI.</li>
             <li><strong>Betaalde EU-cloud &amp; AVG-rechten:</strong> Supabase EU (eu-west-1), EXIF/GPS-verwijdering, directe export en verwijdering (Art. 15–20 AVG).</li>
           </ul>
         </section>
@@ -274,6 +276,7 @@ const notFoundHtml = `<!doctype html>
       <div class="actions">
         <a class="btn btn-primary" href="/">Naar Qrispon overzicht</a>
         <a class="btn btn-secondary" href="https://opleverbewijs.nl/">Bekijk Opleverbewijs</a>
+        <a class="btn btn-secondary" href="https://sollicitatiedossier.nl/">Bekijk Sollicitatiedossier.nl</a>
       </div>
       <footer>
         Qrispon · KvK 42253807 · BTW-id NL005618957B22 ·
@@ -286,6 +289,23 @@ const notFoundHtml = `<!doctype html>
 `;
 
 fs.writeFileSync(path.join(outDir, '404.html'), notFoundHtml, 'utf8');
+
+// Synchroniseer de Workbox precache-revisie van index.html na post-build head/meta-normalisatie
+const swPath = path.join(outDir, 'sw.js');
+if (fs.existsSync(swPath)) {
+  const indexMd5 = crypto
+    .createHash('md5')
+    .update(fs.readFileSync(indexPath))
+    .digest('hex');
+  const swContent = fs.readFileSync(swPath, 'utf8');
+  const updatedSw = swContent.replace(
+    /\{url:"index\.html",revision:"[0-9a-f]{32}"\}/,
+    `{url:"index.html",revision:"${indexMd5}"}`,
+  );
+  if (updatedSw !== swContent) {
+    fs.writeFileSync(swPath, updatedSw, 'utf8');
+  }
+}
 
 console.log(
   `Prerender gereed (${selfOrigin}): root + ${SUB_ROUTES.map((r) => `${r.dirName}/index.html`).join(', ')}, 404.html`,

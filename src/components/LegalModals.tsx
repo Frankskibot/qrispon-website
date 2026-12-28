@@ -113,11 +113,13 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                   Lokale tools, betaalde cloudkluis &amp; bewaartermijnen
                 </h3>
                 <p>
-                  Bij gratis lokale tools blijven alle gegevens uitsluitend op uw eigen apparaat.
-                  Bij betaalde cloudkluis-pakketten (zoals Opleverbewijs op{' '}
-                  <code>opleverbewijs.nl</code>) vindt opslag
-                  versleuteld plaats binnen de EU (Ierland, <code>eu-west-1</code>) met vaste
-                  bewaartermijnen (12 maanden, of 3 / 7 jaar zakelijk archief).
+                  Bij gratis lokale tools en binnen <strong>Sollicitatiedossier.nl</strong> (
+                  <code>sollicitatiedossier.nl</code>, met zero-PII offline licentiesleutels)
+                  blijven alle gegevens uitsluitend lokaal op uw eigen apparaat zonder centrale
+                  serveropslag. Bij betaalde cloudkluis-pakketten (zoals Opleverbewijs op{' '}
+                  <code>opleverbewijs.nl</code>) vindt opslag versleuteld plaats binnen de EU
+                  (Ierland, <code>eu-west-1</code>) met vaste bewaartermijnen (12 maanden, of 3 / 7
+                  jaar zakelijk archief).
                 </p>
               </div>
               <div>

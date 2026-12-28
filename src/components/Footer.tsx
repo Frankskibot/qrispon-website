@@ -1,5 +1,6 @@
 import React from 'react';
 import { SITE_CONFIG } from '../config/site';
+import { isSafeHttpsUrl } from '../lib/validation';
 import { QrisponLogo } from './QrisponLogo';
 import type { LegalModalType } from './LegalModals';
 
@@ -44,7 +45,9 @@ export const Footer: React.FC<FooterProps> = ({
                 Officiële kanalen (zonder tracking)
               </div>
               <div className="flex flex-wrap gap-2">
-                {SITE_CONFIG.socialLinks.map((social) => (
+                {SITE_CONFIG.socialLinks
+                  .filter((social) => isSafeHttpsUrl(social.href))
+                  .map((social) => (
                   <a
                     key={social.id}
                     href={social.href}
@@ -83,6 +86,16 @@ export const Footer: React.FC<FooterProps> = ({
                   style={{ color: 'var(--ink-primary)' }}
                 >
                   Gratis Postcode Woningcheck (Opleverbewijs)
+                </a>
+                {' · '}
+                <a
+                  href="https://sollicitatiedossier.nl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline hover:text-[var(--accent-cobalt)]"
+                  style={{ color: 'var(--ink-primary)' }}
+                >
+                  Sollicitatiedossier.nl
                 </a>
               </p>
             </div>

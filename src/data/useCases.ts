@@ -3,6 +3,7 @@ export type UseCasePlatform = 'Web' | 'Mobiel & PWA';
 export type ToolStatusLabel = 'Live product' | 'Pilot / Op aanvraag';
 export type ToolIconName =
   | 'battery-charging'
+  | 'briefcase'
   | 'map-pin'
   | 'car'
   | 'activity'
@@ -52,6 +53,29 @@ export const USE_CASES: QrisponTool[] = [
       'Direct inzetbaar met gratis lokale modus, losse aankoop (iDEAL | Wero) of meerjarig B2B-archief.',
     ],
     privacyNote: 'Gratis modus 100% lokaal op apparaat; betaald EU-cloudarchief (Ierland, eu-west-1).',
+  },
+  {
+    id: 'sollicitatiedossier-nl',
+    title: 'Sollicitatiedossier.nl',
+    domain: 'Maatschappelijk nut',
+    platform: 'Mobiel & PWA',
+    iconName: 'briefcase',
+    toolUrl: 'https://sollicitatiedossier.nl',
+    hostLabel: 'sollicitatiedossier.nl',
+    isLive: true,
+    statusLabel: 'Live product',
+    commercialModel: 'Gratis basis (€ 0) · € 14 eenmalig · Coach € 19/mnd',
+    shortSummary:
+      'Privacy-first sollicitatie- en UWV-dossier (6 talen incl. AR-RTL) voor sollicitanten en loopbaancoaches: vacatureteksten lokaal bewaren, >7-dagen opvolgseintje, 2026 bruto-netto aanbodvergelijker en A4 UWV- of Tweede Spoor PDF.',
+    problemSolved:
+      'Sollicitanten en loopbaancoaches verliezen overzicht over verlopen vacaturelinks, UWV 4-wekenritmes, opvolgtermijnen en Poortwachter Tweede Spoor-dossiers — zonder persoonlijke loopbaangegevens naar een centrale database of cloud-AI te willen uploaden.',
+    howItWorks: [
+      '100% lokale opslag (IndexedDB) met 4-weken UWV-ritmeteller, deterministische >7-dagen opvolgreminder (0% AI) en 6 talen (NL/EN/DE/FR/TR/AR-RTL).',
+      '2026 bruto-netto aanbodvergelijker, BW Boek 7 contractcheck, lokale ESCO CV-match, WCAG 2.2 AA/AAA toegankelijkheid en opt-out € 0 PDOK/CBS/Wikipedia-open data.',
+      'Direct gratis te gebruiken (€ 0); Persoonlijk (€ 14 eenmalig incl. btw) of Zakelijk / Coach (€ 19/mnd of € 190/jaar excl. btw) met AES-256-GCM versleutelde .sdossier-overdracht.',
+    ],
+    privacyNote:
+      '100% lokaal op eigen apparaat (IndexedDB), geen account, geen centrale database, geen trackingcookies en 0% cloud-AI; licenties werken via zero-PII ECDSA SM1-sleutels.',
   },
   {
     id: 'gacs-tool',

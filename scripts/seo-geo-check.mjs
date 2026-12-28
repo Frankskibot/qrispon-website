@@ -106,6 +106,7 @@ checkContains('index.html', indexHtml, '42253807', 'KvK-nummer 42253807');
 checkContains('index.html', indexHtml, 'NL005618957B22', 'BTW-id NL005618957B22');
 checkContains('index.html', indexHtml, '<noscript>', '<noscript> GEO-kernblok');
 checkContains('index.html', indexHtml, 'Wat doen wij: Privacy by Design bij Qrispon', '<noscript> Wat doen wij sectie');
+checkContains('index.html', indexHtml, 'sollicitatiedossier.nl', '<noscript> & JSON-LD verwijzing sollicitatiedossier.nl');
 checkContains('index.html', indexHtml, '/privacyverklaring', '<noscript> link naar /privacyverklaring');
 
 // Privacy by Design: 0 externe font-CDN's, 0 ad-trackers, 0 cookies
@@ -219,7 +220,7 @@ checkContains(
   'Sitemap verwijzing',
 );
 
-// 3. sitemap.xml (reciproke hreflang: nl-NL -> .nl, x-default -> .com)
+// 3. sitemap.xml (reciproke hreflang: nl-NL + x-default -> .nl)
 const sitemap = readText('public/sitemap.xml');
 checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/', 'NL locatie');
 checkContains('public/sitemap.xml', sitemap, 'https://www.qrispon.nl/algemene-voorwaarden', 'NL algemene-voorwaarden');
@@ -258,6 +259,7 @@ for (const [fileLabel, content] of [
   checkContains(fileLabel, content, 'NL005618957B22', 'BTW-id NL005618957B22');
   checkContains(fileLabel, content, 'Privacy by Design', 'Privacy by Design propositie');
   checkContains(fileLabel, content, 'Wat doen wij', 'Wat doen wij sectie');
+  checkContains(fileLabel, content, 'sollicitatiedossier.nl', 'Live product sollicitatiedossier.nl');
   checkContains(fileLabel, content, '/privacyverklaring', '/privacyverklaring link');
   checkNotContains(fileLabel, content, 'redirect', 'woord "redirect"', true);
   checkNotContains(fileLabel, content, 'dummy', 'woord "dummy"', true);
@@ -304,18 +306,25 @@ if (fs.existsSync(distDir)) {
   checkFileNonEmpty(`dist/${EXPECTED_INDEXNOW_KEY}.txt`);
 
   const distIndex = readText('dist/index.html');
+  const dist404 = readText('dist/404.html');
   const distLlms = readText('dist/llms.txt');
   const distLlmsFull = readText('dist/llms-full.txt');
+  checkContains('dist/sw.js', readText('dist/sw.js'), `"index.html",revision:"${crypto.createHash('md5').update(fs.readFileSync(path.join(root, 'dist/index.html'))).digest('hex')}"`, 'dist/sw.js gesynchroniseerde MD5-revisie voor dist/index.html');
   checkContains('dist/index.html', distIndex, '42253807', 'KvK-nummer 42253807');
   checkContains('dist/index.html', distIndex, 'NL005618957B22', 'BTW-id NL005618957B22');
   checkContains('dist/index.html', distIndex, '"vatID": "NL005618957B22"', 'JSON-LD vatID');
   checkContains('dist/index.html', distIndex, '"taxID": "NL005618957B22"', 'JSON-LD taxID');
+  checkContains('dist/index.html', distIndex, 'sollicitatiedossier.nl', 'dist/index.html sollicitatiedossier.nl');
   checkContains('dist/index.html', distIndex, 'hreflang="x-default" href="https://www.qrispon.nl/"', 'dist/index.html x-default -> .nl');
   checkNotContains('dist/index.html', distIndex, 'hreflang="x-default" href="https://www.qrispon.com', 'dist/index.html verouderde x-default -> .com', true);
+  checkContains('dist/404.html', dist404, 'noindex, follow', 'dist/404.html noindex, follow (geen soft-404)');
+  checkContains('dist/404.html', dist404, 'sollicitatiedossier.nl', 'dist/404.html sollicitatiedossier.nl link');
   checkContains('dist/llms.txt', distLlms, '42253807', 'KvK-nummer 42253807');
   checkContains('dist/llms.txt', distLlms, 'NL005618957B22', 'BTW-id NL005618957B22');
+  checkContains('dist/llms.txt', distLlms, 'sollicitatiedossier.nl', 'dist/llms.txt sollicitatiedossier.nl');
   checkContains('dist/llms-full.txt', distLlmsFull, '42253807', 'KvK-nummer 42253807');
   checkContains('dist/llms-full.txt', distLlmsFull, 'NL005618957B22', 'BTW-id NL005618957B22');
+  checkContains('dist/llms-full.txt', distLlmsFull, 'sollicitatiedossier.nl', 'dist/llms-full.txt sollicitatiedossier.nl');
 
   for (const [relHtml, expectedPath, expectedTitleNeedle] of [
     ['dist/algemene-voorwaarden/index.html', '/algemene-voorwaarden', 'Algemene Voorwaarden'],
