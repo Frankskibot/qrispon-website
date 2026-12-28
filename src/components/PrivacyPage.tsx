@@ -59,7 +59,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
         >
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent-cobalt)' }}>
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-            <span>AVG (GDPR) &amp; SOC 2 · Versie 1.1 · Laatst bijgewerkt: 22 december 2026</span>
+            <span>AVG (GDPR) &amp; SOC 2 · Versie 1.2 · Laatst bijgewerkt: 28 december 2026</span>
           </div>
           <h1
             id="privacy-heading"
