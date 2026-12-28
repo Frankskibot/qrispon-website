@@ -32,7 +32,8 @@ Qrispon (Dutch Chamber of Commerce / KvK: 42253807, VAT ID: NL005618957B22) is a
 - Primair / Canonical (Nederlands): https://www.qrispon.nl/ (domeinalias: `www.qrispon.com`)
 - Algemene voorwaarden (incl. CBS CPI-indexering): https://www.qrispon.nl/algemene-voorwaarden
 - Privacyverklaring (AVG / SOC 2 / EU-opslag): https://www.qrispon.nl/privacyverklaring
-- Live product — Opleverbewijs: https://opleverbewijs.nl/
+- Live product — Opleverbewijs: https://opleverbewijs.nl/ (Gratis Woningcheck: https://opleverbewijs.nl/woningcheck)
+- Officiële Social-kanalen: Instagram (`https://www.instagram.com/qrispon/`), TikTok (`https://www.tiktok.com/@qrispon`), YouTube (`https://www.youtube.com/@qrispon`), Snapchat (`https://www.snapchat.com/add/qrispon`)
 - Sitemap: https://www.qrispon.nl/sitemap.xml
 - Uitgebreide AI-samenvatting: https://www.qrispon.nl/llms-full.txt
 - Contact: contact@qrispon.nl · info@qrispon.nl

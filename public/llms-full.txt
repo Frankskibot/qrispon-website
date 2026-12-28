@@ -79,3 +79,9 @@ Invoer blijft lokaal in de browser en genereert in één klik een veilig e-mailc
 - Primaire website: https://www.qrispon.nl/ (domeinalias: `www.qrispon.com`)
 - Privacyverklaring: https://www.qrispon.nl/privacyverklaring
 - Algemene voorwaarden: https://www.qrispon.nl/algemene-voorwaarden
+
+## Officiële Social-kanalen
+- Instagram: https://www.instagram.com/qrispon/
+- TikTok: https://www.tiktok.com/@qrispon
+- YouTube: https://www.youtube.com/@qrispon
+- Snapchat: https://www.snapchat.com/add/qrispon

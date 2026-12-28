@@ -39,6 +39,53 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="text-xs" style={{ color: 'var(--ink-muted)' }}>
               {SITE_CONFIG.domains.nl} · {SITE_CONFIG.domains.com} · KvK {SITE_CONFIG.contact.kvkNumber} · BTW-id {SITE_CONFIG.contact.vatNumber}
             </p>
+            <div className="pt-1 space-y-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                Officiële kanalen (zonder tracking)
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {SITE_CONFIG.socialLinks.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Qrispon op ${social.label} ${social.handle} (opent in nieuw tabblad)`}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
+                    style={{
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--ink-primary)',
+                      backgroundColor: 'var(--bg-canvas)',
+                    }}
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                      className="h-3.5 w-3.5 shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    >
+                      <path d="M6.5 3.5h6v6M12.5 3.5l-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M12.5 10.5v2a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h2" strokeLinecap="round" />
+                    </svg>
+                    <span>{social.label}</span>
+                  </a>
+                ))}
+              </div>
+              <p className="text-xs" style={{ color: 'var(--ink-secondary)' }}>
+                Direct proberen:{' '}
+                <a
+                  href="https://opleverbewijs.nl/woningcheck"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline hover:text-[var(--accent-cobalt)]"
+                  style={{ color: 'var(--ink-primary)' }}
+                >
+                  Gratis Postcode Woningcheck (Opleverbewijs)
+                </a>
+              </p>
+            </div>
           </div>
 
           <div className="md:col-span-3">

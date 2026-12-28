@@ -277,6 +277,31 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
               (inclusief bepalingen over tarieven en jaarlijkse CBS CPI-indexering).
             </p>
           </article>
+
+          <article className="space-y-2.5">
+            <h2 className="font-display text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
+              6. Externe socialmediaprofielen (geen website-tracking)
+            </h2>
+            <p>
+              Qrispon onderhoudt publieke studio-kanalen op{' '}
+              <strong>Instagram</strong>, <strong>TikTok</strong>,{' '}
+              <strong>YouTube</strong> en <strong>Snapchat</strong>. Op{' '}
+              <code>www.qrispon.nl</code>, <code>www.qrispon.com</code> en onze
+              productapps zoals <code>opleverbewijs.nl</code> laden wij géén
+              socialmedia-pixels, tracking-scripts of ingesloten feeds. Pas als
+              u zelf via een uitgaande link een extern platform bezoekt, geldt
+              het privacybeleid van dat platform. Wij verwerken geen
+              klantdossiers of persoonsgegevens via socialmedia-DM’s; neem voor
+              vragen of AVG-verzoeken altijd direct contact op via{' '}
+              <a
+                href="mailto:contact@qrispon.nl"
+                className="font-semibold text-[var(--accent-cobalt)] underline"
+              >
+                contact@qrispon.nl
+              </a>
+              .
+            </p>
+          </article>
         </div>
       </div>
     </section>

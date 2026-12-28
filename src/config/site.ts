@@ -4,6 +4,13 @@ export interface NavItem {
   href: string;
 }
 
+export interface SocialLink {
+  id: 'instagram' | 'tiktok' | 'youtube' | 'snapchat';
+  label: string;
+  handle: string;
+  href: string;
+}
+
 export const SITE_CONFIG = {
   brandName: 'Qrispon',
   shortTagline: 'Privacy-by-Design Product Studio & Tool-Hub',
@@ -28,6 +35,32 @@ export const SITE_CONFIG = {
   storageKeys: {
     theme: 'qrispon_theme',
   },
+  socialLinks: [
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      handle: '@qrispon',
+      href: 'https://www.instagram.com/qrispon/',
+    },
+    {
+      id: 'tiktok',
+      label: 'TikTok',
+      handle: '@qrispon',
+      href: 'https://www.tiktok.com/@qrispon',
+    },
+    {
+      id: 'youtube',
+      label: 'YouTube',
+      handle: '@qrispon',
+      href: 'https://www.youtube.com/@qrispon',
+    },
+    {
+      id: 'snapchat',
+      label: 'Snapchat',
+      handle: '@qrispon',
+      href: 'https://www.snapchat.com/add/qrispon',
+    },
+  ] satisfies readonly SocialLink[],
   navItems: [
     { id: 'tools', label: 'Portfolio & Tools', href: '#tools' },
     { id: 'wat-doen-wij', label: 'Wat doen wij', href: '#wat-doen-wij' },
