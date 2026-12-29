@@ -175,6 +175,13 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                   in <code>localStorage</code>.
                 </li>
                 <li>
+                  <strong>Cookiemeldingen op gekoppelde productapps:</strong> zowel{' '}
+                  <code>opleverbewijs.nl</code> als <code>sollicitatiedossier.nl</code> toont bij
+                  het eerste bezoek een transparante cookie- en opslagmelding (zonder
+                  trackingcookies, lokaal bewaard in <code>localStorage</code>) met volledig
+                  overzicht van noodzakelijke opslag en tijdelijke Stripe-betaalcookies.
+                </li>
+                <li>
                   <strong>0-storage first-party EU-paginameting:</strong> een lichtgewicht
                   in-memory meting per paginalading naar onze eigen EU-database (Supabase, Ierland{' '}
                   <code>eu-west-1</code>, <code>credentials: &apos;omit&apos;</code>), zonder

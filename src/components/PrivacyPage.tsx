@@ -59,7 +59,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
         >
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent-cobalt)' }}>
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-            <span>AVG (GDPR) &amp; SOC 2 · Versie 1.3 · Laatst bijgewerkt: 28 december 2026</span>
+            <span>AVG (GDPR) &amp; SOC 2 · Versie 1.4 · Laatst bijgewerkt: 29 december 2026</span>
           </div>
           <h1
             id="privacy-heading"
@@ -159,6 +159,18 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 in de app met één schakelaar uit te zetten.
               </li>
               <li>
+                <strong>Cookies, lokale opslag &amp; cookiemeldingen (art. 11.7a Tw &amp; art. 5(3) ePrivacy):</strong>{' '}
+                op <code>www.qrispon.nl</code> worden geen cookies of analytics-opslag gebruikt,
+                waardoor geen banner vereist is. Op <code>opleverbewijs.nl</code> en{' '}
+                <code>sollicitatiedossier.nl</code> verschijnt bij het eerste bezoek een duidelijke
+                cookie- en opslagmelding (lokaal bewaard in <code>localStorage</code>:{' '}
+                <code>opleverbewijs_nl_cookie_consent_v1</code> resp.{' '}
+                <code>sd_cookie_notice_v1</code>, 12 maanden) met volledig opslagoverzicht en nul
+                advertentie- of trackingcookies. Uitsluitend tijdens vrijwillig afrekenen via
+                Stripe gelden strikt noodzakelijke betaal-/beveiligingscookies (waaronder{' '}
+                <code>sd_cs_bind</code> op <code>sollicitatiedossier.nl/api/stripe/claim-license</code>).
+              </li>
+              <li>
                 <strong>Geen advertentie-trackers, geen medische gegevens &amp; geen BSN:</strong>{' '}
                 wij plaatsen geen advertentieprofielen of cross-site trackers en vragen nooit om een
                 BSN, identiteitsbewijs of bijzondere/medische persoonsgegevens (Art. 9 AVG).
@@ -176,8 +188,19 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong>Accounttoegang zonder wachtwoord:</strong> e-mailadres voor aanmelding via
-                een eenmalige 6-cijferige code (Magic Link/OTP) en toegang tot jouw dossiers.
+                <strong>Accounttoegang zonder wachtwoord &amp; AVG-rolverdeling per product:</strong>{' '}
+                bij <strong>Opleverbewijs</strong> gebruikt u een eenmalige inloglink (Magic Link,
+                en optioneel een 6-cijferige OTP indien eigen SMTP gekoppeld is); voor particuliere
+                accounts, facturatie en platformbeveiliging is Qrispon{' '}
+                <em>verwerkingsverantwoordelijke</em>, terwijl Qrispon bij betaalde zakelijke
+                EU-cloudkluizen (<em>Zakelijk Pro / Elite</em>) handelt als{' '}
+                <em>verwerker</em> (art. 28 AVG) namens de zakelijke klant. Bij{' '}
+                <strong>Sollicitatiedossier.nl</strong> vindt geen centrale cloudverwerking van
+                dossiers plaats: gebruikers en loopbaancoaches (<em>Zakelijk / Coach</em>) bewaren
+                alle werkruimten lokaal op het eigen apparaat en coaches zijn zelf
+                verwerkingsverantwoordelijke voor lokale cliëntmappen; Qrispon is uitsluitend
+                verwerkingsverantwoordelijke voor Stripe-betalingen, facturatie en de uitgifte van
+                anonieme <code>SM1</code>-licentiesleutels.
               </li>
               <li>
                 <strong>Dossier- &amp; bewijsvastlegging (BW 7:224):</strong> objectadres, partij-
@@ -243,6 +266,21 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                     <td className="py-2">TLS/HTTPS · Strikte CSP &amp; HSTS beveiligingsheaders</td>
                   </tr>
                   <tr>
+                    <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>Cloudflare Inc.</td>
+                    <td className="py-2 pr-3">DNS, proxy/beveiligingsheaders &amp; e-mailroutering (<code>qrispon.nl</code> / <code>qrispon.com</code>)</td>
+                    <td className="py-2">Global / EU Edge · VS-entiteit (EU-US DPF / SCC&apos;s via DPA)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>Google Gmail (<code>contact@qrispon.nl</code>)</td>
+                    <td className="py-2 pr-3">Supportcommunicatie &amp; AVG-verzoeken</td>
+                    <td className="py-2">EU / VS (EU-US DPF / SCC&apos;s) · Alleen bij actief contact</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>MijnDomein B.V.</td>
+                    <td className="py-2 pr-3">Domeinregistratie &amp; DNS (<code>opleverbewijs.nl</code>, <code>sollicitatiedossier.nl</code>, <code>qrispon.nl</code>)</td>
+                    <td className="py-2">Nederland / EU (EER)</td>
+                  </tr>
+                  <tr>
                     <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>PDOK, RVO EP-online, CBS StatLine &amp; klik-only Wikipedia / ATS-feeds</td>
                     <td className="py-2 pr-3">Openbare adres-, kadaster-, energielabel-, arbeidsmarkt- &amp; vacaturedata</td>
                     <td className="py-2">Alleen postcode/huisnummer (Opleverbewijs) of generieke plaatsnaam/SBI-code/publieke vacature-URL (Sollicitatiedossier.nl, met opt-out; 0% sollicitant-PII)</td>
@@ -250,6 +288,13 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 </tbody>
               </table>
             </div>
+            <p>
+              <strong>Doorgifte buiten de EER (Hoofdstuk V AVG):</strong> Primaire cloudopslag van
+              betaalde Opleverbewijs-dossiers staat in <strong>EU — Ierland (<code>eu-west-1</code>)</strong>.
+              Voor ondersteunende Amerikaanse infrastructuurleveranciers (Netlify, Stripe, Cloudflare,
+              Supabase control plane en Google) gelden het <strong>EU-US Data Privacy Framework (DPF)</strong>{' '}
+              en/of door de Europese Commissie vastgestelde <strong>Standard Contractual Clauses (SCC&apos;s)</strong>.
+            </p>
             <p>
               <strong>Bewaartermijnen:</strong> Betaalde clouddossiers worden bewaard volgens het
               gekozen pakket (standaard <strong>12 maanden</strong>, of optioneel <strong>3 jaar</strong>{' '}

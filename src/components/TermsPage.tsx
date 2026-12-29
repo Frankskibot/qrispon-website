@@ -59,7 +59,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
         >
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent-cobalt)' }}>
             <Scale className="w-4 h-4" aria-hidden="true" />
-            <span>Juridische voorwaarden · Versie 1.2 · Laatst bijgewerkt: 28 december 2026</span>
+            <span>Juridische voorwaarden · Versie 1.3 · Laatst bijgewerkt: 29 december 2026</span>
           </div>
           <h1
             id="terms-heading"
@@ -210,9 +210,14 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               <strong>3.1 Vormen van gebruik:</strong> Qrispon-tools kunnen worden aangeboden als:
               (a) een <strong>gratis basisdeel</strong> met beperkt inzicht of beperkte
               functionaliteit, (b) een <strong>eenmalige aankoop</strong> voor toegang tot
-              specifieke rapportages, exports of aanvullende functies, of (c) een{' '}
-              <strong>abonnement</strong> voor doorlopend gebruik van een digitale dienst gedurende
-              een overeengekomen periode.
+              specifieke rapportages, exports of aanvullende functies (zoals losse inspecties,
+              bundels of archiefmodules bij <em>Opleverbewijs</em> en het pakket{' '}
+              <em>Persoonlijk</em> à € 14 incl. 21% btw met directe zero-PII <code>SM1</code>-sleutel
+              bij <em>Sollicitatiedossier.nl</em>), of (c) een <strong>abonnement</strong> voor
+              doorlopend gebruik van een digitale dienst gedurende een overeengekomen periode
+              (zoals <em>Zakelijk Pro / Elite</em> bij <em>Opleverbewijs</em> en{' '}
+              <em>Zakelijk / Coach</em> à € 19/mnd of € 190/jr excl. 21% btw bij{' '}
+              <em>Sollicitatiedossier.nl</em>).
             </p>
             <p>
               <strong>3.2 Precontractuele informatie (art. 6:230m BW):</strong> Prijzen (inclusief
@@ -235,15 +240,25 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               </strong>{' '}
               Wanneer een Consument een eenmalige digitale tool-unlock of digitale rapportage
               aanschaft die niet op een materiële drager wordt geleverd en direct na betaling
-              beschikbaar wordt gesteld, stemt de Consument in de checkout uitdrukkelijk in met
-              directe levering en verklaart hij afstand te doen van zijn wettelijke herroepingsrecht
-              van 14 dagen zodra de levering start (art. 6:230p aanhef en onder g BW). Bij een
-              doorlopend abonnement (digitale dienst) verzoekt de Consument bij directe activering
-              om onmiddellijke start tijdens de bedenktijd (art. 6:230p onder d BW); indien de
-              Consument binnen 14 dagen herroept, is hij op grond van art. 6:230s lid 4 jo. art.
-              6:230m lid 1 sub j BW een evenredig bedrag verschuldigd voor het reeds geleverde deel
-              van de dienst, waarover hij vooraf in de checkout wordt geïnformeerd. Qrispon bevestigt
-              toestemming en afstand op een duurzame gegevensdrager (art. 6:230t lid 2 BW).
+              beschikbaar wordt gesteld (waaronder het eenmalige pakket <em>Persoonlijk</em> van{' '}
+              <em>Sollicitatiedossier.nl</em> en losse inspectierapporten van <em>Opleverbewijs</em>),
+              stemt de Consument in de checkout uitdrukkelijk in met directe levering en verklaart
+              hij afstand te doen van zijn wettelijke herroepingsrecht van 14 dagen zodra de
+              levering start (art. 6:230p aanhef en onder g BW). Bij een doorlopend abonnement
+              (digitale dienst) verzoekt de Consument bij directe activering om onmiddellijke start
+              tijdens de bedenktijd (art. 6:230p onder d BW); indien de Consument binnen 14 dagen
+              herroept, is hij op grond van art. 6:230s lid 4 jo. art. 6:230m lid 1 sub j BW een
+              evenredig bedrag verschuldigd voor het reeds geleverde deel van de dienst, waarover
+              hij vooraf in de checkout wordt geïnformeerd. Qrispon bevestigt toestemming en afstand
+              op een duurzame gegevensdrager (art. 6:230t lid 2 BW). Opzegging of herroeping kan
+              altijd via{' '}
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="font-semibold text-[var(--accent-cobalt)] underline"
+              >
+                {SITE_CONFIG.contact.email}
+              </a>
+              .
             </p>
             <p>
               <strong>3.5 Looptijd &amp; opzegging (Wet Van Dam):</strong> Een abonnement met een
@@ -526,7 +541,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               beschikbaarheid van de systemen te verstoren.
             </p>
             <p>
-              <strong>7.3 Privacy, EU-opslag &amp; Verwerkersovereenkomst (art. 28 AVG):</strong> Op
+              <strong>7.3 Privacy, EU-opslag &amp; Verwerkersbepalingen (art. 28 AVG):</strong> Op
               alle verwerkingen van persoonsgegevens is onze{' '}
               <a
                 href="/privacyverklaring"
@@ -540,19 +555,23 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               >
                 Privacyverklaring
               </a>{' '}
-              van toepassing. Waar gratis basisfuncties en lokale tools uitsluitend client-side in de
-              browser werken (zoals gratis kennismakingsdossiers in Opleverbewijs en alle
-              sollicitatie- en coachdossiers binnen Sollicitatiedossier.nl, ondersteund door
-              zero-PII offline licentiesleutels), worden geen dossiers of persoonsgegevens naar
-              servers verzonden. Bij betaalde cloudfunctionaliteit
-              (zoals het EU-cloudarchief van Opleverbewijs) vindt opslag plaats binnen de
-              Europese Economische Ruimte (EU-regio Ierland, eu-west-1) met dataminimalisatie (waaronder
-              automatische verwijdering van EXIF-/GPS-metadata uit foto’s), strikte toegangscontrole
-              en vaste bewaartermijnen (12 maanden standaard, of 3 respectievelijk 7 jaar bij
-              gekozen zakelijk archief). Indien een Zakelijke Gebruiker via een betaalde of
-              servergebaseerde tool persoonsgegevens van derden of eindklanten verwerkt, is daarop
-              een Verwerkersovereenkomst (DPA) in de zin van art. 28 AVG van toepassing voordat die
-              verwerking plaatsvindt.
+              van toepassing. Voor <strong>Sollicitatiedossier.nl</strong> en het gratis
+              basisdeel van <strong>Opleverbewijs</strong> geldt dat alle dossiers en
+              cliëntwerkruimten uitsluitend lokaal op het apparaat van de gebruiker of coach worden
+              bewaard (nul centrale dossieropslag door Qrispon; loopbaancoaches zijn zelf
+              verwerkingsverantwoordelijke voor lokale cliëntmappen). Bij betaalde zakelijke
+              EU-cloudkluizen van <strong>Opleverbewijs</strong> (<em>Zakelijk Pro / Elite</em>)
+              treedt de Zakelijke Gebruiker op als verwerkingsverantwoordelijke en Qrispon als{' '}
+              <strong>verwerker</strong> in de zin van art. 28 AVG. Daarop zijn de volgende
+              kernwaarborgen van toepassing (art. 28 lid 3 AVG): (a) verwerking uitsluitend op
+              gedocumenteerde instructie van de klant voor het uitvoeren en bewaren van
+              woninginspectiedossiers; (b) strikte geheimhouding en toegangsbeperking (RLS &amp;
+              MFA); (c) primaire opslag binnen de EER (EU-regio Ierland, <code>eu-west-1</code>)
+              met automatische EXIF-/GPS-verwijdering en vaste bewaartermijnen (12 mnd, 3 jr of 7 jr);
+              (d) actuele subverwerkerslijst in de Privacyverklaring; (e) melding van een
+              beveiligingsinbreuk (datalek) aan de zakelijke klant zonder onredelijke vertraging
+              (streefdoel binnen 24 uur na kennisname); en (f) directe bijstand bij inzage, export
+              (JSON/PDF) en verwijdering van dossiers.
             </p>
           </article>
 

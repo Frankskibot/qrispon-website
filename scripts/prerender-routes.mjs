@@ -155,7 +155,7 @@ const SUB_ROUTES = [
             <li><strong>Artikel 1 — Identiteit:</strong> Qrispon, KvK 42253807, BTW-id NL005618957B22, contact@qrispon.nl.</li>
             <li><strong>Artikel 2 — Oriënterend karakter &amp; eigen verificatieplicht:</strong> Geen gecertificeerd, juridisch of fiscaal advies.</li>
             <li><strong>Artikel 3 — Gratis basisdeel, eenmalige aankoop &amp; abonnement:</strong> Transparante prijzen, herroepingsrecht en jaarlijkse CBS CPI-indexering.</li>
-            <li><strong>Artikel 4–8 — Updates, aansprakelijkheid, overmacht, intellectueel eigendom, AVG (EU-opslag eu-west-1) en Nederlands recht.</strong></li>
+            <li><strong>Artikel 4–8 — Updates, aansprakelijkheid, overmacht, intellectueel eigendom, AVG (EU-opslag eu-west-1, art. 28 verwerkersbepalingen Opleverbewijs vs. 100% lokaal Sollicitatiedossier.nl) en Nederlands recht.</strong></li>
           </ul>
         </section>
         <footer>
@@ -181,7 +181,7 @@ const SUB_ROUTES = [
           </p>
           <ul>
             <li><strong>0-storage paginameting:</strong> Zonder cookies, IP-opslag of browseropslag.</li>
-            <li><strong>Gratis lokaal gebruik:</strong> Dossiers blijven op uw eigen toestel (IndexedDB / localStorage), inclusief Sollicitatiedossier.nl (sollicitatiedossier.nl) zonder account of cloud-AI.</li>
+            <li><strong>Gratis lokaal gebruik &amp; cookiemeldingen:</strong> Dossiers blijven op uw eigen toestel (IndexedDB / localStorage), inclusief Sollicitatiedossier.nl (sollicitatiedossier.nl) en Opleverbewijs (opleverbewijs.nl) met transparante eerste-bezoek opslagmelding en 0 trackingcookies.</li>
             <li><strong>Betaalde EU-cloud &amp; AVG-rechten:</strong> Supabase EU (eu-west-1), EXIF/GPS-verwijdering, directe export en verwijdering (Art. 15–20 AVG).</li>
           </ul>
         </section>
