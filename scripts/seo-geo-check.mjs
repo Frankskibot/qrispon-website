@@ -309,7 +309,7 @@ if (fs.existsSync(distDir)) {
   const dist404 = readText('dist/404.html');
   const distLlms = readText('dist/llms.txt');
   const distLlmsFull = readText('dist/llms-full.txt');
-  checkContains('dist/sw.js', readText('dist/sw.js'), `"index.html",revision:"${crypto.createHash('md5').update(fs.readFileSync(path.join(root, 'dist/index.html'))).digest('hex')}"`, 'dist/sw.js gesynchroniseerde MD5-revisie voor dist/index.html');
+  checkContains('dist/sw.js', readText('dist/sw.js'), `"index.html",revision:"${crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'dist/index.html'))).digest('hex').slice(0, 32)}"`, 'dist/sw.js gesynchroniseerde SHA-256-revisie voor dist/index.html');
   checkContains('dist/index.html', distIndex, '42253807', 'KvK-nummer 42253807');
   checkContains('dist/index.html', distIndex, 'NL005618957B22', 'BTW-id NL005618957B22');
   checkContains('dist/index.html', distIndex, '"vatID": "NL005618957B22"', 'JSON-LD vatID');

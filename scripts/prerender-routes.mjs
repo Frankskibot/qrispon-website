@@ -293,14 +293,15 @@ fs.writeFileSync(path.join(outDir, '404.html'), notFoundHtml, 'utf8');
 // Synchroniseer de Workbox precache-revisie van index.html na post-build head/meta-normalisatie
 const swPath = path.join(outDir, 'sw.js');
 if (fs.existsSync(swPath)) {
-  const indexMd5 = crypto
-    .createHash('md5')
+  const indexRevision = crypto
+    .createHash('sha256')
     .update(fs.readFileSync(indexPath))
-    .digest('hex');
+    .digest('hex')
+    .slice(0, 32);
   const swContent = fs.readFileSync(swPath, 'utf8');
   const updatedSw = swContent.replace(
-    /\{url:"index\.html",revision:"[0-9a-f]{32}"\}/,
-    `{url:"index.html",revision:"${indexMd5}"}`,
+    /\{url:"index\.html",revision:"[0-9a-f]{32,64}"\}/,
+    `{url:"index.html",revision:"${indexRevision}"}`,
   );
   if (updatedSw !== swContent) {
     fs.writeFileSync(swPath, updatedSw, 'utf8');
