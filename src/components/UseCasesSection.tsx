@@ -14,6 +14,7 @@ import {
   PlusCircle,
   Search,
   Smartphone,
+  Sparkles,
   X,
   Zap,
 } from 'lucide-react';
@@ -65,6 +66,7 @@ const TOOL_ICON_MAP: Record<ToolIconName, React.ComponentType<{ className?: stri
   zap: Zap,
   'building-2': Building2,
   'heart-handshake': HeartHandshake,
+  sparkles: Sparkles,
 };
 
 const DOMAIN_STYLE_MAP: Record<

@@ -188,7 +188,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(platformGroup).toHaveClass('flex-wrap');
     expect(platformGroup).not.toHaveClass('grid-cols-3');
 
-    expect(within(toolsSection).getAllByText('Live product').length).toBe(2);
+    expect(within(toolsSection).getAllByText('Live product').length).toBe(3);
     expect(within(toolsSection).getAllByText('Pilot / Op aanvraag').length).toBe(7);
 
     const categoryGroup = screen.getByRole('group', { name: /snelle toolcategorieën/i });
@@ -199,6 +199,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(within(toolsSection).queryByText('Nabestaanden App')).not.toBeInTheDocument();
 
     await user.click(within(categoryGroup).getByRole('button', { name: /dagelijks leven/i }));
+    expect(within(toolsSection).getByText('SPLIT // DECISION')).toBeInTheDocument();
     expect(within(toolsSection).getByText('BatterijCheck NL')).toBeInTheDocument();
     expect(within(toolsSection).getByText('EVLaadcheck')).toBeInTheDocument();
     expect(within(toolsSection).getByText('2dehands Auto Koopadvies')).toBeInTheDocument();
@@ -220,7 +221,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
 
     await user.click(within(categoryGroup).getByRole('button', { name: /alle oplossingen/i }));
     await user.type(heroSearch, 'Nabestaanden');
-    expect(screen.getByText(/1 van 9 oplossingen zichtbaar · 2 live producten/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 van 10 oplossingen zichtbaar · 3 live producten/i)).toBeInTheDocument();
 
     await user.click(
       within(toolsSection).getByRole('button', { name: /bekijk opzet & pilotmogelijkheden/i }),
@@ -235,7 +236,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     await user.type(heroSearch, xssPayload);
     expect(document.querySelector('script')).toBeNull();
     expect(document.querySelector('img[src="x"]')).toBeNull();
-    expect(screen.getByText(/0 van 9 oplossingen zichtbaar/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 van 10 oplossingen zichtbaar/i)).toBeInTheDocument();
   });
 
   it('supports Dual-Track Contact Intake, validation, and local mailto/Gmail/Outlook drafts', async () => {

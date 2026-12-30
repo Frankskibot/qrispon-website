@@ -10,7 +10,8 @@ export type ToolIconName =
   | 'home'
   | 'zap'
   | 'building-2'
-  | 'heart-handshake';
+  | 'heart-handshake'
+  | 'sparkles';
 
 export interface QrisponTool {
   id: string;
@@ -76,6 +77,29 @@ export const USE_CASES: QrisponTool[] = [
     ],
     privacyNote:
       '100% lokaal op eigen apparaat (IndexedDB), geen account, geen centrale database, geen trackingcookies en 0% cloud-AI; licenties werken via zero-PII ECDSA SM1-sleutels.',
+  },
+  {
+    id: 'split-decision',
+    title: 'SPLIT // DECISION',
+    domain: 'Dagelijks leven',
+    platform: 'Mobiel & PWA',
+    iconName: 'sparkles',
+    toolUrl: 'https://splitdecision.nl',
+    hostLabel: 'splitdecision.nl',
+    isLive: true,
+    statusLabel: 'Live product',
+    commercialModel: 'Gratis basis (€ 0) · € 1,49–€ 4,99 los · Horeca € 39/mnd',
+    shortSummary:
+      'Interactief dilemma party game (8 talen incl. TR & AR-MA RTL) met 1.187+ kaarten, live QR-telefoon multiplayer, Smart TV-modus (/tv), Debat Arena, ‘Wie van ons?’ en optionele 18+ Drankspel-modus (inclusief alcoholvrij alternatief).',
+    problemSolved:
+      'Groepen, gezinnen en horecalocaties zoeken een snelle, meertalige party game zonder app-installatie, accountdwang of irritante abonnementen en trackers.',
+    howItWorks: [
+      'Direct spelen via offline Pass & Play, QR-telefoons (/join) of 16:9 Smart TV-weergave (/tv) zonder account.',
+      'Inclusief 5 themapacks, Blind Wedden, printbaar A4 PDF-kaartendeck, Voice Host en 4 Web Audio soundboards.',
+      'Eenmalige uitbreidingen (€ 1,49–€ 4,99 via Stripe) of B2B Horeca & Bedrijfsborrel Suite (€ 39/mnd of € 490/jr).',
+    ],
+    privacyNote:
+      'Zero accounts, zero advertentietrackers en 100% lokale speldata; ontgrendelingen lopen via EU-servers (Ierland, eu-west-1) met 12-tekens herstelcode.',
   },
   {
     id: 'gacs-tool',

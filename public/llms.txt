@@ -18,6 +18,7 @@ Lichte, EU-conforme webapps die direct converteren — zonder datahonger.
 ## Portfolio (Live producten & Pilot / Op aanvraag)
 - **Opleverbewijs** (`https://opleverbewijs.nl/`) — **Live product** · Mobile-first woninginspectie- en opleverrapport-platform (BW 7:224) met PDOK kadaster, EP-online energielabel, offline-first PWA, EXIF/GPS-stripping en SHA-256 verzegeling. Gratis lokaal (€ 0), € 4,95 los of B2B-jaarcontracten.
 - **Sollicitatiedossier.nl** (`https://sollicitatiedossier.nl/`) — **Live product** · Privacy-first sollicitatie- en UWV-dossier (6 talen incl. AR-RTL, WCAG 2.2 AA/AAA & lokale Web Speech voorleesstem) met 100% lokale opslag (IndexedDB), deterministische >7-dagen opvolgreminder (0% cloud-AI), 2026 bruto-netto aanbodvergelijker, BW Boek 7 contractcheck, Tweede Spoor A4 PDF en AES-256-GCM `.sdossier`-overdracht. Gratis basis (€ 0), € 14 eenmalig incl. btw of Zakelijk / Coach (€ 19/mnd excl. btw).
+- **SPLIT // DECISION** (`https://splitdecision.nl/`) — **Live product** · Interactief dilemma party game (1.187+ kaarten, 8 talen incl. TR & AR-MA RTL) met QR-telefoon multiplayer, Smart TV-modus (`/tv`), Debat Arena, ‘Wie van ons?’, printbaar PDF-kaartendeck, optionele 18+ Drankspel-modus (inclusief alcoholvrij alternatief) en B2B Horeca Suite. Gratis basis (€ 0), eenmalige packs (€ 1,49–€ 4,99) of Horeca (€ 39/mnd · € 490/jr).
 - **GACS Inventarisatie Tool** (`https://gacstool.nl/`) — **Pilot / Op aanvraag** · Interactieve GACS- en EPBD-inventarisatieapp voor gebouwenbeheerders en installateurs (B2B-jaarcontract · Partner-uitrol).
 - **Netcongestie Hulp** (`https://netcongestiehulp.nl/`) — **Pilot / Op aanvraag** · Inzicht in netcongestie, gecontracteerd vermogen en piekbelasting per aansluiting (B2B multi-EAN licentie).
 - **GPK Navigatie** (`https://gpknavigatie.nl/`) — **Pilot / Op aanvraag** · Parkeer- en navigatiehulp + kentekenregistratie voor houders van een Gehandicaptenparkeerkaart (Gemeenten & B2B2C).
@@ -35,6 +36,7 @@ Qrispon (Dutch Chamber of Commerce / KvK: 42253807, VAT ID: NL005618957B22) is a
 - Privacyverklaring (AVG / SOC 2 / EU-opslag): https://www.qrispon.nl/privacyverklaring
 - Live product — Opleverbewijs: https://opleverbewijs.nl/ (Gratis Woningcheck: https://opleverbewijs.nl/woningcheck)
 - Live product — Sollicitatiedossier.nl: https://sollicitatiedossier.nl/
+- Live product — SPLIT // DECISION: https://splitdecision.nl/
 - Officiële Social-kanalen: Instagram (`https://www.instagram.com/qrispon/`), TikTok (`https://www.tiktok.com/@qrispon`), YouTube (`https://www.youtube.com/@qrispon`), Snapchat (`https://www.snapchat.com/add/qrispon`)
 - Sitemap: https://www.qrispon.nl/sitemap.xml
 - Uitgebreide AI-samenvatting: https://www.qrispon.nl/llms-full.txt

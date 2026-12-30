@@ -97,6 +97,16 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   Sollicitatiedossier.nl
                 </a>
+                {' · '}
+                <a
+                  href="https://splitdecision.nl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline hover:text-[var(--accent-cobalt)]"
+                  style={{ color: 'var(--ink-primary)' }}
+                >
+                  SPLIT // DECISION
+                </a>
               </p>
             </div>
           </div>
