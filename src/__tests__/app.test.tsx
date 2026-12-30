@@ -317,6 +317,7 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
       name: /100% cookieloos & 0-storage telemetrie/i,
     });
     expect(within(cookiesDialog).getByText(/geen cookiebanner nodig/i)).toBeInTheDocument();
+    expect(within(cookiesDialog).getByText(/splitdecision\.nl/i)).toBeInTheDocument();
     await user.click(within(cookiesDialog).getByRole('button', { name: /sluit venster/i }));
 
     // PrivacyPage route + hash navigation back to home section
@@ -325,6 +326,8 @@ describe('Qrispon Studio & Tool-Hub Alternatief', () => {
     expect(screen.getByRole('heading', { name: /privacyverklaring — qrispon/i })).toBeInTheDocument();
     expect(screen.getAllByText(/NL005618957B22/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Sollicitatiedossier\.nl/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/SPLIT \/\/ DECISION/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Versie 1\.5/i).length).toBeGreaterThanOrEqual(1);
     await user.click(screen.getByRole('button', { name: /open menu/i }));
     const menuFromPrivacy = screen.getByRole('navigation', { name: /hoofdnavigatie/i });
     await user.click(within(menuFromPrivacy).getByRole('link', { name: /studio & privacy/i }));

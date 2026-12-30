@@ -113,10 +113,12 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                   Lokale tools, betaalde cloudkluis &amp; bewaartermijnen
                 </h3>
                 <p>
-                  Bij gratis lokale tools en binnen <strong>Sollicitatiedossier.nl</strong> (
-                  <code>sollicitatiedossier.nl</code>, met zero-PII offline licentiesleutels)
-                  blijven alle gegevens uitsluitend lokaal op uw eigen apparaat zonder centrale
-                  serveropslag. Bij betaalde cloudkluis-pakketten (zoals Opleverbewijs op{' '}
+                  Bij gratis lokale tools, binnen <strong>Sollicitatiedossier.nl</strong> (
+                  <code>sollicitatiedossier.nl</code>, met zero-PII offline licentiesleutels) en
+                  binnen <strong>SPLIT // DECISION</strong> (<code>splitdecision.nl</code>,
+                  zero-account met lokale spelopslag, vluchtige Realtime-kamers en zero-PII
+                  entitlements) blijven alle gebruikersgegevens lokaal op uw eigen apparaat zonder
+                  centrale serveropslag. Bij betaalde cloudkluis-pakketten (zoals Opleverbewijs op{' '}
                   <code>opleverbewijs.nl</code>) vindt opslag versleuteld plaats binnen de EU
                   (Ierland, <code>eu-west-1</code>) met vaste bewaartermijnen (12 maanden, of 3 / 7
                   jaar zakelijk archief).
@@ -179,7 +181,10 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                   <code>opleverbewijs.nl</code> als <code>sollicitatiedossier.nl</code> toont bij
                   het eerste bezoek een transparante cookie- en opslagmelding (zonder
                   trackingcookies, lokaal bewaard in <code>localStorage</code>) met volledig
-                  overzicht van noodzakelijke opslag en tijdelijke Stripe-betaalcookies.
+                  overzicht van noodzakelijke opslag en tijdelijke Stripe-betaalcookies. Ook{' '}
+                  <code>splitdecision.nl</code> plaatst geen advertentie- of trackingcookies
+                  (alleen lokaal spelprofiel/thema en een strikt noodzakelijke Stripe-betaalsessie
+                  tijdens vrijwillig afrekenen).
                 </li>
                 <li>
                   <strong>0-storage first-party EU-paginameting:</strong> een lichtgewicht

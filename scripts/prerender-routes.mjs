@@ -181,7 +181,7 @@ const SUB_ROUTES = [
           </p>
           <ul>
             <li><strong>0-storage paginameting:</strong> Zonder cookies, IP-opslag of browseropslag.</li>
-            <li><strong>Gratis lokaal gebruik &amp; cookiemeldingen:</strong> Dossiers blijven op uw eigen toestel (IndexedDB / localStorage), inclusief Sollicitatiedossier.nl (sollicitatiedossier.nl) en Opleverbewijs (opleverbewijs.nl) met transparante eerste-bezoek opslagmelding en 0 trackingcookies.</li>
+            <li><strong>Gratis lokaal gebruik &amp; cookiemeldingen:</strong> Dossiers blijven op uw eigen toestel (IndexedDB / localStorage), inclusief Sollicitatiedossier.nl (sollicitatiedossier.nl), SPLIT // DECISION (splitdecision.nl, zero-account &amp; zero-PII entitlements) en Opleverbewijs (opleverbewijs.nl) met transparante eerste-bezoek opslagmelding en 0 trackingcookies.</li>
             <li><strong>Betaalde EU-cloud &amp; AVG-rechten:</strong> Supabase EU (eu-west-1), EXIF/GPS-verwijdering, directe export en verwijdering (Art. 15–20 AVG).</li>
           </ul>
         </section>
@@ -277,6 +277,7 @@ const notFoundHtml = `<!doctype html>
         <a class="btn btn-primary" href="/">Naar Qrispon overzicht</a>
         <a class="btn btn-secondary" href="https://opleverbewijs.nl/">Bekijk Opleverbewijs</a>
         <a class="btn btn-secondary" href="https://sollicitatiedossier.nl/">Bekijk Sollicitatiedossier.nl</a>
+        <a class="btn btn-secondary" href="https://splitdecision.nl/">Bekijk SPLIT // DECISION</a>
       </div>
       <footer>
         Qrispon · KvK 42253807 · BTW-id NL005618957B22 ·

@@ -59,7 +59,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
         >
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent-cobalt)' }}>
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-            <span>AVG (GDPR) &amp; SOC 2 · Versie 1.4 · Laatst bijgewerkt: 29 december 2026</span>
+            <span>AVG (GDPR) &amp; SOC 2 · Versie 1.5 · Laatst bijgewerkt: 30 december 2026</span>
           </div>
           <h1
             id="privacy-heading"
@@ -79,7 +79,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             >
               Opleverbewijs
             </a>{' '}
-            (opleverbewijs.nl en opleverbewijs.online) en{' '}
+            (opleverbewijs.nl en opleverbewijs.online),{' '}
             <a
               href="https://sollicitatiedossier.nl/"
               target="_blank"
@@ -88,7 +88,16 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             >
               Sollicitatiedossier.nl
             </a>{' '}
-            (sollicitatiedossier.nl), voor zowel particulieren als zakelijke gebruikers.
+            (sollicitatiedossier.nl) en{' '}
+            <a
+              href="https://splitdecision.nl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--accent-cobalt)] underline"
+            >
+              SPLIT // DECISION
+            </a>{' '}
+            (splitdecision.nl), voor zowel particulieren als zakelijke gebruikers.
           </p>
         </header>
 
@@ -159,6 +168,17 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 in de app met één schakelaar uit te zetten.
               </li>
               <li>
+                <strong>100% lokaal &amp; zero-account gebruik in SPLIT // DECISION (<code>splitdecision.nl</code>):</strong>{' '}
+                spelprofielen, kaarten, eigen kaarten en eventuele B2B Horeca-logo’s blijven
+                uitsluitend lokaal op uw eigen apparaat (<code>IndexedDB</code> /{' '}
+                <code>localStorage</code>), zonder gebruikersaccounts en zonder
+                advertentietrackers. Live QR-telefoon multiplayer (<code>/join</code>) en Smart TV (
+                <code>/tv</code>) werken via vluchtige Supabase Realtime-kamers (EU Ierland,{' '}
+                <code>eu-west-1</code>) zonder centrale opslag van spelersdata; anonieme
+                kaartstatistieken (<code>card_vote_stats</code>) en 0-storage paginatelling (
+                <code>POST /api/visit</code>) bevatten geen IP-adres of persoonsgegevens.
+              </li>
+              <li>
                 <strong>Cookies, lokale opslag &amp; cookiemeldingen (art. 11.7a Tw &amp; art. 5(3) ePrivacy):</strong>{' '}
                 op <code>www.qrispon.nl</code> worden geen cookies of analytics-opslag gebruikt,
                 waardoor geen banner vereist is. Op <code>opleverbewijs.nl</code> en{' '}
@@ -166,9 +186,12 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 cookie- en opslagmelding (lokaal bewaard in <code>localStorage</code>:{' '}
                 <code>opleverbewijs_nl_cookie_consent_v1</code> resp.{' '}
                 <code>sd_cookie_notice_v1</code>, 12 maanden) met volledig opslagoverzicht en nul
-                advertentie- of trackingcookies. Uitsluitend tijdens vrijwillig afrekenen via
-                Stripe gelden strikt noodzakelijke betaal-/beveiligingscookies (waaronder{' '}
-                <code>sd_cs_bind</code> op <code>sollicitatiedossier.nl/api/stripe/claim-license</code>).
+                advertentie- of trackingcookies. Ook <code>splitdecision.nl</code> plaatst geen
+                advertentie- of trackingcookies (alleen lokaal spelprofiel/thema en strikt
+                noodzakelijke Stripe-betaalsessie tijdens vrijwillig afrekenen). Uitsluitend tijdens
+                vrijwillig afrekenen via Stripe gelden strikt noodzakelijke betaal-/beveiligingscookies
+                (waaronder <code>sd_cs_bind</code> op{' '}
+                <code>sollicitatiedossier.nl/api/stripe/claim-license</code>).
               </li>
               <li>
                 <strong>Geen advertentie-trackers, geen medische gegevens &amp; geen BSN:</strong>{' '}
@@ -200,7 +223,11 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 alle werkruimten lokaal op het eigen apparaat en coaches zijn zelf
                 verwerkingsverantwoordelijke voor lokale cliëntmappen; Qrispon is uitsluitend
                 verwerkingsverantwoordelijke voor Stripe-betalingen, facturatie en de uitgifte van
-                anonieme <code>SM1</code>-licentiesleutels.
+                anonieme <code>SM1</code>-licentiesleutels. Ook bij{' '}
+                <strong>SPLIT // DECISION</strong> vindt geen centrale cloudopslag van spelers- of
+                Horeca-klantdata plaats (geen art. 28-verwerkersrol); Qrispon handelt uitsluitend
+                als verwerkingsverantwoordelijke voor Stripe-betalingen, facturatie en het
+                server-side uitgeven en verifiëren van zero-PII HMAC-entitlements.
               </li>
               <li>
                 <strong>Dossier- &amp; bewijsvastlegging (BW 7:224):</strong> objectadres, partij-
@@ -232,6 +259,13 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 geven. Delen tussen cliënt en coach gebeurt zonder centrale database via
                 AES-256-GCM versleutelde <code>.sdossier</code>-bestanden.
               </li>
+              <li>
+                <strong>Zero-PII rechten &amp; herstelcodes (SPLIT // DECISION):</strong> bij
+                eenmalige passen/packs of B2B Horeca-toegang via Stripe (iDEAL | Wero, kaart, 21%
+                BTW) wordt uitsluitend een gehashte sessie- en 12-tekens herstelcode (
+                <code>entitlement_grants</code>, via RLS afgeschermd voor client-rollen) met een
+                HMAC-entitlementtoken verstrekt — zonder naam of e-mailadres in de app-database.
+              </li>
             </ul>
           </article>
 
@@ -252,7 +286,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                 <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
                   <tr>
                     <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>Supabase (Auth, DB &amp; Storage)</td>
-                    <td className="py-2 pr-3">Alleen betaalde EU-cloudkluis &amp; e-mailcode login</td>
+                    <td className="py-2 pr-3">Betaalde EU-cloudkluis &amp; e-mailcode login (Opleverbewijs), 0-storage paginatelling (<code>qrispon.nl</code>) én zero-PII entitlements / vluchtige Realtime-kamers (SPLIT // DECISION)</td>
                     <td className="py-2">EU (Ierland, <code>eu-west-1</code>), Postgres RLS &amp; encryptie</td>
                   </tr>
                   <tr>
@@ -277,7 +311,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>MijnDomein B.V.</td>
-                    <td className="py-2 pr-3">Domeinregistratie &amp; DNS (<code>opleverbewijs.nl</code>, <code>sollicitatiedossier.nl</code>, <code>qrispon.nl</code>)</td>
+                    <td className="py-2 pr-3">Domeinregistratie &amp; DNS (<code>opleverbewijs.nl</code>, <code>sollicitatiedossier.nl</code>, <code>splitdecision.nl</code>, <code>qrispon.nl</code>)</td>
                     <td className="py-2">Nederland / EU (EER)</td>
                   </tr>
                   <tr>
@@ -290,7 +324,9 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
             </div>
             <p>
               <strong>Doorgifte buiten de EER (Hoofdstuk V AVG):</strong> Primaire cloudopslag van
-              betaalde Opleverbewijs-dossiers staat in <strong>EU — Ierland (<code>eu-west-1</code>)</strong>.
+              betaalde Opleverbewijs-dossiers en de zero-PII entitlements / vluchtige
+              Realtime-kamers van SPLIT // DECISION staan in{' '}
+              <strong>EU — Ierland (<code>eu-west-1</code>)</strong>.
               Voor ondersteunende Amerikaanse infrastructuurleveranciers (Netlify, Stripe, Cloudflare,
               Supabase control plane en Google) gelden het <strong>EU-US Data Privacy Framework (DPF)</strong>{' '}
               en/of door de Europese Commissie vastgestelde <strong>Standard Contractual Clauses (SCC&apos;s)</strong>.
@@ -322,7 +358,17 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
               <li>
                 <strong>Correctie &amp; verwijdering (AVG art. 17):</strong> via de app wist u met
                 één actie (<em>Wis data</em>) lokale browsergegevens óf — bij betaalde cloudopslag
-                — uw volledige cloudaccount inclusief opgeslagen foto’s en dossiers.
+                — uw volledige cloudaccount inclusief opgeslagen foto’s en dossiers. Ook in{' '}
+                <strong>SPLIT // DECISION</strong> kunt u alle lokale spel-, kaart- en
+                Horeca-gegevens direct lokaal wissen; voor betaal- of factuurvragen kunt u terecht
+                op{' '}
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="font-semibold text-[var(--accent-cobalt)] underline"
+                >
+                  {SITE_CONFIG.contact.email}
+                </a>
+                .
               </li>
               <li>
                 <strong>Klachtrecht:</strong> je hebt het recht een klacht in te dienen bij de
@@ -365,8 +411,9 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
               <strong>Instagram</strong>, <strong>TikTok</strong>,{' '}
               <strong>YouTube</strong> en <strong>Snapchat</strong>. Op{' '}
               <code>www.qrispon.nl</code>, <code>www.qrispon.com</code> en onze
-              productapps zoals <code>opleverbewijs.nl</code> en{' '}
-              <code>sollicitatiedossier.nl</code> laden wij géén
+              productapps zoals <code>opleverbewijs.nl</code>,{' '}
+              <code>sollicitatiedossier.nl</code> en{' '}
+              <code>splitdecision.nl</code> laden wij géén
               socialmedia-pixels, tracking-scripts of ingesloten feeds. Pas als
               u zelf via een uitgaande link een extern platform bezoekt, geldt
               het privacybeleid van dat platform. Wij verwerken geen
